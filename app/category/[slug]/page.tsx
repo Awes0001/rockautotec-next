@@ -4,25 +4,17 @@ import { useState, useMemo } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
-  ArrowLeft, Star, ShoppingCart, Package, SlidersHorizontal,
+  ArrowLeft, Star, Package, SlidersHorizontal,
   ChevronDown, X, Check, AlertTriangle, Car,
 } from "lucide-react";
 import {
   SLUG_TO_CATEGORY, CATEGORY_ICON_NAMES, getProductsByCategory,
   isLowStock, lowStockCount, shippingEstimate, type Product,
 } from "@/lib/catalog";
-import { useCart } from "@/components/cart-context";
 import PartIcon from "@/components/part-icon";
+import ProductQuoteCta from "@/components/product-quote-cta";
 
-type SortKey = "default" | "price-asc" | "price-desc" | "rating" | "reviews";
-
-const PRICE_RANGES = [
-  { label: "Under $25",   min: 0,   max: 25 },
-  { label: "$25 – $75",   min: 25,  max: 75 },
-  { label: "$75 – $150",  min: 75,  max: 150 },
-  { label: "$150 – $300", min: 150, max: 300 },
-  { label: "$300+",       min: 300, max: Infinity },
-];
+type SortKey = "default" | "rating" | "reviews";
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -54,19 +46,16 @@ function StockBadge({ part }: { part: Product }) {
 export default function CategorySlugPage() {
   const { slug }       = useParams<{ slug: string }>();
   const searchParams   = useSearchParams();
-  const { addToCart }  = useCart();
 
   const year  = searchParams.get("year")  ?? "";
   const make  = searchParams.get("make")  ?? "";
   const model = searchParams.get("model") ?? "";
 
   const [sortBy, setSortBy]               = useState<SortKey>("default");
-  const [addedId, setAddedId]             = useState<number | null>(null);
   const [showSort, setShowSort]           = useState(false);
   const [showFilters, setShowFilters]     = useState(false);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
-  const [priceRange, setPriceRange]       = useState<{ label: string; min: number; max: number } | null>(null);
   const [minRating, setMinRating]         = useState<number | null>(null);
 
   const categoryName = SLUG_TO_CATEGORY[slug ?? ""] ?? "";
@@ -83,7 +72,7 @@ export default function CategorySlugPage() {
   );
 
   const activeFilterCount =
-    selectedBrands.length + selectedTypes.length + (priceRange ? 1 : 0) + (minRating ? 1 : 0);
+    selectedBrands.length + selectedTypes.length + (minRating ? 1 : 0);
 
   const parts = useMemo(() => {
     let filtered = rawParts;
@@ -93,39 +82,26 @@ export default function CategorySlugPage() {
     if (selectedTypes.length > 0) {
       filtered = filtered.filter((p) => selectedTypes.includes(p.partType));
     }
-    if (priceRange) {
-      filtered = filtered.filter((p) => p.price >= priceRange.min && p.price <= priceRange.max);
-    }
     if (minRating) {
       filtered = filtered.filter((p) => p.rating >= minRating);
     }
     return [...filtered].sort((a, b) => {
       switch (sortBy) {
-        case "price-asc":  return a.price - b.price;
-        case "price-desc": return b.price - a.price;
         case "rating":     return b.rating - a.rating;
         case "reviews":    return b.reviews - a.reviews;
         default:           return 0;
       }
     });
-  }, [rawParts, selectedBrands, selectedTypes, priceRange, minRating, sortBy]);
+  }, [rawParts, selectedBrands, selectedTypes, minRating, sortBy]);
 
   const hasVehicle = Boolean(year && make && model);
   const backHref   = hasVehicle ? `/search?year=${year}&make=${make}&model=${model}` : "/parts";
 
   const sortLabels: Record<SortKey, string> = {
     default:      "Best Match",
-    "price-asc":  "Price: Low to High",
-    "price-desc": "Price: High to Low",
     rating:       "Highest Rated",
     reviews:      "Most Reviewed",
   };
-
-  function handleAdd(part: Product) {
-    addToCart({ part: part.name, year, make, model, price: part.price });
-    setAddedId(part.id);
-    setTimeout(() => setAddedId(null), 1500);
-  }
 
   function toggleBrand(brand: string) {
     setSelectedBrands((prev) =>
@@ -142,7 +118,6 @@ export default function CategorySlugPage() {
   function clearFilters() {
     setSelectedBrands([]);
     setSelectedTypes([]);
-    setPriceRange(null);
     setMinRating(null);
   }
 
@@ -160,8 +135,6 @@ export default function CategorySlugPage() {
       </div>
     );
   }
-
-  const savings = (p: Product) => Math.round(((p.was - p.price) / p.was) * 100);
 
   return (
     <div className="min-h-screen bg-zinc-950">
@@ -261,11 +234,6 @@ export default function CategorySlugPage() {
                 {t} <X className="h-3 w-3" />
               </button>
             ))}
-            {priceRange && (
-              <button onClick={() => setPriceRange(null)} className="flex items-center gap-1.5 rounded-full bg-red-900/30 border border-red-800/50 text-red-300 text-xs px-3 py-1.5 hover:bg-red-900/50 transition-colors">
-                {priceRange.label} <X className="h-3 w-3" />
-              </button>
-            )}
             {minRating && (
               <button onClick={() => setMinRating(null)} className="flex items-center gap-1.5 rounded-full bg-red-900/30 border border-red-800/50 text-red-300 text-xs px-3 py-1.5 hover:bg-red-900/50 transition-colors">
                 {minRating}★ &amp; up <X className="h-3 w-3" />
@@ -276,11 +244,6 @@ export default function CategorySlugPage() {
             </button>
           </div>
         )}
-
-        <div className="flex items-center gap-2 rounded-lg border border-emerald-900/50 bg-emerald-950/30 px-4 py-2.5 mb-6 text-sm text-emerald-400">
-          <Package className="h-4 w-4 shrink-0" />
-          <span>Free shipping on orders over <strong>$75</strong></span>
-        </div>
 
         <div className="flex flex-col lg:flex-row gap-6">
 
@@ -315,23 +278,6 @@ export default function CategorySlugPage() {
                     </span>
                     <input type="checkbox" checked={selectedTypes.includes(type)} onChange={() => toggleType(type)} className="sr-only" />
                     <span className="text-sm text-zinc-300 group-hover:text-white transition-colors">{type}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
-              <h3 className="text-sm font-semibold text-white mb-3">Price Range</h3>
-              <div className="space-y-2">
-                {PRICE_RANGES.map((range) => (
-                  <label key={range.label} className="flex items-center gap-2.5 cursor-pointer group">
-                    <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                      priceRange?.label === range.label ? "border-red-600" : "border-zinc-600 group-hover:border-zinc-400"
-                    }`}>
-                      {priceRange?.label === range.label && <span className="h-2 w-2 rounded-full bg-red-600" />}
-                    </span>
-                    <input type="radio" checked={priceRange?.label === range.label} onChange={() => setPriceRange(priceRange?.label === range.label ? null : range)} className="sr-only" />
-                    <span className="text-sm text-zinc-300 group-hover:text-white transition-colors">{range.label}</span>
                   </label>
                 ))}
               </div>
@@ -378,11 +324,6 @@ export default function CategorySlugPage() {
                         className="h-32"
                         iconClassName="h-9 w-9"
                       />
-                      {savings(part) > 0 && (
-                        <span className="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">
-                          SAVE {savings(part)}%
-                        </span>
-                      )}
                     </Link>
 
                     <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-zinc-800 bg-zinc-950/60">
@@ -409,25 +350,15 @@ export default function CategorySlugPage() {
                         </span>
                       </div>
 
-                      <div className="mt-auto flex items-end justify-between gap-3">
-                        <div>
-                          <div className="flex items-baseline gap-1.5">
-                            <span className="text-xl font-bold text-white">${part.price.toFixed(2)}</span>
-                            <span className="text-xs text-zinc-600 line-through">${part.was.toFixed(2)}</span>
-                          </div>
-                          <span className="inline-block text-[10px] font-bold text-emerald-400 mt-0.5">Save {savings(part)}%</span>
-                        </div>
-
-                        <button
-                          onClick={() => handleAdd(part)}
-                          disabled={!part.inStock}
-                          className={`flex items-center gap-1.5 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors shrink-0 ${
-                            addedId === part.id ? "bg-emerald-600 text-white" : part.inStock ? "bg-red-600 hover:bg-red-500 active:bg-red-700 text-white" : "bg-zinc-700 text-zinc-500 cursor-not-allowed"
-                          }`}
-                        >
-                          {addedId === part.id ? "Added!" : (<><ShoppingCart className="h-3.5 w-3.5" /><span className="hidden sm:inline">Add to Cart</span><span className="sm:hidden">Add</span></>)}
-                        </button>
-                      </div>
+                      <ProductQuoteCta
+                        name={part.name}
+                        sku={part.sku}
+                        year={year}
+                        make={make}
+                        model={model}
+                        callLabel="Call Now (1-844-408-3004)"
+                        className="mt-auto pt-3"
+                      />
                     </div>
                   </div>
                 ))}

@@ -3,13 +3,12 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import {
-  Phone, ShoppingCart, Star, Truck, Shield, Lock, Hash,
+  Phone, Star, Truck, Shield, Lock, Hash,
   RotateCcw, Headphones, Check, ArrowRight,
   Car, Package, Tag, ScanLine, Loader2, AlertTriangle,
   TrendingUp, Building2, Mail, Facebook, Twitter, Instagram, Youtube,
   Clock, CreditCard,
 } from "lucide-react";
-import { useCart } from "@/components/cart-context";
 import {
   ALL_PRODUCTS, CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES,
   BRANDS, brandSlug, isLowStock, lowStockCount, shippingEstimate,
@@ -26,6 +25,7 @@ import PartsBrandMarquee from "@/components/parts-brand-marquee";
 import RotatingPromoBanner from "@/components/rotating-promo-banner";
 import AnimatedCounter from "@/components/animated-counter";
 import AvailabilityRequest from "@/components/availability-request";
+import ProductQuoteCta from "@/components/product-quote-cta";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -61,97 +61,63 @@ function StockTag({ part }: { part: Product }) {
   );
 }
 
+
 function ProductCard({ part }: { part: Product }) {
-  const { addToCart } = useCart();
-  const [added, setAdded] = useState(false);
-  const discount = Math.round((1 - part.price / part.was) * 100);
   const vehicleCount = part.fitment.length;
 
   return (
-    <div className="flex flex-col rounded-xl border border-zinc-800 bg-zinc-900 overflow-hidden hover:border-red-600/60 hover:shadow-xl hover:shadow-red-950/30 transition-all duration-200 group">
-      <Link href={`/part/${part.id}`} className="relative block">
-        <PartIcon
-          category={part.category}
-          iconName={CATEGORY_ICON_NAMES[part.category]}
-          className="h-20 w-full"
-          iconClassName="h-7 w-7 group-hover:scale-110 transition-transform duration-200"
-        />
-        {discount > 0 && (
-          <span className="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded shadow">
-            SAVE {discount}%
+    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 transition-all duration-300 hover:-translate-y-1 hover:border-red-500/60 hover:shadow-xl hover:shadow-red-950/20">
+      <Link href={`/part/${part.id}`} className="block">
+        <div className="relative overflow-hidden">
+          <PartIcon
+            category={part.category}
+            iconName={CATEGORY_ICON_NAMES[part.category]}
+            className="h-28 w-full sm:h-32"
+            iconClassName="h-9 w-9 transition-transform duration-300 group-hover:scale-110"
+          />
+          <span className="absolute left-3 top-3 rounded-full border border-white/10 bg-zinc-950/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-300">
+            {part.category}
           </span>
-        )}
+        </div>
       </Link>
 
-      <div className="flex flex-col flex-1 p-4">
-        <p className="text-[11px] text-zinc-500 mb-1 uppercase tracking-wide font-semibold">
+      <div className="flex flex-1 flex-col p-4">
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
           {part.brand} · {part.partType}
         </p>
+
         <Link
           href={`/part/${part.id}`}
-          className="text-sm font-semibold text-white leading-snug mb-1.5 hover:text-red-400 transition-colors line-clamp-2"
+          className="mb-3 line-clamp-2 text-sm font-bold leading-relaxed text-white transition-colors hover:text-red-400"
         >
           {part.name}
         </Link>
-        <div className="text-[11px] text-zinc-500 font-mono mb-2 space-y-0.5">
+
+        <div className="mb-4 space-y-1 text-[11px] text-zinc-500">
           <p>SKU: {part.sku}</p>
           <p>OEM: {part.oemNumber}</p>
         </div>
-        <div className="flex items-center gap-2 mb-2">
+
+        <div className="mb-4 flex items-center gap-2">
           <Stars rating={part.rating} />
           <span className="text-xs text-zinc-400">
             {part.rating.toFixed(1)} ({part.reviews.toLocaleString()})
           </span>
         </div>
 
-        <div className="mt-auto">
-          <div className="flex items-baseline gap-2 mb-1">
-            <span className="text-lg font-bold text-white">${part.price.toFixed(2)}</span>
-            {discount > 0 && (
-              <span className="text-sm text-zinc-500 line-through">${part.was.toFixed(2)}</span>
-            )}
-          </div>
-          <div className="mb-1"><StockTag part={part} /></div>
-          <p className="text-[11px] text-zinc-500 mb-2">{shippingEstimate(part)}</p>
-          <div className="mb-3">
-            <span className="inline-flex items-center gap-1 rounded-full border border-red-500/30 bg-red-600/10 px-2 py-0.5 text-[10px] font-semibold text-red-400">
-              <Car className="h-3 w-3" />
-              Fits {vehicleCount} vehicle{vehicleCount === 1 ? "" : "s"}
-            </span>
+        <div className="mt-auto border-t border-zinc-800 pt-4">
+          <div className="mb-4 flex items-center gap-2 text-xs text-zinc-400">
+            <Car className="h-4 w-4 shrink-0 text-red-400" />
+            Fitment information for {vehicleCount} vehicle
+            {vehicleCount === 1 ? "" : "s"}
           </div>
 
-          <div className="flex gap-2">
-            <button
-              onClick={() => {
-                addToCart({ part: part.name, year: "", make: "", model: "", price: part.price });
-                setAdded(true);
-                setTimeout(() => setAdded(false), 1500);
-              }}
-              disabled={!part.inStock}
-              className={`flex-1 text-xs font-semibold py-2.5 rounded-lg transition-colors flex items-center justify-center gap-1.5 ${
-                added
-                  ? "bg-emerald-600 text-white"
-                  : part.inStock
-                  ? "bg-cta-600 hover:bg-cta-500 active:bg-cta-700 text-white"
-                  : "bg-zinc-700 text-zinc-500 cursor-not-allowed"
-              }`}
-            >
-              {added ? <Check className="h-3.5 w-3.5" /> : <ShoppingCart className="h-3.5 w-3.5" />}
-              {added ? "Added!" : "Add to Cart"}
-            </button>
-            <Link
-              href={`/part/${part.id}`}
-              className="border border-zinc-700 hover:border-red-500 text-zinc-400 hover:text-red-400 px-3 rounded-lg transition-colors flex items-center justify-center text-xs font-semibold whitespace-nowrap"
-            >
-              Check Fitment
-            </Link>
-          </div>
+          <ProductQuoteCta name={part.name} sku={part.sku} />
         </div>
       </div>
     </div>
   );
 }
-
 // ── Page ─────────────────────────────────────────────────────────────────────
 
 export default function HomePage() {

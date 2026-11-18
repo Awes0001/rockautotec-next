@@ -8,7 +8,7 @@ import {
   LogOut, Phone, Menu, X, ChevronDown, ChevronRight,
   Package, Truck, Tag, Building2, Car,
 } from "lucide-react";
-import { useCart } from "@/components/cart-context";
+import { QUOTE_SECTION_ID } from "@/lib/quote";
 import { useAuth } from "@/components/auth-context";
 import {
   CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES,
@@ -49,7 +49,6 @@ function useLiveSearch(query: string) {
 // ── Component ──────────────────────────────────────────────────────────────
 
 export default function Navbar() {
-  const { totalItems } = useCart();
   const { user, signOut } = useAuth();
   const router = useRouter();
 
@@ -203,9 +202,6 @@ export default function Navbar() {
                             <p className="text-sm text-white truncate">{part.name}</p>
                             <p className="text-xs text-zinc-500">{part.brand} · OEM {part.oemNumber}</p>
                           </div>
-                          <span className="ml-auto text-sm font-semibold text-white shrink-0">
-                            ${part.price.toFixed(2)}
-                          </span>
                         </button>
                       ))}
                       <Link
@@ -281,11 +277,6 @@ export default function Navbar() {
               >
                 <ShoppingCart className="h-4 w-4" />
                 <span className="hidden sm:inline">Cart</span>
-                {totalItems > 0 && (
-                  <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-yellow-400 text-black text-[10px] font-extrabold leading-none ring-2 ring-zinc-900">
-                    {totalItems > 9 ? "9+" : totalItems}
-                  </span>
-                )}
               </Link>
 
               {/* Mobile hamburger */}

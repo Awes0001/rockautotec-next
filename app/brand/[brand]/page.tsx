@@ -3,22 +3,20 @@
 import { useState, useMemo } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { Star, ShoppingCart, ArrowLeft, Package, SlidersHorizontal, ChevronDown, Check, AlertTriangle } from "lucide-react";
+import { Star, ArrowLeft, Package, SlidersHorizontal, ChevronDown, Check, AlertTriangle } from "lucide-react";
 import {
   getProductsByBrand, BRAND_DISPLAY_NAMES, MANUFACTURER_NAMES, CATEGORY_ICON_NAMES,
-  isLowStock, lowStockCount, shippingEstimate, type Product, type Brand,
+  isLowStock, lowStockCount, shippingEstimate, type Brand,
 } from "@/lib/catalog";
-import { useCart } from "@/components/cart-context";
 import PartIcon from "@/components/part-icon";
+import ProductQuoteCta from "@/components/product-quote-cta";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-type SortKey = "default" | "price-asc" | "price-desc" | "rating" | "reviews";
+type SortKey = "default" | "rating" | "reviews";
 
 const SORT_LABELS: Record<SortKey, string> = {
   default:      "Default",
-  "price-asc":  "Price: Low to High",
-  "price-desc": "Price: High to Low",
   rating:       "Highest Rated",
   reviews:      "Most Reviewed",
 };
@@ -54,7 +52,6 @@ function capitalize(str: string) {
 export default function BrandPage() {
   const params     = useParams<{ brand: string }>();
   const brandSlug  = params.brand ?? "";
-  const { addToCart } = useCart();
 
   // derive display name: prefer catalog lookup, fallback to capitalized slug
   const brandName =
@@ -75,26 +72,17 @@ export default function BrandPage() {
   const [sortBy,      setSortBy]      = useState<SortKey>("default");
   const [inStockOnly, setInStockOnly] = useState(false);
   const [showSort,    setShowSort]    = useState(false);
-  const [addedId,     setAddedId]     = useState<number | null>(null);
 
   const filtered = useMemo(() => {
     let list = [...allProducts];
     if (selectedSub !== "All") list = list.filter((p) => p.partType === selectedSub);
     if (inStockOnly)           list = list.filter((p) => p.inStock);
     switch (sortBy) {
-      case "price-asc":  list.sort((a, b) => a.price - b.price); break;
-      case "price-desc": list.sort((a, b) => b.price - a.price); break;
       case "rating":     list.sort((a, b) => b.rating - a.rating); break;
       case "reviews":    list.sort((a, b) => b.reviews - a.reviews); break;
     }
     return list;
   }, [allProducts, selectedSub, sortBy, inStockOnly]);
-
-  function handleAdd(p: Product) {
-    addToCart({ part: p.name, year: "", make: "", model: "", price: p.price });
-    setAddedId(p.id);
-    setTimeout(() => setAddedId(null), 1600);
-  }
 
   // ── Empty state ────────────────────────────────────────────────────────────
   if (allProducts.length === 0) {
@@ -265,13 +253,6 @@ export default function BrandPage() {
         </div>
 
         {/* ── Free shipping notice ──────────────────────────────────────── */}
-        <div className="flex items-center gap-2 rounded-lg border border-emerald-900/50 bg-emerald-950/30 px-4 py-2.5 mb-6 text-sm text-emerald-400">
-          <Package className="h-4 w-4 shrink-0" />
-          <span>
-            Free shipping on orders over <strong>$75</strong> · Same-day dispatch on in-stock items
-          </span>
-        </div>
-
         {/* ── Product Grid ──────────────────────────────────────────────── */}
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
@@ -289,9 +270,6 @@ export default function BrandPage() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((product) => {
-              const discount = Math.round(((product.was - product.price) / product.was) * 100);
-              const added = addedId === product.id;
-
               return (
                 <div
                   key={product.id}
@@ -317,12 +295,6 @@ export default function BrandPage() {
                     ) : (
                       <span className="absolute top-2.5 right-2.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-900/60 text-emerald-400 border border-emerald-700/40">
                         In Stock
-                      </span>
-                    )}
-                    {/* Discount badge */}
-                    {discount > 0 && (
-                      <span className="absolute top-2.5 left-2.5 text-[10px] font-bold bg-red-600 text-white px-2 py-0.5 rounded-full">
-                        -{discount}%
                       </span>
                     )}
                   </div>
@@ -359,44 +331,12 @@ export default function BrandPage() {
                       </span>
                     </div>
 
-                    {/* Price + CTA */}
-                    <div className="mt-auto">
-                      <div className="flex items-baseline gap-2 mb-3">
-                        <span className="text-lg font-bold text-white">
-                          ${product.price.toFixed(2)}
-                        </span>
-                        <span className="text-xs text-zinc-600 line-through">
-                          ${product.was.toFixed(2)}
-                        </span>
-                        <span className="text-xs font-semibold text-emerald-400">
-                          Save {discount}%
-                        </span>
-                      </div>
-
-                      <button
-                        onClick={() => handleAdd(product)}
-                        disabled={!product.inStock}
-                        className={`w-full flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors ${
-                          added
-                            ? "bg-emerald-600 text-white"
-                            : product.inStock
-                            ? "bg-red-600 hover:bg-red-500 active:bg-red-700 text-white"
-                            : "bg-zinc-700 text-zinc-500 cursor-not-allowed"
-                        }`}
-                      >
-                        {added ? (
-                          <>
-                            <Check className="h-3.5 w-3.5" />
-                            Added to Cart!
-                          </>
-                        ) : (
-                          <>
-                            <ShoppingCart className="h-3.5 w-3.5" />
-                            {product.inStock ? "Add to Cart" : "Out of Stock"}
-                          </>
-                        )}
-                      </button>
-                    </div>
+                    <ProductQuoteCta
+                      name={product.name}
+                      sku={product.sku}
+                      callLabel="Call Now (1-844-408-3004)"
+                      className="mt-auto"
+                    />
                   </div>
                 </div>
               );

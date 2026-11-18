@@ -1,16 +1,45 @@
-
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { Phone, CheckCircle, Loader2 } from "lucide-react";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_TEL, quotePartValue, QUOTE_SECTION_ID } from "@/lib/quote";
 
-const PHONE_NUMBER = "1-844-408-3004";
+const PHONE_NUMBER = BUSINESS_PHONE_DISPLAY;
 
 export default function AvailabilityRequest() {
+  return (
+    <Suspense fallback={null}>
+      <AvailabilityRequestForm />
+    </Suspense>
+  );
+}
+
+function AvailabilityRequestForm() {
+  const searchParams = useSearchParams();
   const submissionInProgress = useRef(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
+
+  const partName = searchParams.get("part") ?? "";
+  const sku = searchParams.get("sku") ?? "";
+  const year = searchParams.get("year") ?? "";
+  const make = searchParams.get("make") ?? "";
+  const model = searchParams.get("model") ?? "";
+  const vin = searchParams.get("vin") ?? "";
+  const partValue = quotePartValue(partName, sku);
+  const formKey = [partName, sku, year, make, model, vin].join("|");
+
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (hash === QUOTE_SECTION_ID || partName || sku) {
+      document.getElementById(QUOTE_SECTION_ID)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [partName, sku, year, make, model]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -81,7 +110,7 @@ export default function AvailabilityRequest() {
             </p>
 
             <a
-              href="tel:+18444083004"
+              href={BUSINESS_PHONE_TEL}
               className="mt-6 inline-flex items-center gap-3 rounded-lg bg-orange-500 px-6 py-3 font-bold text-white transition hover:bg-orange-600"
             >
               <Phone size={20} />
@@ -94,6 +123,7 @@ export default function AvailabilityRequest() {
           </div>
 
           <form
+            key={formKey}
             onSubmit={handleSubmit}
             className="rounded-2xl bg-white p-5 text-slate-900 shadow-xl sm:p-7"
           >
@@ -162,6 +192,7 @@ export default function AvailabilityRequest() {
                   required
                   maxLength={4}
                   inputMode="numeric"
+                  defaultValue={year}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
                   placeholder="e.g. 2020"
                 />
@@ -174,6 +205,7 @@ export default function AvailabilityRequest() {
                   type="text"
                   required
                   maxLength={80}
+                  defaultValue={make}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
                   placeholder="e.g. Toyota"
                 />
@@ -186,6 +218,7 @@ export default function AvailabilityRequest() {
                   type="text"
                   required
                   maxLength={100}
+                  defaultValue={model}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
                   placeholder="e.g. Camry"
                 />
@@ -197,6 +230,7 @@ export default function AvailabilityRequest() {
                   name="vin"
                   type="text"
                   maxLength={17}
+                  defaultValue={vin}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal uppercase outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
                   placeholder="17-character VIN"
                 />
@@ -210,6 +244,7 @@ export default function AvailabilityRequest() {
                   minLength={3}
                   maxLength={1000}
                   rows={3}
+                  defaultValue={partValue}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
                   placeholder="Part name, part number, or details"
                 />
@@ -253,7 +288,7 @@ export default function AvailabilityRequest() {
       </section>
 
       <a
-        href="tel:+18444083004"
+        href={BUSINESS_PHONE_TEL}
         aria-label={`Call RockAutoTec at ${PHONE_NUMBER}`}
         className="fixed bottom-5 right-5 z-50 inline-flex min-w-40 items-center justify-center gap-2 rounded-full bg-orange-500 px-7 py-4 font-bold text-white shadow-2xl transition hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
       >

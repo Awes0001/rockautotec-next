@@ -1,28 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams, useRouter } from "next/navigation";
-import { useCart } from "@/components/cart-context";
-import { useState, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+import ProductQuoteCta from "@/components/product-quote-cta";
 
 function PartDetail() {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const part = decodeURIComponent(searchParams.get("part") ?? "");
   const year = searchParams.get("year") ?? "";
   const make = searchParams.get("make") ?? "";
   const model = searchParams.get("model") ?? "";
-  const { addToCart } = useCart();
-  const [added, setAdded] = useState(false);
-
-  function handleAddToCart() {
-    addToCart({ part, year, make, model, price: 49.99 });
-    setAdded(true);
-    setTimeout(() => {
-      router.push("/cart");
-    }, 1000);
-  }
-
   if (!part) {
     return (
       <main className="min-h-screen bg-gray-950 flex items-center justify-center">
@@ -63,22 +51,14 @@ function PartDetail() {
             </div>
           </div>
         </div>
-        <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6 flex items-center justify-between mb-6">
-          <div>
-            <p className="text-gray-400 text-xs mb-1">Price</p>
-            <p className="text-3xl font-bold text-white">$49.99</p>
-          </div>
-          <button
-            onClick={handleAddToCart}
-            className={`font-semibold px-8 py-3 rounded-xl transition-all duration-200 ${
-              added
-                ? "bg-green-600 text-white"
-                : "bg-red-600 hover:bg-red-700 text-white"
-            }`}
-          >
-            {added ? "✅ Added!" : "🛒 Add to Cart"}
-          </button>
-        </div>
+        <ProductQuoteCta
+          name={part}
+          year={year}
+          make={make}
+          model={model}
+          callLabel="Call Now (1-844-408-3004)"
+          className="mb-6"
+        />
         <Link
           href={`/parts?year=${year}&make=${make}&model=${model}`}
           className="text-gray-400 hover:text-white text-sm transition-colors"

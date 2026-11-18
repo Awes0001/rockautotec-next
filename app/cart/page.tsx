@@ -3,8 +3,14 @@
 import Link from "next/link";
 import { useCart } from "@/components/cart-context";
 import { ShoppingCart, Trash2, ArrowRight, Truck, RotateCcw, Shield, Tag } from "lucide-react";
+import QuoteFlowRedirect from "@/components/quote-flow-redirect";
 
 export default function CartPage() {
+  return <QuoteFlowRedirect source="cart" />;
+}
+
+/** Preserved cart implementation — not used by the customer-facing route. */
+export function CartPageLegacy() {
   const { cart, removeFromCart, clearCart, totalItems, totalPrice } = useCart();
   const shipping    = totalPrice >= 75 ? 0 : 7.99;
   const tax         = totalPrice * 0.0825;

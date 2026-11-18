@@ -5,6 +5,11 @@ import { useCart } from "@/components/cart-context";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle, Lock, Truck, CreditCard, Shield, Package } from "lucide-react";
+import QuoteFlowRedirect from "@/components/quote-flow-redirect";
+
+export default function CheckoutPage() {
+  return <QuoteFlowRedirect source="checkout" />;
+}
 
 type FormData = {
   firstName: string; lastName: string; email: string; phone: string;
@@ -19,7 +24,8 @@ const STATES = [
   "VA","WA","WV","WI","WY",
 ];
 
-export default function CheckoutPage() {
+/** Preserved checkout implementation — not used by the customer-facing route. */
+export function CheckoutPageLegacy() {
   const { cart, totalPrice, clearCart } = useCart();
   const router = useRouter();
 

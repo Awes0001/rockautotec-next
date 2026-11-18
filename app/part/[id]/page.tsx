@@ -4,12 +4,11 @@ import { Suspense } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
-  ShoppingCart, Star, Shield, Truck, RotateCcw, Phone,
+  Star, Shield, Truck, RotateCcw, Phone,
   ChevronRight, ArrowLeft, Check, Package, Wrench, CheckCircle, Hash, Plus,
   Lock, Award, Tag,
 } from "lucide-react";
 import { useState, useEffect, useMemo, memo } from "react";
-import { useCart } from "@/components/cart-context";
 import { getFitmentForSku } from "@/data/fitment";
 import {
   getProductById, getRelatedProducts, getFrequentlyBoughtTogether, CATEGORY_SLUGS, CATEGORY_ICON_NAMES,
@@ -19,6 +18,7 @@ import PartIcon from "@/components/part-icon";
 import ProductGallery from "@/components/product-gallery";
 import BrandLogo from "@/components/brand-logo";
 import { GarageBanner } from "@/components/my-garage";
+import ProductQuoteCta from "@/components/product-quote-cta";
 
 const RECENTLY_VIEWED_KEY = "rockautotec_recently_viewed";
 
@@ -49,9 +49,6 @@ function StarRow({ rating }: { rating: number }) {
 function ProductPage() {
   const { id } = useParams<{ id: string }>();
   const searchParams = useSearchParams();
-  const { addToCart } = useCart();
-  const [added, setAdded] = useState(false);
-  const [qty, setQty] = useState(1);
 
   const partId = parseInt(id ?? "0", 10);
   const product = getProductById(partId);
@@ -93,16 +90,7 @@ function ProductPage() {
     );
   }
 
-  const savings = Math.round(((product.was - product.price) / product.was) * 100);
   const categorySlug = CATEGORY_SLUGS[product.category];
-
-  function handleAddToCart() {
-    for (let i = 0; i < qty; i++) {
-      addToCart({ part: product!.name, year: vehicleYear, make: vehicleMake, model: vehicleModel, price: product!.price });
-    }
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2500);
-  }
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white">
@@ -142,11 +130,6 @@ function ProductPage() {
                 iconName={CATEGORY_ICON_NAMES[product.category]}
                 alt={product.name}
               />
-              {savings > 0 && (
-                <span className="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg z-10">
-                  SAVE {savings}%
-                </span>
-              )}
               {!product.inStock ? (
                 <span className="absolute top-4 right-4 bg-zinc-600 text-zinc-200 text-xs font-semibold px-2.5 py-1 rounded-lg z-10">
                   Out of Stock
@@ -166,7 +149,7 @@ function ProductPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {[
                 { icon: Award,      label: "OEM Quality",       sub: "Meets/exceeds spec" },
-                { icon: Truck,      label: "Fast Shipping",     sub: "Orders $75+ free" },
+                { icon: Truck,      label: "Fast Shipping",     sub: "Dispatch options available" },
                 { icon: Shield,     label: "Warranty",          sub: "12mo / 12,000mi" },
                 { icon: Lock,       label: "Secure Checkout",   sub: "256-bit SSL" },
                 { icon: CheckCircle,label: "Fitment Guarantee", sub: "Free return if wrong" },
@@ -221,66 +204,27 @@ function ProductPage() {
               <span className="text-sm text-zinc-400">({product.reviews.toLocaleString()} reviews)</span>
             </div>
 
-            {/* Price */}
-            <div className="flex items-end gap-3 pt-1">
-              <span className="text-4xl font-extrabold text-white">${product.price.toFixed(2)}</span>
-              <div className="pb-1">
-                <span className="text-sm text-zinc-500 line-through">${product.was.toFixed(2)}</span>
-                <p className="text-xs text-emerald-400 font-semibold">
-                  You save ${(product.was - product.price).toFixed(2)} ({savings}%)
-                </p>
-              </div>
-            </div>
-
             <p className="text-sm text-zinc-400">{shippingEstimate(product)}</p>
 
             <GarageBanner sku={product.sku} />
 
-            {/* Quantity + Add to Cart */}
-            <div className="flex items-center gap-3 pt-1">
-              <div className="flex items-center rounded-lg border border-zinc-700 bg-zinc-800 overflow-hidden">
-                <button
-                  onClick={() => setQty(Math.max(1, qty - 1))}
-                  className="px-3 py-2.5 text-zinc-300 hover:bg-zinc-700 transition-colors font-bold text-lg leading-none"
-                  aria-label="Decrease quantity"
-                >
-                  −
-                </button>
-                <span className="px-4 py-2.5 text-white font-semibold min-w-[2.5rem] text-center">{qty}</span>
-                <button
-                  onClick={() => setQty(qty + 1)}
-                  className="px-3 py-2.5 text-zinc-300 hover:bg-zinc-700 transition-colors font-bold text-lg leading-none"
-                  aria-label="Increase quantity"
-                >
-                  +
-                </button>
-              </div>
-              <button
-                onClick={handleAddToCart}
-                disabled={!product.inStock}
-                className="flex-1 flex items-center justify-center gap-2 rounded-lg bg-red-600 hover:bg-red-500 active:bg-red-700 disabled:bg-zinc-700 disabled:cursor-not-allowed text-white font-bold px-6 py-3 transition-colors"
-              >
-                {added ? (
-                  <>
-                    <Check className="h-4 w-4" />
-                    Added to Cart!
-                  </>
-                ) : (
-                  <>
-                    <ShoppingCart className="h-4 w-4" />
-                    Add to Cart
-                  </>
-                )}
-              </button>
-            </div>
+            <ProductQuoteCta
+              name={product.name}
+              sku={product.sku}
+              year={vehicleYear}
+              make={vehicleMake}
+              model={vehicleModel}
+              callLabel="Call Now (1-844-408-3004)"
+              className="pt-1"
+            />
 
             {/* Shipping / Returns info */}
             <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4 space-y-2.5">
               <div className="flex items-start gap-3">
                 <Truck className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm font-semibold text-white">Free Shipping on orders $75+</p>
-                  <p className="text-xs text-zinc-400">{shippingEstimate(product)} · Expedited available at checkout</p>
+                  <p className="text-sm font-semibold text-white">Shipping Options</p>
+                  <p className="text-xs text-zinc-400">{shippingEstimate(product)} · Ask us about expedited delivery</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -341,23 +285,6 @@ function ProductPage() {
         )}
       </div>
 
-      {/* Sticky mobile Add to Cart */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-zinc-800 bg-zinc-900/95 backdrop-blur px-4 py-3 flex items-center gap-3">
-        <div className="min-w-0 flex-1">
-          <p className="text-xs text-zinc-400 truncate">{product.name}</p>
-          <p className="text-base font-bold text-white">${product.price.toFixed(2)}</p>
-        </div>
-        <button
-          onClick={handleAddToCart}
-          disabled={!product.inStock}
-          className="shrink-0 flex items-center justify-center gap-2 rounded-lg bg-red-600 hover:bg-red-500 active:bg-red-700 disabled:bg-zinc-700 disabled:cursor-not-allowed text-white font-bold px-5 py-2.5 text-sm transition-colors"
-        >
-          {added ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
-          {added ? "Added!" : "Add to Cart"}
-        </button>
-      </div>
-      {/* Spacer so the sticky bar never covers page content on mobile */}
-      <div className="lg:hidden h-16" />
     </div>
   );
 }
@@ -560,65 +487,33 @@ const ProductTabs = memo(function ProductTabs({ product }: { product: Product })
 });
 
 const RelatedCard = memo(function RelatedCard({ product }: { product: Product }) {
-  const { addToCart } = useCart();
-  const [added, setAdded] = useState(false);
-  const savings = Math.round(((product.was - product.price) / product.was) * 100);
-
   return (
-    <Link
-      href={`/part/${product.id}`}
-      className="group flex flex-col rounded-xl border border-zinc-800 bg-zinc-900 hover:border-red-500/60 hover:bg-zinc-800/80 hover:-translate-y-1 hover:shadow-lg hover:shadow-red-950/30 transition-all duration-300 overflow-hidden"
-    >
-      <PartIcon
-        category={product.category}
-        iconName={CATEGORY_ICON_NAMES[product.category]}
-        className="aspect-[4/3]"
-        iconClassName="h-9 w-9 group-hover:scale-110 transition-transform duration-200"
-      />
+    <div className="group flex flex-col rounded-xl border border-zinc-800 bg-zinc-900 hover:border-red-500/60 hover:bg-zinc-800/80 hover:-translate-y-1 hover:shadow-lg hover:shadow-red-950/30 transition-all duration-300 overflow-hidden">
+      <Link href={`/part/${product.id}`}>
+        <PartIcon
+          category={product.category}
+          iconName={CATEGORY_ICON_NAMES[product.category]}
+          className="aspect-[4/3]"
+          iconClassName="h-9 w-9 group-hover:scale-110 transition-transform duration-200"
+        />
+      </Link>
       <div className="flex flex-col flex-1 p-4 gap-2">
         <p className="text-xs text-zinc-500">{product.brand}</p>
-        <h3 className="text-sm font-semibold text-zinc-100 group-hover:text-white leading-snug line-clamp-2">
+        <Link href={`/part/${product.id}`} className="text-sm font-semibold text-zinc-100 group-hover:text-white leading-snug line-clamp-2">
           {product.name}
-        </h3>
+        </Link>
         <div className="flex items-center gap-1.5 mt-auto pt-1">
           <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
           <span className="text-xs text-zinc-400">{product.rating} ({product.reviews})</span>
         </div>
-        <div className="flex items-center justify-between mt-1">
-          <span className="text-base font-bold text-white">${product.price.toFixed(2)}</span>
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              addToCart({ part: product.name, year: "", make: "", model: "", price: product.price });
-              setAdded(true);
-              setTimeout(() => setAdded(false), 1500);
-            }}
-            className="text-xs font-semibold bg-red-600 hover:bg-red-500 text-white px-2.5 py-1.5 rounded-lg transition-colors"
-          >
-            {added ? "Added!" : "+ Cart"}
-          </button>
-        </div>
-        {savings > 0 && (
-          <span className="text-[10px] font-bold text-emerald-400">Save {savings}%</span>
-        )}
+        <ProductQuoteCta name={product.name} sku={product.sku} callLabel="Call Now (1-844-408-3004)" className="mt-2" />
       </div>
-    </Link>
+    </div>
   );
 });
 
 const FrequentlyBoughtTogether = memo(function FrequentlyBoughtTogether({ product, extras }: { product: Product; extras: Product[] }) {
-  const { addToCart } = useCart();
-  const [added, setAdded] = useState(false);
   const bundle = [product, ...extras];
-  const bundleTotal = bundle.reduce((sum, p) => sum + p.price, 0);
-
-  function addBundleToCart() {
-    for (const p of bundle) {
-      addToCart({ part: p.name, year: "", make: "", model: "", price: p.price });
-    }
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2500);
-  }
 
   return (
     <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
@@ -640,7 +535,6 @@ const FrequentlyBoughtTogether = memo(function FrequentlyBoughtTogether({ produc
               <p className="text-xs text-zinc-300 leading-snug line-clamp-2 group-hover:text-white transition-colors">
                 {p.name}
               </p>
-              <p className="text-sm font-bold text-white">${p.price.toFixed(2)}</p>
               {i === 0 && <span className="text-[10px] font-bold text-red-400 uppercase tracking-wider">This Item</span>}
             </Link>
             {i < bundle.length - 1 && <Plus className="h-4 w-4 text-zinc-600 shrink-0" />}
@@ -648,20 +542,8 @@ const FrequentlyBoughtTogether = memo(function FrequentlyBoughtTogether({ produc
         ))}
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-zinc-950 border border-zinc-800 px-4 py-3.5">
-        <p className="text-sm text-zinc-300">
-          Buy all {bundle.length} items: <span className="text-lg font-bold text-white">${bundleTotal.toFixed(2)}</span>
-        </p>
-        <button
-          onClick={addBundleToCart}
-          className={`inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors shrink-0 ${
-            added ? "bg-emerald-600 text-white" : "bg-red-600 hover:bg-red-500 active:bg-red-700 text-white"
-          }`}
-        >
-          {added ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
-          {added ? "Added!" : "Add All to Cart"}
-        </button>
-      </div>
+      <p className="text-sm text-zinc-400">Interested in multiple parts? Call us or request a quote for the items you need.</p>
+      <ProductQuoteCta name={bundle.map((part) => part.name).join(", ")} callLabel="Call Now (1-844-408-3004)" />
     </section>
   );
 });

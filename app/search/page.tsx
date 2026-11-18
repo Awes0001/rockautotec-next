@@ -3,24 +3,16 @@
 import { useState, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Search, SlidersHorizontal, X, Star, ShoppingCart, ChevronDown, Tag, AlertTriangle, Check, Car } from "lucide-react";
+import { Search, SlidersHorizontal, X, Star, ChevronDown, Tag, AlertTriangle, Check, Car } from "lucide-react";
 import {
   ALL_PRODUCTS, CATEGORIES, CATEGORY_ICON_NAMES,
   isLowStock, lowStockCount, shippingEstimate, type Product,
 } from "@/lib/catalog";
 import { searchProducts as searchProductsScored, getExactMatches } from "@/lib/search";
-import { useCart } from "@/components/cart-context";
 import PartIcon from "@/components/part-icon";
+import ProductQuoteCta from "@/components/product-quote-cta";
 
-const PRICE_RANGES = [
-  { label: "Under $25",     min: 0,   max: 25 },
-  { label: "$25 – $75",     min: 25,  max: 75 },
-  { label: "$75 – $150",    min: 75,  max: 150 },
-  { label: "$150 – $300",   min: 150, max: 300 },
-  { label: "$300+",         min: 300, max: Infinity },
-];
-
-type SortKey = "relevance" | "price-asc" | "price-desc" | "rating" | "reviews";
+type SortKey = "relevance" | "rating" | "reviews";
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -53,15 +45,9 @@ function StockBadge({ part }: { part: Product }) {
 
 function ResultCard({
   part,
-  addedId,
-  onAdd,
 }: {
   part: Product;
-  addedId: number | null;
-  onAdd: (part: Product) => void;
 }) {
-  const savings = Math.round(((part.was - part.price) / part.was) * 100);
-
   return (
     <div className="rounded-xl border border-zinc-800 bg-zinc-900 overflow-hidden hover:border-zinc-700 transition-all duration-150 flex flex-col">
       <Link href={`/part/${part.id}`} className="relative block">
@@ -71,11 +57,6 @@ function ResultCard({
           className="h-32"
           iconClassName="h-9 w-9"
         />
-        {savings > 0 && (
-          <span className="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">
-            SAVE {savings}%
-          </span>
-        )}
       </Link>
 
       <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-zinc-800 bg-zinc-950/60">
@@ -113,41 +94,7 @@ function ResultCard({
           </span>
         </div>
 
-        <div className="mt-auto flex items-end justify-between gap-2">
-          <div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-bold text-white">
-                ${part.price.toFixed(2)}
-              </span>
-              <span className="text-xs text-zinc-600 line-through">
-                ${part.was.toFixed(2)}
-              </span>
-            </div>
-            <span className="inline-block text-[10px] font-semibold text-emerald-400 bg-emerald-950/50 border border-emerald-900/50 rounded px-1.5 py-0.5 mt-0.5">
-              Save {savings}%
-            </span>
-          </div>
-          <button
-            onClick={() => onAdd(part)}
-            disabled={!part.inStock}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors shrink-0 ${
-              addedId === part.id
-                ? "bg-emerald-600 text-white"
-                : part.inStock
-                ? "bg-red-600 hover:bg-red-500 text-white"
-                : "bg-zinc-700 text-zinc-500 cursor-not-allowed"
-            }`}
-          >
-            {addedId === part.id ? (
-              "Added!"
-            ) : (
-              <>
-                <ShoppingCart className="h-3.5 w-3.5" />
-                Add
-              </>
-            )}
-          </button>
-        </div>
+        <ProductQuoteCta name={part.name} sku={part.sku} callLabel="Call Now (1-844-408-3004)" className="mt-auto pt-3" />
       </div>
     </div>
   );
@@ -155,21 +102,18 @@ function ResultCard({
 
 function SearchContent() {
   const rawParams = useSearchParams();
-  const { addToCart } = useCart();
 
   const [query, setQuery]                   = useState(rawParams.get("q") ?? "");
   const [selectedCats, setSelectedCats]     = useState<string[]>([]);
-  const [priceRange, setPriceRange]         = useState<{ label: string; min: number; max: number } | null>(null);
   const [sortBy, setSortBy]                 = useState<SortKey>("relevance");
   const [showFilters, setShowFilters]       = useState(false);
-  const [addedId, setAddedId]               = useState<number | null>(null);
 
   const vehicleYear  = rawParams.get("year")  ?? "";
   const vehicleMake  = rawParams.get("make")  ?? "";
   const vehicleModel = rawParams.get("model") ?? "";
   const hasVehicle = Boolean(vehicleYear && vehicleMake && vehicleModel);
 
-  const activeFilterCount = selectedCats.length + (priceRange ? 1 : 0);
+  const activeFilterCount = selectedCats.length;
 
   const exactMatches = useMemo(
     () => (query.trim() ? getExactMatches(query) : []),
@@ -197,24 +141,12 @@ function SearchContent() {
       parts = parts.filter((p) => selectedCats.includes(p.category));
     }
 
-    if (priceRange) {
-      parts = parts.filter((p) => p.price >= priceRange.min && p.price <= priceRange.max);
-    }
-
     switch (sortBy) {
-      case "price-asc":  return [...parts].sort((a, b) => a.price - b.price);
-      case "price-desc": return [...parts].sort((a, b) => b.price - a.price);
       case "rating":     return [...parts].sort((a, b) => b.rating - a.rating);
       case "reviews":    return [...parts].sort((a, b) => b.reviews - a.reviews);
       default:           return parts;
     }
-  }, [query, selectedCats, priceRange, sortBy, hasVehicle, vehicleYear, vehicleMake, vehicleModel]);
-
-  function handleAddToCart(part: Product) {
-    addToCart({ part: part.name, year: vehicleYear, make: vehicleMake, model: vehicleModel, price: part.price });
-    setAddedId(part.id);
-    setTimeout(() => setAddedId(null), 1500);
-  }
+  }, [query, selectedCats, sortBy, hasVehicle, vehicleYear, vehicleMake, vehicleModel]);
 
   function toggleCat(cat: string) {
     setSelectedCats((prev) =>
@@ -224,7 +156,6 @@ function SearchContent() {
 
   function clearAll() {
     setSelectedCats([]);
-    setPriceRange(null);
   }
 
   return (
@@ -273,14 +204,6 @@ function SearchContent() {
                 <Tag className="h-3 w-3" /> {cat} <X className="h-3 w-3 ml-0.5" />
               </button>
             ))}
-            {priceRange && (
-              <button
-                onClick={() => setPriceRange(null)}
-                className="flex items-center gap-1.5 rounded-full bg-red-900/30 border border-red-800/50 text-red-300 text-xs px-3 py-1.5 hover:bg-red-900/50 transition-colors"
-              >
-                {priceRange.label} <X className="h-3 w-3 ml-0.5" />
-              </button>
-            )}
             <button onClick={clearAll} className="text-xs text-zinc-500 hover:text-white transition-colors underline">
               Clear all
             </button>
@@ -346,39 +269,6 @@ function SearchContent() {
               </div>
             </div>
 
-            {/* Price range */}
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-white">Price</h3>
-                {priceRange && (
-                  <button
-                    onClick={() => setPriceRange(null)}
-                    className="text-xs text-red-400 hover:text-red-300 transition-colors"
-                  >
-                    Clear
-                  </button>
-                )}
-              </div>
-              <div className="space-y-1">
-                {PRICE_RANGES.map((range) => {
-                  const active = priceRange?.label === range.label;
-                  return (
-                    <button
-                      key={range.label}
-                      onClick={() => setPriceRange(active ? null : range)}
-                      className={`w-full text-left rounded-lg px-3 py-2 text-sm transition-colors ${
-                        active
-                          ? "bg-red-600 text-white font-medium"
-                          : "text-zinc-400 hover:text-white hover:bg-zinc-800"
-                      }`}
-                    >
-                      {range.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             {activeFilterCount > 0 && (
               <button
                 onClick={clearAll}
@@ -411,8 +301,6 @@ function SearchContent() {
                 className="rounded-lg border border-zinc-700 bg-zinc-800 text-zinc-300 px-3 py-2 text-xs focus:outline-none focus:border-red-500 cursor-pointer"
               >
                 <option value="relevance">Sort: Best Match</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
                 <option value="rating">Highest Rated</option>
                 <option value="reviews">Most Reviewed</option>
               </select>
@@ -424,7 +312,7 @@ function SearchContent() {
                 <p className="text-sm font-semibold text-green-400 mb-3">Exact Match Found</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                   {exactMatches.map((r) => (
-                    <ResultCard key={r.product.id} part={r.product} addedId={addedId} onAdd={handleAddToCart} />
+                    <ResultCard key={r.product.id} part={r.product} />
                   ))}
                 </div>
               </div>
@@ -448,7 +336,7 @@ function SearchContent() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 {results.map((part) => (
-                  <ResultCard key={part.id} part={part} addedId={addedId} onAdd={handleAddToCart} />
+                  <ResultCard key={part.id} part={part} />
                 ))}
               </div>
             )}
