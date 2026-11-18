@@ -2,8 +2,9 @@
 
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { Phone, CheckCircle, Loader2 } from "lucide-react";
+import { CheckCircle, Clock, FileText, Loader2, Phone, ShieldCheck } from "lucide-react";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_TEL, quotePartValue, QUOTE_SECTION_ID } from "@/lib/quote";
+import SmsConsentCheckbox from "@/components/sms-consent-checkbox";
 
 const PHONE_NUMBER = BUSINESS_PHONE_DISPLAY;
 
@@ -73,7 +74,9 @@ function AvailabilityRequestForm() {
 
       setSuccess(true);
       setMessage(
-        "Your request has been submitted! Our team will contact you shortly."
+        result.reference
+          ? `Request ${result.reference} received. A RockAutoTec specialist will contact you shortly with your quote.`
+          : "Your request has been submitted! Our team will contact you shortly."
       );
       form.reset();
     } catch (error) {
@@ -89,212 +92,108 @@ function AvailabilityRequestForm() {
   }
 
   return (
-    <>
-      <section
-        id="check-availability"
-        className="bg-slate-950 px-4 py-14 text-white sm:px-6 lg:px-8"
-      >
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-orange-400">
-              Need an auto part?
-            </p>
+    <section id={QUOTE_SECTION_ID} className="scroll-mt-28 bg-zinc-100 py-16">
+      <div className="container-site grid gap-10 lg:grid-cols-5 lg:items-start">
+        <div className="lg:col-span-2">
+          <p className="eyebrow">Request a quote</p>
+          <h2 className="h-display mt-2 text-4xl text-zinc-900 sm:text-5xl">
+            Tell us the part. <span className="text-brand-600">We&apos;ll source it.</span>
+          </h2>
+          <p className="mt-4 max-w-md text-zinc-600">
+            Send the part you need and your vehicle details. A specialist checks fitment, finds availability
+            from our supplier network and sends you a personal quotation — no obligation.
+          </p>
+          <ul className="mt-6 space-y-3 text-sm text-zinc-700">
+            <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-brand-600" /> Fitment checked against your vehicle — include your VIN for the most accurate match</li>
+            <li className="flex gap-3"><FileText className="h-5 w-5 shrink-0 text-brand-600" /> Itemized quote with part, shipping and tax before you commit</li>
+            <li className="flex gap-3"><Clock className="h-5 w-5 shrink-0 text-brand-600" /> Prefer to talk? Calling is the fastest way to get a price</li>
+          </ul>
+          <a href={BUSINESS_PHONE_TEL} className="btn-dark mt-7">
+            <Phone className="h-4 w-4" /> Call {PHONE_NUMBER}
+          </a>
+        </div>
 
-            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">
-              Check Part Availability
-            </h2>
+        <form
+          key={formKey}
+          onSubmit={handleSubmit}
+          className="card p-5 sm:p-7 lg:col-span-3"
+          aria-describedby="quote-form-note"
+        >
+          <h3 className="font-display text-2xl font-bold uppercase text-zinc-900">Parts quote request</h3>
+          <p id="quote-form-note" className="mt-1 text-xs text-zinc-500">Fields marked * are required.</p>
 
-            <p className="mt-4 max-w-xl text-slate-300">
-              Tell us which part you need and your vehicle details.
-              Our team will review your request and get back to you.
-            </p>
-
-            <a
-              href={BUSINESS_PHONE_TEL}
-              className="mt-6 inline-flex items-center gap-3 rounded-lg bg-orange-500 px-6 py-3 font-bold text-white transition hover:bg-orange-600"
-            >
-              <Phone size={20} />
-              Call {PHONE_NUMBER}
-            </a>
-
-            <p className="mt-3 text-sm text-slate-400">
-              Have your VIN ready? Include it to help us verify fitment.
-            </p>
-          </div>
-
-          <form
-            key={formKey}
-            onSubmit={handleSubmit}
-            className="rounded-2xl bg-white p-5 text-slate-900 shadow-xl sm:p-7"
-          >
-            <h3 className="mb-5 text-xl font-bold">
-              Request a Part
-            </h3>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block text-sm font-semibold">
-                First Name *
-                <input
-                  name="firstName"
-                  type="text"
-                  autoComplete="given-name"
-                  required
-                  maxLength={80}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-                  placeholder="First name"
-                />
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <label className="block">
+              <span className="field-label">First Name *</span>
+              <input name="firstName" type="text" autoComplete="given-name" required maxLength={80} className="field" />
+            </label>
+            <label className="block">
+              <span className="field-label">Last Name *</span>
+              <input name="lastName" type="text" autoComplete="family-name" required maxLength={80} className="field" />
+            </label>
+            <label className="block">
+              <span className="field-label">Email Address *</span>
+              <input name="email" type="email" autoComplete="email" required maxLength={254} className="field" placeholder="you@example.com" />
+            </label>
+            <label className="block">
+              <span className="field-label">Phone Number *</span>
+              <input name="phone" type="tel" autoComplete="tel" required maxLength={30} className="field" placeholder="(555) 555-0123" />
+            </label>
+            <div className="grid grid-cols-3 gap-3 sm:col-span-2">
+              <label className="block">
+                <span className="field-label">Year *</span>
+                <input name="year" type="text" required maxLength={4} inputMode="numeric" pattern="\d{4}" defaultValue={year} className="field" placeholder="2020" />
               </label>
-
-              <label className="block text-sm font-semibold">
-                Last Name *
-                <input
-                  name="lastName"
-                  type="text"
-                  autoComplete="family-name"
-                  required
-                  maxLength={80}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-                  placeholder="Last name"
-                />
+              <label className="block">
+                <span className="field-label">Make *</span>
+                <input name="make" type="text" required maxLength={80} defaultValue={make} className="field" placeholder="Toyota" />
               </label>
-
-              <label className="block text-sm font-semibold">
-                Email Address *
-                <input
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  maxLength={254}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-                  placeholder="you@example.com"
-                />
-              </label>
-
-              <label className="block text-sm font-semibold">
-                Phone Number *
-                <input
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  required
-                  maxLength={30}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-                  placeholder="Your phone number"
-                />
-              </label>
-
-              <label className="block text-sm font-semibold">
-                Vehicle Year *
-                <input
-                  name="year"
-                  type="text"
-                  required
-                  maxLength={4}
-                  inputMode="numeric"
-                  defaultValue={year}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-                  placeholder="e.g. 2020"
-                />
-              </label>
-
-              <label className="block text-sm font-semibold">
-                Make *
-                <input
-                  name="make"
-                  type="text"
-                  required
-                  maxLength={80}
-                  defaultValue={make}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-                  placeholder="e.g. Toyota"
-                />
-              </label>
-
-              <label className="block text-sm font-semibold sm:col-span-2">
-                Model *
-                <input
-                  name="model"
-                  type="text"
-                  required
-                  maxLength={100}
-                  defaultValue={model}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-                  placeholder="e.g. Camry"
-                />
-              </label>
-
-              <label className="block text-sm font-semibold sm:col-span-2">
-                VIN (Optional)
-                <input
-                  name="vin"
-                  type="text"
-                  maxLength={17}
-                  defaultValue={vin}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal uppercase outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-                  placeholder="17-character VIN"
-                />
-              </label>
-
-              <label className="block text-sm font-semibold sm:col-span-2">
-                Which Part Do You Need? *
-                <textarea
-                  name="part"
-                  required
-                  minLength={3}
-                  maxLength={1000}
-                  rows={3}
-                  defaultValue={partValue}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-                  placeholder="Part name, part number, or details"
-                />
+              <label className="block">
+                <span className="field-label">Model *</span>
+                <input name="model" type="text" required maxLength={100} defaultValue={model} className="field" placeholder="Camry" />
               </label>
             </div>
+            <label className="block sm:col-span-2">
+              <span className="field-label">VIN (recommended)</span>
+              <input name="vin" type="text" maxLength={17} defaultValue={vin} className="field font-mono uppercase tracking-wider" placeholder="17-character VIN" />
+            </label>
+            <label className="block sm:col-span-2">
+              <span className="field-label">Which part do you need? *</span>
+              <textarea name="part" required minLength={3} maxLength={1000} rows={3} defaultValue={partValue} className="field" placeholder="Part name, OEM / part number, or a description of the problem" />
+            </label>
+            <div className="sm:col-span-2">
+              <SmsConsentCheckbox id="quote-sms-consent" />
+            </div>
+          </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-orange-500 px-5 py-3 font-bold text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {loading ? (
-                <>
-                  <Loader2 size={18} className="animate-spin" />
-                  Submitting...
-                </>
-              ) : (
-                "Check Availability"
-              )}
-            </button>
-
-            {message && (
-              <p
-                role={success ? "status" : "alert"}
-                className={`mt-4 flex items-start gap-2 text-sm ${
-                  success ? "text-green-700" : "text-red-600"
-                }`}
-              >
-                {success && (
-                  <CheckCircle size={18} className="shrink-0" />
-                )}
-                {message}
-              </p>
+          <button type="submit" disabled={loading} className="btn-red mt-5 w-full !py-3.5">
+            {loading ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Submitting…
+              </>
+            ) : (
+              "Send Quote Request"
             )}
+          </button>
 
-            <p className="mt-3 text-center text-xs text-slate-500">
-              Please verify vehicle fitment with our team before ordering.
+          {message && (
+            <p
+              role={success ? "status" : "alert"}
+              className={`mt-4 flex items-start gap-2 rounded-md px-3 py-2.5 text-sm ${
+                success ? "border border-emerald-200 bg-emerald-50 text-emerald-900" : "border border-rose-200 bg-rose-50 text-rose-800"
+              }`}
+            >
+              {success && <CheckCircle className="mt-0.5 h-4 w-4 shrink-0" />}
+              {message}
             </p>
-          </form>
-        </div>
-      </section>
+          )}
 
-      <a
-        href={BUSINESS_PHONE_TEL}
-        aria-label={`Call RockAutoTec at ${PHONE_NUMBER}`}
-        className="fixed bottom-5 right-5 z-50 inline-flex min-w-40 items-center justify-center gap-2 rounded-full bg-orange-500 px-7 py-4 font-bold text-white shadow-2xl transition hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
-      >
-        <Phone size={21} />
-        <span>Call Now</span>
-      </a>
-    </>
+          <p className="mt-3 text-center text-xs text-zinc-500">
+            Submitting a request doesn&apos;t place an order. We never ask for card details by web form, email or text.
+          </p>
+        </form>
+      </div>
+    </section>
   );
 }

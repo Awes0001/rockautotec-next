@@ -1,111 +1,100 @@
 @import "tailwindcss";
 
 /*
- * Premium navy/gold rebrand.
- * RockAutoTec previously used Tailwind's built-in `zinc` (neutrals) and
- * `red` (brand accent) palettes throughout every page. Rather than editing
- * className strings across 25+ files, we override those two palettes'
- * underlying color tokens here — every existing `bg-zinc-950`, `text-red-500`,
- * etc. across the whole site picks up the new colors automatically, with
- * zero changes to component markup, logic, or routes.
- *
- * A handful of genuinely alarm-semantic spots (Out of Stock labels, VIN
- * decode errors, login error banners) were intentionally switched to the
- * untouched `rose` scale in their own files so they still read as "red alert"
- * rather than turning gold along with the rest of the brand accent.
+ * RockAutoTec design system — white / light-grey surfaces, black ink, and a
+ * strong automotive red for calls to action. Headlines use a condensed,
+ * uppercase display face; body copy uses Inter.
  */
 @theme {
-  /* Navy — replaces zinc as the neutral/background scale (#08111f at 950) */
-  --color-zinc-50: #eef2f7;
-  --color-zinc-100: #dde4ed;
-  --color-zinc-200: #b9c7d6;
-  --color-zinc-300: #94a9c0;
-  --color-zinc-400: #6f8caa;
-  --color-zinc-500: #4d6d8c;
-  --color-zinc-600: #38536d;
-  --color-zinc-700: #283c52;
-  --color-zinc-800: #182739;
-  --color-zinc-900: #0f1a29;
-  --color-zinc-950: #08111f;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", ui-sans-serif, sans-serif;
 
-  /* Gold — replaces red as the brand accent scale (#d4af37 at 500) */
-  --color-red-50: #fbf6e7;
-  --color-red-100: #f7edd0;
-  --color-red-200: #efdba1;
-  --color-red-300: #e7c972;
-  --color-red-400: #ddbb4f;
-  --color-red-500: #d4af37;
-  --color-red-600: #b8932a;
-  --color-red-700: #93741f;
-  --color-red-800: #6e5717;
-  --color-red-900: #4a3a0f;
-  --color-red-950: #2c220a;
-
-  /*
-   * CTA — a genuine red, purely additive (does not override any existing
-   * token). Nothing referenced `cta-*` before this, so adding it cannot
-   * change how any other page renders. Used only for primary action buttons
-   * on the homepage per the "Deep Blue primary / Gold accent / Red CTA"
-   * color system, keeping that distinction separate from the brand-gold
-   * scale above (which still lives under `red-*` everywhere else).
-   */
-  --color-cta-50: #fef2f2;
-  --color-cta-100: #fee2e2;
-  --color-cta-400: #f87171;
-  --color-cta-500: #ef4444;
-  --color-cta-600: #dc2626;
-  --color-cta-700: #b91c1c;
-  --color-cta-800: #991b1b;
+  --color-brand-50: #fff1f1;
+  --color-brand-100: #ffdfdf;
+  --color-brand-500: #f0262d;
+  --color-brand-600: #e10600;
+  --color-brand-700: #b80500;
+  --color-brand-800: #8f0400;
+  --color-ink: #0d0d0d;
 }
 
 :root {
-  --background: #08111f;
-  --foreground: #ffffff;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --background: #ffffff;
+  --foreground: #18181b;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Brand marquee animation */
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  animation: marquee-scroll 32s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
-}
 
-/* Promo banner message fade/slide transition */
-@keyframes promo-fade-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+  .h-display {
+    @apply font-display font-extrabold uppercase leading-[0.95] tracking-tight;
+  }
 
-.animate-promo-fade {
-  animation: promo-fade-in 0.4s ease-out;
-}
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-brand-600;
+  }
 
-/* Subtle blueprint grid used behind the hero */
-.bg-blueprint-grid {
-  background-image:
-    linear-gradient(rgba(96, 165, 250, 0.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(96, 165, 250, 0.18) 1px, transparent 1px);
-  background-size: 40px 40px;
+  .btn-red,
+  .btn-dark,
+  .btn-outline,
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-red {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-zinc-800;
+  }
+  .btn-outline {
+    @apply border border-zinc-300 bg-white text-zinc-900 hover:border-zinc-900;
+  }
+  .btn-ghost-light {
+    @apply border border-white/40 bg-white/5 text-white hover:bg-white/15;
+  }
+
+  .card {
+    @apply rounded-lg border border-zinc-200 bg-white shadow-sm;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-bold uppercase tracking-wider text-zinc-700;
+  }
+  .field {
+    @apply w-full rounded-md border border-zinc-300 bg-white px-3 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-100;
+  }
+
+  /* Long-form policy and legal pages. */
+  .policy h2 {
+    @apply mt-10 scroll-mt-32 font-display text-2xl font-bold uppercase tracking-tight text-zinc-900;
+  }
+  .policy h3 {
+    @apply mt-6 text-base font-bold text-zinc-900;
+  }
+  .policy p,
+  .policy li {
+    @apply text-[15px] leading-7 text-zinc-700;
+  }
+  .policy p {
+    @apply mt-3;
+  }
+  .policy ul {
+    @apply mt-3 list-disc space-y-1.5 pl-6;
+  }
+  .policy ol {
+    @apply mt-3 list-decimal space-y-1.5 pl-6;
+  }
+  .policy a {
+    @apply font-semibold text-brand-700 underline underline-offset-2;
+  }
+  .policy strong {
+    @apply text-zinc-900;
+  }
 }

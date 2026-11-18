@@ -1,122 +1,108 @@
 import type { Metadata, Viewport } from "next";
-import { GoogleAnalytics } from "@next/third-parties/google";
-import Script from "next/script";
+import { Barlow_Condensed, Inter } from "next/font/google";
+import Analytics from "@/components/analytics";
 import "./globals.css";
-import Providers from "./providers";
 import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
+import MobileCallBar from "@/components/mobile-call-bar";
 import CallTracker from "@/components/call-tracker";
+import { BUSINESS } from "@/lib/business";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const barlow = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-barlow",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#dc2626",
+  themeColor: "#e10600",
 };
 
+const DESCRIPTION =
+  "RockAutoTec sources OEM and aftermarket auto parts for mechanics, repair shops, fleets and vehicle owners across the US. Every part is VIN-checked and quoted individually — call 1-844-408-3004 or request a quote.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.rockautotec.com"),
+  metadataBase: new URL(BUSINESS.siteUrl),
   title: {
-    default: "RockAutoTec — Professional Auto Parts | OEM & Aftermarket",
+    default: "RockAutoTec — OEM & Aftermarket Auto Parts Sourcing",
     template: "%s | RockAutoTec",
   },
-  description:
-    "Shop 1,500+ OEM and aftermarket auto parts at RockAutoTec. Trusted by repair shops, fleets, and mechanics nationwide. Free shipping on orders $75+. Expert fitment guarantee.",
-  keywords: [
-    "auto parts",
-    "car parts",
-    "OEM auto parts",
-    "aftermarket parts",
-    "brake pads",
-    "spark plugs",
-    "engine parts",
-    "suspension parts",
-    "auto parts online",
-    "discount auto parts",
-    "auto parts store",
-    "mechanic supplies",
-    "fleet auto parts",
-  ],
-  authors: [{ name: "RockAutoTec LLC" }],
-  creator: "RockAutoTec LLC",
-  publisher: "RockAutoTec LLC",
+  description: DESCRIPTION,
+  applicationName: "RockAutoTec",
+  authors: [{ name: BUSINESS.legalName }],
+  creator: BUSINESS.legalName,
+  publisher: BUSINESS.legalName,
   category: "Automotive",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://www.rockautotec.com",
+    url: BUSINESS.siteUrl,
     siteName: "RockAutoTec",
-    title: "RockAutoTec — Professional Auto Parts",
-    description:
-      "Shop 1,500+ OEM and aftermarket auto parts. Trusted by repair shops and fleets nationwide. Free shipping on orders $75+.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "RockAutoTec — Professional Auto Parts",
-      },
-    ],
+    title: "RockAutoTec — OEM & Aftermarket Auto Parts Sourcing",
+    description: DESCRIPTION,
+    images: [{ url: "/images/hero-performance-garage.webp", width: 1600, height: 1067, alt: "Performance car in a workshop garage" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "RockAutoTec — Professional Auto Parts",
-    description:
-      "Shop 1,500+ OEM and aftermarket auto parts. Free shipping on orders $75+.",
-    images: ["/og-image.jpg"],
+    title: "RockAutoTec — OEM & Aftermarket Auto Parts Sourcing",
+    description: DESCRIPTION,
+    images: ["/images/hero-performance-garage.webp"],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-  alternates: {
-    canonical: "https://www.rockautotec.com",
-  },
-  verification: {
-    google: "rockautotec-google-site-verification",
+  alternates: { canonical: "/" },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AutoPartsStore",
+  name: BUSINESS.name,
+  legalName: BUSINESS.legalName,
+  url: BUSINESS.siteUrl,
+  telephone: BUSINESS.phoneE164,
+  email: BUSINESS.email,
+  areaServed: "US",
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: BUSINESS.phoneE164,
+    email: BUSINESS.email,
+    contactType: "sales",
+    areaServed: "US",
+    availableLanguage: "English",
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="antialiased bg-zinc-950 text-white min-h-screen">
-        <Providers>
-          <Navbar />
-          <CallTracker />
-          <main>{children}</main>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-red-600 focus:px-4 focus:py-2 focus:text-white focus:font-semibold"
-          >
-            Skip to main content
-          </a>
-        </Providers>
+    <html lang="en" className={`scroll-smooth ${inter.variable} ${barlow.variable}`}>
+      <body className="min-h-screen bg-white font-sans text-zinc-900 antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand-600 focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
+        >
+          Skip to main content
+        </a>
+        <Navbar />
+        <CallTracker />
+        <main id="main-content" className="pb-16 lg:pb-0">
+          {children}
+        </main>
+        <Footer />
+        <MobileCallBar />
 
-        <GoogleAnalytics gaId="G-QMTF5JVRYW" />
-
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-18132637023"
-          strategy="afterInteractive"
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <Script id="google-ads-tag" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            window.gtag = window.gtag || gtag;
-            window.gtag('js', new Date());
-            window.gtag('config', 'AW-18132637023');
-          `}
-        </Script>
+
+        <Analytics />
       </body>
     </html>
   );

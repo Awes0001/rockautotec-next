@@ -12,7 +12,7 @@ export default async function PartsPage({ searchParams }: Props) {
   const hasVehicle = Boolean(year && make && model);
 
   return (
-    <div className="min-h-screen bg-zinc-950">
+    <div className="min-h-screen bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
         {/* ── Header ────────────────────────────────────────────────────── */}
@@ -20,19 +20,19 @@ export default async function PartsPage({ searchParams }: Props) {
           {hasVehicle ? (
             <>
               <p className="text-sm text-zinc-500 mb-1.5">Parts for your vehicle</p>
-              <h1 className="text-2xl sm:text-3xl font-bold text-white">
+              <h1 className="text-2xl sm:text-3xl font-bold text-zinc-900">
                 {year} {make} {model}
               </h1>
-              <p className="text-zinc-400 text-sm mt-1.5">
+              <p className="text-zinc-600 text-sm mt-1.5">
                 Select a category below to find compatible parts
               </p>
             </>
           ) : (
             <>
-              <h1 className="text-2xl sm:text-3xl font-bold text-white">
+              <h1 className="text-2xl sm:text-3xl font-bold text-zinc-900">
                 Shop All Categories
               </h1>
-              <p className="text-zinc-400 text-sm mt-1.5">
+              <p className="text-zinc-600 text-sm mt-1.5">
                 Browse our full catalog of {ALL_PRODUCTS.length.toLocaleString()}+ quality auto parts
               </p>
             </>
@@ -42,13 +42,13 @@ export default async function PartsPage({ searchParams }: Props) {
         {/* ── Search shortcut ───────────────────────────────────────────── */}
         <Link
           href="/search"
-          className="flex items-center gap-3 rounded-xl border border-zinc-700 bg-zinc-900 hover:border-zinc-600 px-4 py-3.5 mb-8 transition-colors group"
+          className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 hover:border-zinc-300 px-4 py-3.5 mb-8 transition-colors group"
         >
-          <Search className="h-4 w-4 text-zinc-500 group-hover:text-red-400 transition-colors shrink-0" />
-          <span className="text-sm text-zinc-500 group-hover:text-zinc-300 transition-colors">
+          <Search className="h-4 w-4 text-zinc-500 group-hover:text-brand-600 transition-colors shrink-0" />
+          <span className="text-sm text-zinc-500 group-hover:text-zinc-700 transition-colors">
             Search for a specific part, brand, SKU, or OEM number…
           </span>
-          <span className="ml-auto text-xs text-zinc-600 shrink-0">Search →</span>
+          <span className="ml-auto text-xs text-zinc-400 shrink-0">Search →</span>
         </Link>
 
         {/* ── Category grid ─────────────────────────────────────────────── */}
@@ -65,7 +65,7 @@ export default async function PartsPage({ searchParams }: Props) {
               <Link
                 key={name}
                 href={href}
-                className="group relative rounded-xl border border-zinc-800 bg-zinc-900 overflow-hidden hover:border-red-600/50 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-red-950/30"
+                className="group relative rounded-xl border border-zinc-200 bg-zinc-50 overflow-hidden hover:border-brand-100 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-zinc-900/10"
               >
                 <PartIcon
                   category={name}
@@ -76,23 +76,23 @@ export default async function PartsPage({ searchParams }: Props) {
 
                 {/* Label */}
                 <div className="p-3 pr-7">
-                  <p className="text-xs sm:text-sm font-semibold text-white group-hover:text-red-400 transition-colors leading-tight">
+                  <p className="text-xs sm:text-sm font-semibold text-zinc-900 group-hover:text-brand-600 transition-colors leading-tight">
                     {name}
                   </p>
                   <p className="text-[11px] text-zinc-500 mt-0.5">{count} parts</p>
                 </div>
 
-                <ChevronRight className="absolute right-2.5 bottom-3.5 h-3.5 w-3.5 text-zinc-700 group-hover:text-red-500 transition-colors" />
+                <ChevronRight className="absolute right-2.5 bottom-3.5 h-3.5 w-3.5 text-zinc-300 group-hover:text-brand-600 transition-colors" />
               </Link>
             );
           })}
         </div>
 
         {hasVehicle && (
-          <div className="mt-8 pt-6 border-t border-zinc-800">
+          <div className="mt-8 pt-6 border-t border-zinc-200">
             <Link
               href="/"
-              className="text-sm text-zinc-400 hover:text-white transition-colors"
+              className="text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
             >
               ← Change Vehicle
             </Link>

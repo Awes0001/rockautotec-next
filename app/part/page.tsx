@@ -1,79 +1,10 @@
-"use client";
+import { redirect } from "next/navigation";
+import { quoteHref } from "@/lib/quote";
 
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
-import ProductQuoteCta from "@/components/product-quote-cta";
+type Props = { searchParams: Promise<{ part?: string; year?: string; make?: string; model?: string }> };
 
-function PartDetail() {
-  const searchParams = useSearchParams();
-  const part = decodeURIComponent(searchParams.get("part") ?? "");
-  const year = searchParams.get("year") ?? "";
-  const make = searchParams.get("make") ?? "";
-  const model = searchParams.get("model") ?? "";
-  if (!part) {
-    return (
-      <main className="min-h-screen bg-gray-950 flex items-center justify-center">
-        <p className="text-white">Part not found.</p>
-      </main>
-    );
-  }
-
-  return (
-    <main className="min-h-screen bg-gray-950 px-4 py-10">
-      <div className="max-w-2xl mx-auto">
-        <p className="text-gray-400 text-sm mb-1">{year} {make} {model}</p>
-        <h1 className="text-3xl font-bold text-white mb-6">{part}</h1>
-        <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6 mb-6">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="bg-gray-800 rounded-xl p-4 text-4xl">🔧</div>
-            <div>
-              <h2 className="text-white text-xl font-semibold">{part}</h2>
-              <p className="text-gray-400 text-sm">OEM Compatible Part</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="bg-gray-800 rounded-xl p-4">
-              <p className="text-gray-400 text-xs mb-1">Fits Vehicle</p>
-              <p className="text-white font-medium">{year} {make} {model}</p>
-            </div>
-            <div className="bg-gray-800 rounded-xl p-4">
-              <p className="text-gray-400 text-xs mb-1">Availability</p>
-              <p className="text-green-400 font-medium">✅ In Stock</p>
-            </div>
-            <div className="bg-gray-800 rounded-xl p-4">
-              <p className="text-gray-400 text-xs mb-1">Condition</p>
-              <p className="text-white font-medium">Brand New</p>
-            </div>
-            <div className="bg-gray-800 rounded-xl p-4">
-              <p className="text-gray-400 text-xs mb-1">Warranty</p>
-              <p className="text-white font-medium">1 Year</p>
-            </div>
-          </div>
-        </div>
-        <ProductQuoteCta
-          name={part}
-          year={year}
-          make={make}
-          model={model}
-          callLabel="Call Now (1-844-408-3004)"
-          className="mb-6"
-        />
-        <Link
-          href={`/parts?year=${year}&make=${make}&model=${model}`}
-          className="text-gray-400 hover:text-white text-sm transition-colors"
-        >
-          ← Back to Categories
-        </Link>
-      </div>
-    </main>
-  );
-}
-
-export default function PartPage() {
-  return (
-    <Suspense>
-      <PartDetail />
-    </Suspense>
-  );
+/** Legacy query-string part links now go straight to the quote form, prefilled. */
+export default async function LegacyPartPage({ searchParams }: Props) {
+  const { part = "", year, make, model } = await searchParams;
+  redirect(quoteHref({ name: part, year, make, model }));
 }

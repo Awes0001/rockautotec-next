@@ -23,7 +23,7 @@ export default function ProductGallery({ images, category, iconName, alt }: Prod
   return (
     <div className="space-y-3">
       {/* Main image — zooms on hover */}
-      <div className="relative rounded-2xl overflow-hidden border border-zinc-800 aspect-[4/3] cursor-zoom-in">
+      <div className="relative rounded-2xl overflow-hidden border border-zinc-200 aspect-[4/3] cursor-zoom-in">
         {isRealImageUrl(activeToken) ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={activeToken} alt={alt} loading="lazy" className="w-full h-full object-cover" />
@@ -48,7 +48,7 @@ export default function ProductGallery({ images, category, iconName, alt }: Prod
               onClick={() => setActive(i)}
               aria-label={`Show image ${i + 1}`}
               className={`relative rounded-lg overflow-hidden border-2 aspect-square transition-colors ${
-                i === active ? "border-red-500" : "border-zinc-800 hover:border-zinc-600"
+                i === active ? "border-brand-600" : "border-zinc-200 hover:border-zinc-300"
               }`}
             >
               {isRealImageUrl(token) ? (

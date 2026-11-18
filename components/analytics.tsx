@@ -1,0 +1,30 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import Script from "next/script";
+import { GoogleAnalytics } from "@next/third-parties/google";
+
+/**
+ * Google Analytics + Google Ads tags for public pages. Not loaded on private
+ * quotation links (their URL contains the customer's secret token) or on the
+ * staff dashboard, so neither ever reaches a third party.
+ */
+export default function Analytics() {
+  const pathname = usePathname() ?? "";
+  if (pathname.startsWith("/quote/") || pathname.startsWith("/admin")) return null;
+  return (
+    <>
+      <GoogleAnalytics gaId="G-QMTF5JVRYW" />
+      <Script src="https://www.googletagmanager.com/gtag/js?id=AW-18132637023" strategy="afterInteractive" />
+      <Script id="google-ads-tag" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){window.dataLayer.push(arguments);}
+          window.gtag = window.gtag || gtag;
+          window.gtag('js', new Date());
+          window.gtag('config', 'AW-18132637023');
+        `}
+      </Script>
+    </>
+  );
+}

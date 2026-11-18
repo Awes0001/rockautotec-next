@@ -1,342 +1,184 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Shield, ArrowRight, Mail } from "lucide-react";
+import PolicyPage from "@/components/policy-page";
+import { BUSINESS } from "@/lib/business";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "How RockAutoTec LLC collects, uses, protects and shares personal information, phone numbers and SMS consent.",
+  alternates: { canonical: "/privacy" },
+};
 
 const SECTIONS = [
-  {
-    id: "information-we-collect",
-    title: "1. Information We Collect",
-    content: [
-      {
-        sub: "Information You Provide",
-        body: `When you create an account, place an order, or contact our support team, we collect information you
-        provide directly to us, including: your name, email address, mailing and billing address, phone number,
-        payment card information (processed securely via our payment processor — we never store raw card numbers),
-        vehicle information (year, make, model) used to find compatible parts, and any messages or attachments
-        you send to our support team.`,
-      },
-      {
-        sub: "Information Collected Automatically",
-        body: `When you visit our website or use our mobile app, we automatically collect certain information,
-        including: IP address and approximate geographic location, browser type and version, operating system,
-        referring URLs, pages visited and time spent on each page, search terms used on our site, items added
-        to your cart, and click-through data from our emails.`,
-      },
-      {
-        sub: "Information from Third Parties",
-        body: `We may receive information about you from third parties, including: our payment processors
-        (Stripe, PayPal) for fraud prevention and payment verification; advertising partners who help us
-        reach you on other platforms; and shipping carriers who provide delivery updates and address
-        validation services.`,
-      },
-    ],
-  },
-  {
-    id: "how-we-use",
-    title: "2. How We Use Your Information",
-    content: [
-      {
-        sub: "Order Fulfillment",
-        body: `We use your information primarily to process and fulfill your orders, communicate order status
-        and shipping updates, process returns and exchanges, provide customer support, and verify your identity
-        and prevent fraud.`,
-      },
-      {
-        sub: "Site Improvement & Personalization",
-        body: `We use collected data to improve our website, catalog, and product recommendations; personalize
-        your shopping experience by surfacing relevant parts for your vehicles; conduct analytics to understand
-        how customers use our site; and fix technical issues.`,
-      },
-      {
-        sub: "Marketing Communications",
-        body: `With your consent, we may send you promotional emails about sales, new products, and maintenance
-        tips. You can unsubscribe at any time using the link at the bottom of any marketing email, or by
-        contacting us at privacy@rockautotec.com. We do not sell your email address to third parties for
-        their marketing purposes.`,
-      },
-      {
-        sub: "Legal & Safety",
-        body: `We may use or disclose your information to comply with applicable laws and regulations, respond
-        to lawful requests from law enforcement or government agencies, protect the rights and safety of
-        RockAutoTec, our customers, and the public, and enforce our Terms of Service.`,
-      },
-    ],
-  },
-  {
-    id: "information-sharing",
-    title: "3. How We Share Your Information",
-    content: [
-      {
-        sub: "Service Providers",
-        body: `We share your information with trusted third-party service providers who assist us in operating
-        our business. These include shipping carriers (UPS, FedEx, USPS) to fulfill deliveries; payment
-        processors (Stripe, PayPal) to handle transactions securely; email service providers for transactional
-        and marketing emails; analytics providers (Google Analytics) to measure site performance; and fraud
-        prevention services. All service providers are contractually obligated to use your data only as
-        directed by us and in compliance with applicable privacy laws.`,
-      },
-      {
-        sub: "Business Transfers",
-        body: `If RockAutoTec is involved in a merger, acquisition, or sale of all or substantially all of
-        its assets, your information may be transferred as part of that transaction. We will notify you via
-        email or a prominent website notice before your information is transferred and becomes subject to a
-        different privacy policy.`,
-      },
-      {
-        sub: "What We Do Not Do",
-        body: `We do not sell, rent, or trade your personal information to third parties for their own
-        marketing purposes. We do not share your data with data brokers. We do not share your vehicle or
-        purchase data with insurance companies without your explicit consent.`,
-      },
-    ],
-  },
-  {
-    id: "cookies",
-    title: "4. Cookies & Tracking Technologies",
-    content: [
-      {
-        sub: "Types of Cookies We Use",
-        body: `Essential Cookies: Required for the site to function (shopping cart, login sessions). These
-        cannot be disabled without breaking site functionality. Analytics Cookies: Help us understand how
-        visitors use our site (Google Analytics). Preference Cookies: Remember your vehicle selections and
-        display preferences. Marketing Cookies: Used to show you relevant ads on other websites (Google
-        Ads, Facebook Pixel). You can manage marketing cookies through your browser settings or opt-out
-        tools provided by the respective platforms.`,
-      },
-      {
-        sub: "Your Cookie Choices",
-        body: `You can control cookie settings through your browser's privacy settings. Note that disabling
-        certain cookies may impact site functionality. We honor browser-level "Do Not Track" signals for
-        analytics purposes.`,
-      },
-    ],
-  },
-  {
-    id: "data-security",
-    title: "5. Data Security",
-    content: [
-      {
-        sub: "How We Protect Your Data",
-        body: `We implement industry-standard security measures to protect your personal information,
-        including 256-bit SSL/TLS encryption for all data transmitted between your browser and our servers;
-        PCI-DSS compliant payment processing (card numbers are never stored on our servers); access controls
-        limiting employee access to personal data on a need-to-know basis; regular security audits and
-        penetration testing; and two-factor authentication for administrative systems.`,
-      },
-      {
-        sub: "Data Breach Notification",
-        body: `In the event of a data breach that affects your personal information, we will notify you
-        by email within 72 hours of discovery (or as required by applicable law), describe the nature of
-        the breach, and provide guidance on steps you can take to protect yourself.`,
-      },
-    ],
-  },
-  {
-    id: "your-rights",
-    title: "6. Your Rights & Choices",
-    content: [
-      {
-        sub: "Access & Correction",
-        body: `You have the right to access the personal information we hold about you and to request
-        correction of any inaccurate data. You can view and update most of your account information by
-        logging into My Account → Profile. For other requests, contact us at privacy@rockautotec.com.`,
-      },
-      {
-        sub: "Data Deletion",
-        body: `You may request deletion of your personal information by contacting us at
-        privacy@rockautotec.com. We will process deletion requests within 30 days, subject to legal
-        retention requirements (e.g., we must retain financial records for 7 years). Deletion of
-        your account will also delete your order history from our customer-facing systems.`,
-      },
-      {
-        sub: "California Residents (CCPA)",
-        body: `California residents have additional rights under the California Consumer Privacy Act (CCPA),
-        including the right to know what personal information we collect, use, and share; the right to
-        delete personal information; the right to opt-out of the sale of personal information
-        (we do not sell your data); and the right to non-discrimination for exercising your privacy rights.
-        To submit a CCPA request, contact us at privacy@rockautotec.com.`,
-      },
-    ],
-  },
-  {
-    id: "data-retention",
-    title: "7. Data Retention",
-    content: [
-      {
-        sub: "",
-        body: `We retain your personal information for as long as your account is active or as needed to
-        provide you with services. Specifically: account information is retained until you request deletion;
-        order history is retained for 7 years for tax and legal compliance; inactive accounts are purged
-        after 5 years of inactivity; server logs are retained for 90 days; and marketing consent records
-        are retained for 3 years after your last interaction.`,
-      },
-    ],
-  },
-  {
-    id: "children",
-    title: "8. Children's Privacy",
-    content: [
-      {
-        sub: "",
-        body: `Our website is not directed to children under the age of 16. We do not knowingly collect
-        personal information from children under 16. If we become aware that we have collected personal
-        information from a child under 16, we will take steps to delete that information promptly. If
-        you believe we have inadvertently collected information from a child, please contact us at
-        privacy@rockautotec.com.`,
-      },
-    ],
-  },
-  {
-    id: "changes",
-    title: "9. Changes to This Policy",
-    content: [
-      {
-        sub: "",
-        body: `We may update this Privacy Policy from time to time to reflect changes in our practices
-        or applicable law. We will notify you of material changes by email (to the address associated
-        with your account) at least 30 days before the changes take effect, or by posting a prominent
-        notice on our website. Your continued use of our services after the effective date constitutes
-        acceptance of the updated policy.`,
-      },
-    ],
-  },
+  { id: "scope", label: "Scope" },
+  { id: "collect", label: "Information we collect" },
+  { id: "use", label: "How we use information" },
+  { id: "sms", label: "Phone numbers & SMS consent" },
+  { id: "sharing", label: "How we share information" },
+  { id: "payments", label: "Payment information" },
+  { id: "cookies", label: "Cookies & analytics" },
+  { id: "security", label: "How we protect information" },
+  { id: "retention", label: "Retention" },
+  { id: "choices", label: "Your choices & rights" },
+  { id: "children", label: "Children" },
+  { id: "changes", label: "Changes & contact" },
 ];
-
-const TABLE_OF_CONTENTS = SECTIONS.map(({ id, title }) => ({ id, title }));
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-zinc-950 text-white">
+    <PolicyPage
+      title="Privacy Policy"
+      intro="How RockAutoTec LLC collects, uses, protects and shares your information — including your phone number and SMS consent."
+      sections={SECTIONS}
+    >
+      <h2 id="scope">Scope</h2>
+      <p>
+        This Privacy Policy explains how {BUSINESS.legalName} (&ldquo;RockAutoTec,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;)
+        handles personal information collected through rockautotec.com, by phone, by email, by text message, and
+        when we prepare quotations and process order requests. It applies to customers and prospective customers in
+        the United States.
+      </p>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-zinc-900 border-b border-zinc-800">
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at 30% 50%, #dc2626 0%, transparent 65%)" }}
-        />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-          <div className="max-w-2xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-red-600/10 px-4 py-1.5 text-sm text-red-400">
-              <Shield className="h-3.5 w-3.5" />
-              Your Privacy Matters
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-              Privacy <span className="text-red-500">Policy</span>
-            </h1>
-            <p className="mt-4 text-zinc-400 leading-relaxed">
-              RockAutoTec LLC (&ldquo;RockAutoTec,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) respects your privacy.
-              This policy describes what information we collect, how we use it, and your rights regarding your data.
-            </p>
-            <p className="mt-3 text-xs text-zinc-500">
-              Effective date: January 15, 2026 &nbsp;·&nbsp; Last updated: January 15, 2026
-            </p>
-          </div>
-        </div>
-      </section>
+      <h2 id="collect">Information we collect</h2>
+      <h3>Information you give us</h3>
+      <ul>
+        <li><strong>Contact details:</strong> name, email address, phone number and, for business customers, company name.</li>
+        <li><strong>Vehicle details:</strong> year, make, model, trim, engine and Vehicle Identification Number (VIN), used to confirm part fitment.</li>
+        <li><strong>Request and order details:</strong> the parts you ask about, quotations you receive, quantities you confirm, notes you send us, and order history.</li>
+        <li><strong>Billing and shipping addresses</strong> you provide when accepting a quotation.</li>
+        <li><strong>SMS consent records:</strong> whether you opted in or out of text messages, when, how (online form or verbal consent during a call) and the wording you agreed to.</li>
+        <li><strong>Communications:</strong> emails, messages and notes from phone calls with our team.</li>
+      </ul>
+      <h3>Information collected automatically</h3>
+      <p>
+        When you use our website we receive standard technical information such as IP address, browser and device
+        type, pages viewed and referring pages. We record the IP address and time when you submit a form, accept a
+        quotation or give SMS consent, as a record of that action.
+      </p>
+      <h3>Information we do not collect through our website</h3>
+      <p>
+        We do not collect payment card numbers, card security codes (CVV) or card expiry dates through our website
+        forms, by email or by text message. See <a href="#payments">Payment information</a>.
+      </p>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-10">
+      <h2 id="use">How we use information</h2>
+      <ul>
+        <li>To respond to your requests, confirm fitment, source parts and prepare quotations.</li>
+        <li>To process order requests, arrange payment, ship orders and provide tracking.</li>
+        <li>To provide customer care, handle returns, warranty claims and disputes.</li>
+        <li>To send transactional messages by email, phone or — only if you consented — text message.</li>
+        <li>To keep records required for accounting, tax, fraud prevention, chargeback responses and legal compliance.</li>
+        <li>To operate, secure and improve our website, including measuring which pages and advertisements lead to calls and quote requests.</li>
+      </ul>
 
-          {/* Sidebar TOC */}
-          <aside className="lg:col-span-1">
-            <div className="sticky top-24 rounded-xl border border-zinc-800 bg-zinc-900 p-5">
-              <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-widest mb-4">
-                Table of Contents
-              </h3>
-              <nav className="space-y-1">
-                {TABLE_OF_CONTENTS.map(({ id, title }) => (
-                  <a
-                    key={id}
-                    href={`#${id}`}
-                    className="block text-sm text-zinc-400 hover:text-red-400 py-1 transition-colors leading-snug"
-                  >
-                    {title}
-                  </a>
-                ))}
-                <a
-                  href="#contact-privacy"
-                  className="block text-sm text-zinc-400 hover:text-red-400 py-1 transition-colors"
-                >
-                  10. Contact Us
-                </a>
-              </nav>
-            </div>
-          </aside>
+      <h2 id="sms">Phone numbers &amp; SMS consent</h2>
+      <p>
+        <strong>
+          Mobile opt-in, SMS consent, and phone numbers will not be shared with third parties and affiliates for
+          marketing purposes.
+        </strong>
+      </p>
+      <p>
+        We collect SMS consent only when you give it: by ticking the separate, optional SMS checkbox on one of our
+        online forms, or by agreeing verbally during a phone call with a RockAutoTec representative, who records your
+        consent, the date and time, and their name. The checkbox is never pre-selected, and consent is not a condition
+        of purchase.
+      </p>
+      <p>
+        We use your phone number and SMS consent only to send the kinds of messages described in our{" "}
+        <Link href="/terms#sms-terms">SMS Terms</Link> — customer care, delivery notifications, order-related updates
+        and conversational messages about your inquiries. We do not use transactional SMS consent to send marketing
+        messages. Your consent record is stored separately from your general contact details so that opt-ins and
+        opt-outs are tracked accurately.
+      </p>
+      <p>
+        You can opt out at any time by replying <strong>STOP</strong> to any message, or by contacting us at{" "}
+        <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> or <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>.
+        Reply <strong>HELP</strong> for help.
+      </p>
+      <p>
+        Text messages are delivered through our business communications provider, which processes phone numbers and
+        message content only to deliver messages on our behalf and may not use them for its own marketing.
+      </p>
 
-          {/* Main content */}
-          <main className="lg:col-span-3 space-y-12">
+      <h2 id="sharing">How we share information</h2>
+      <p>We do not sell personal information. We share it only as needed to run our business:</p>
+      <ul>
+        <li><strong>Suppliers and distributors</strong> — part, vehicle and shipping details needed to source and ship your order.</li>
+        <li><strong>Shipping carriers</strong> — name, shipping address and phone number to deliver your order.</li>
+        <li><strong>Payment provider</strong> — to process payments you authorize with our team.</li>
+        <li><strong>Service providers</strong> — email delivery, telephone/SMS delivery, website hosting, database hosting and analytics, under obligations to protect the information and use it only for our services.</li>
+        <li><strong>Legal and safety</strong> — when required by law, to respond to lawful requests, to prevent fraud, or to protect our rights, including providing transaction records to card issuers in a chargeback.</li>
+        <li><strong>Business transfers</strong> — as part of a merger, acquisition or sale of assets, subject to this policy.</li>
+      </ul>
+      <p>
+        As stated above, mobile opt-in, SMS consent, and phone numbers are never shared with third parties or
+        affiliates for their marketing purposes.
+      </p>
 
-            {/* Summary callout */}
-            <div className="rounded-xl border border-zinc-700 bg-zinc-800/60 p-6">
-              <h2 className="font-semibold text-white mb-3 text-sm uppercase tracking-wider">Privacy at a Glance</h2>
-              <ul className="space-y-2">
-                {[
-                  "We collect information you provide (account, orders) and usage data (analytics, cookies).",
-                  "We use your data to fulfill orders, improve our site, and (with consent) send marketing emails.",
-                  "We do not sell your personal information to third parties.",
-                  "We use 256-bit SSL encryption and PCI-DSS compliant payment processing.",
-                  "You can access, correct, or request deletion of your data at any time.",
-                  "California residents have additional rights under CCPA.",
-                ].map((point) => (
-                  <li key={point} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                    <Shield className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <h2 id="payments">Payment information</h2>
+      <p>
+        Payments are collected by authorized RockAutoTec staff through our payment provider. Card data is entered
+        into and processed by the payment provider&apos;s systems; RockAutoTec does not store card numbers, CVV codes or
+        expiry dates. We keep only the information needed to reconcile your payment, such as the amount, date and the
+        provider&apos;s transaction reference. Our payment provider is responsible for the security of the card data it
+        processes under the Payment Card Industry Data Security Standard (PCI DSS). We will never ask you to send card
+        details by email, text message or web form.
+      </p>
 
-            {SECTIONS.map(({ id, title, content }) => (
-              <section key={id} id={id} className="scroll-mt-24">
-                <h2 className="text-lg font-bold text-white mb-5 pb-2 border-b border-zinc-800">
-                  {title}
-                </h2>
-                <div className="space-y-5">
-                  {content.map(({ sub, body }) => (
-                    <div key={sub || body.slice(0, 20)}>
-                      {sub && (
-                        <h3 className="text-sm font-semibold text-zinc-200 mb-2">{sub}</h3>
-                      )}
-                      <p className="text-sm text-zinc-400 leading-relaxed">{body}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ))}
+      <h2 id="cookies">Cookies &amp; analytics</h2>
+      <p>
+        We use Google Analytics to understand how the site is used and Google Ads conversion tracking to measure
+        whether our advertising leads to phone calls and requests. These services use cookies or similar technologies
+        and receive information such as pages viewed and clicks on our phone number. You can limit this through your
+        browser settings, ad-personalization settings at Google, or the Google Analytics opt-out browser add-on. The
+        &ldquo;My Garage&rdquo; feature saves vehicles you choose in your own browser&apos;s local storage only.
+      </p>
 
-            {/* Contact section */}
-            <section id="contact-privacy" className="scroll-mt-24">
-              <h2 className="text-lg font-bold text-white mb-5 pb-2 border-b border-zinc-800">
-                10. Contact Us
-              </h2>
-              <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
-                <p className="text-sm text-zinc-400 leading-relaxed mb-4">
-                  If you have questions, concerns, or requests regarding this Privacy Policy or how we
-                  handle your personal information, please contact our Privacy Team:
-                </p>
-                <div className="space-y-2 text-sm">
-                  <div className="flex items-center gap-2 text-zinc-300">
-                    <Mail className="h-4 w-4 text-red-500 shrink-0" />
-                    <span>privacy@rockautotec.com</span>
-                  </div>
-                  <div className="flex items-start gap-2 text-zinc-300">
-                    <ArrowRight className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
-                    <span>RockAutoTec LLC, Attn: Privacy Team<br />123 Auto Drive, Suite 400<br />Dallas, TX 75201</span>
-                  </div>
-                </div>
-                <p className="text-sm text-zinc-500 mt-4">
-                  We will respond to all privacy requests within <strong className="text-zinc-300">30 days</strong>.
-                  For general support questions, please visit our{" "}
-                  <Link href="/contact" className="text-red-400 hover:text-red-300 underline underline-offset-2">
-                    Contact page
-                  </Link>.
-                </p>
-              </div>
-            </section>
+      <h2 id="security">How we protect information</h2>
+      <p>
+        We use encrypted connections (HTTPS), access controls that limit staff to the information their role requires,
+        individual staff accounts with audit logging, and hashed credentials. Quotation links use long, random,
+        unguessable tokens. No system is perfectly secure; if we learn of a breach affecting your personal
+        information we will notify you as required by law.
+      </p>
 
-          </main>
-        </div>
-      </div>
+      <h2 id="retention">Retention</h2>
+      <p>
+        We keep order, payment-reference and consent records for as long as needed for the purposes above and to meet
+        legal, tax, accounting and dispute-resolution obligations, generally up to seven years after your last
+        transaction. SMS opt-out records are kept so that we continue to honor your choice.
+      </p>
 
-    </div>
+      <h2 id="choices">Your choices &amp; rights</h2>
+      <ul>
+        <li>Opt out of text messages at any time by replying STOP, or by contacting us.</li>
+        <li>Ask us to access, correct or delete your personal information, subject to records we must keep by law.</li>
+        <li>
+          Residents of some states, such as California, have additional rights under state privacy laws, including the
+          right to know, delete and correct information and to not be discriminated against for exercising these
+          rights. We do not sell or &ldquo;share&rdquo; personal information for cross-context behavioral advertising as
+          those terms are defined in California law, other than the analytics and advertising measurement described above.
+        </li>
+      </ul>
+      <p>
+        To make a request, email <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> or call{" "}
+        <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a>. We will verify your identity before acting on a request.
+      </p>
+
+      <h2 id="children">Children</h2>
+      <p>Our services are intended for adults. We do not knowingly collect personal information from children under 13.</p>
+
+      <h2 id="changes">Changes &amp; contact</h2>
+      <p>
+        We may update this policy and will change the &ldquo;Last updated&rdquo; date when we do. Material changes that
+        affect SMS consent will not be applied to consent you gave earlier without notice.
+      </p>
+      <p>
+        {BUSINESS.legalName} · <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> ·{" "}
+        <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+      </p>
+    </PolicyPage>
   );
 }

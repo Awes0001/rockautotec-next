@@ -48,10 +48,7 @@ export default function SearchableSelect({
   }, []);
 
   useEffect(() => {
-    if (open) {
-      setHighlighted(0);
-      requestAnimationFrame(() => inputRef.current?.focus());
-    }
+    if (open) requestAnimationFrame(() => inputRef.current?.focus());
   }, [open]);
 
   useEffect(() => {
@@ -87,22 +84,25 @@ export default function SearchableSelect({
       <button
         type="button"
         disabled={disabled}
-        onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-center justify-between gap-2 rounded-lg border border-zinc-600 bg-zinc-700 text-white px-3 py-3 text-sm text-left focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        onClick={() => {
+          setHighlighted(0);
+          setOpen((o) => !o);
+        }}
+        className="w-full flex items-center justify-between gap-2 rounded-lg border border-zinc-300 bg-zinc-200 text-zinc-900 px-3 py-3 text-sm text-left focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
       >
-        <span className={value ? "text-white truncate" : "text-zinc-400 truncate"}>
+        <span className={value ? "text-zinc-900 truncate" : "text-zinc-600 truncate"}>
           {value || placeholder}
         </span>
         {loading ? (
-          <Loader2 className="h-4 w-4 text-zinc-400 animate-spin shrink-0" />
+          <Loader2 className="h-4 w-4 text-zinc-600 animate-spin shrink-0" />
         ) : (
-          <ChevronDown className={`h-4 w-4 text-zinc-400 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+          <ChevronDown className={`h-4 w-4 text-zinc-600 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
         )}
       </button>
 
       {open && !disabled && (
-        <div className="absolute z-50 top-full left-0 mt-1 w-full min-w-[220px] rounded-lg border border-zinc-600 bg-zinc-800 shadow-2xl shadow-black/60 overflow-hidden">
-          <div className="relative border-b border-zinc-700">
+        <div className="absolute z-50 top-full left-0 mt-1 w-full min-w-[220px] rounded-lg border border-zinc-300 bg-zinc-100 shadow-2xl shadow-zinc-900/10 overflow-hidden">
+          <div className="relative border-b border-zinc-200">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-500 pointer-events-none" />
             <input
               ref={inputRef}
@@ -111,7 +111,7 @@ export default function SearchableSelect({
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={`Search ${placeholder.replace(/^Select /i, "").toLowerCase()}…`}
-              className="w-full bg-transparent text-white placeholder:text-zinc-500 pl-8 pr-3 py-2.5 text-sm focus:outline-none"
+              className="w-full bg-transparent text-zinc-900 placeholder:text-zinc-500 pl-8 pr-3 py-2.5 text-sm focus:outline-none"
             />
           </div>
 
@@ -131,10 +131,10 @@ export default function SearchableSelect({
                     onClick={() => selectOption(option)}
                     className={`w-full text-left px-3 py-2 text-sm transition-colors ${
                       i === highlighted
-                        ? "bg-red-600 text-white"
+                        ? "bg-brand-600 text-white"
                         : option === value
-                        ? "text-red-400 bg-zinc-700/60"
-                        : "text-zinc-200 hover:bg-zinc-700"
+                        ? "text-brand-600 bg-zinc-200"
+                        : "text-zinc-800 hover:bg-zinc-200"
                     }`}
                   >
                     {option}

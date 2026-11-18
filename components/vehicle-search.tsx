@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import {
   ALL_YEARS, getMakesForYear, getModelsForMakeYear, getTrimsForVehicle,
@@ -26,19 +26,6 @@ interface VehicleSearchProps {
   /** Visual variant — "hero" is the larger one-row desktop layout, "compact" is a tighter inline row. */
   variant?: "hero" | "compact";
   className?: string;
-}
-
-/** Brief synthetic loading flag so each step's combobox shows a spinner while
- *  its option list is (re)computed — keeps the UX consistent with how this
- *  will behave once option lookups move behind a real network call at scale. */
-function useStepLoading(dep: unknown): boolean {
-  const [loading, setLoading] = useState(false);
-  useEffect(() => {
-    setLoading(true);
-    const id = setTimeout(() => setLoading(false), 120);
-    return () => clearTimeout(id);
-  }, [dep]);
-  return loading;
 }
 
 export default function VehicleSearch({ onSearch, variant = "hero", className = "" }: VehicleSearchProps) {
@@ -73,52 +60,37 @@ export default function VehicleSearch({ onSearch, variant = "hero", className = 
     [make, model, trim, engine]
   );
   const bodyOptions = useMemo(
-    () => (engine ? getBodyStylesForEngine(make, model, trim, engine, driveType) : []),
-    [make, model, trim, engine, driveType]
+    () => (engine ? getBodyStylesForEngine(make, model, trim, engine, driveOptions.length > 1 ? driveType : driveOptions[0] ?? "") : []),
+    [make, model, trim, engine, driveType, driveOptions]
   );
 
-  const makeLoading = useStepLoading(year);
-  const modelLoading = useStepLoading(make);
-  const trimLoading = useStepLoading(model);
-  const engineLoading = useStepLoading(trim);
-
-  // Dependent resets (Phase 2) — changing an upstream field always clears
-  // everything below it so no invalid combination can be submitted.
-  useEffect(() => { setMake(""); setModel(""); setTrim(""); setEngine(""); setDriveType(""); setBodyStyle(""); }, [year]);
-  useEffect(() => { setModel(""); setTrim(""); setEngine(""); setDriveType(""); setBodyStyle(""); }, [make]);
-  useEffect(() => { setTrim(""); setEngine(""); setDriveType(""); setBodyStyle(""); }, [model]);
-  useEffect(() => { setEngine(""); setDriveType(""); setBodyStyle(""); }, [trim]);
-  useEffect(() => { setDriveType(""); setBodyStyle(""); }, [engine]);
-  useEffect(() => { setBodyStyle(""); }, [driveType]);
+  // Dependent resets — changing an upstream field clears everything below it
+  // so no invalid combination can be submitted. Done in the change handlers
+  // rather than effects to avoid an extra render per step.
+  function pickYear(v: string) { setYear(v); setMake(""); setModel(""); setTrim(""); setEngine(""); setDriveType(""); setBodyStyle(""); }
+  function pickMake(v: string) { setMake(v); setModel(""); setTrim(""); setEngine(""); setDriveType(""); setBodyStyle(""); }
+  function pickModel(v: string) { setModel(v); setTrim(""); setEngine(""); setDriveType(""); setBodyStyle(""); }
+  function pickTrim(v: string) { setTrim(v); setEngine(""); setDriveType(""); setBodyStyle(""); }
+  function pickEngine(v: string) { setEngine(v); setDriveType(""); setBodyStyle(""); }
+  function pickDriveType(v: string) { setDriveType(v); setBodyStyle(""); }
 
   // Drive Type / Body Style are only shown "if available" (more than one
-  // option) — when there's just one option (or none), auto-fill it instead
-  // of forcing the user through a meaningless extra click.
+  // option) — with a single option it is used automatically.
   const showDriveType = driveOptions.length > 1;
   const showBodyStyle = bodyOptions.length > 1;
-
-  useEffect(() => {
-    if (!showDriveType && driveOptions.length === 1 && driveType !== driveOptions[0]) {
-      setDriveType(driveOptions[0]);
-    }
-  }, [showDriveType, driveOptions, driveType]);
-
-  useEffect(() => {
-    if (!showBodyStyle && bodyOptions.length === 1 && bodyStyle !== bodyOptions[0]) {
-      setBodyStyle(bodyOptions[0]);
-    }
-  }, [showBodyStyle, bodyOptions, bodyStyle]);
+  const effectiveDrive = showDriveType ? driveType : driveOptions[0] ?? "";
+  const effectiveBody = showBodyStyle ? bodyStyle : bodyOptions[0] ?? "";
 
   const canSearch = Boolean(year && make && model && trim && engine);
 
   function handleSubmit() {
     if (canSearch) {
-      onSearch?.({ year, make, model, trim, engine, driveType, bodyStyle });
+      onSearch?.({ year, make, model, trim, engine, driveType: effectiveDrive, bodyStyle: effectiveBody });
     }
   }
 
   const fieldClass = variant === "hero" ? "" : "";
-  const gridClass = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5";
+  const gridClass = "grid grid-cols-1 sm:grid-cols-3 gap-2.5";
 
   return (
     <div className={className}>
@@ -127,50 +99,46 @@ export default function VehicleSearch({ onSearch, variant = "hero", className = 
           placeholder="Select Year"
           options={ALL_YEARS.map(String)}
           value={year}
-          onChange={setYear}
+          onChange={pickYear}
           className={fieldClass}
         />
         <SearchableSelect
           placeholder="Select Make"
           options={makeOptions}
           value={make}
-          onChange={setMake}
+          onChange={pickMake}
           disabled={!year}
-          loading={makeLoading}
           className={fieldClass}
         />
         <SearchableSelect
           placeholder="Select Model"
           options={modelOptions}
           value={model}
-          onChange={setModel}
+          onChange={pickModel}
           disabled={!make}
-          loading={modelLoading}
           className={fieldClass}
         />
         <SearchableSelect
           placeholder="Select Trim"
           options={trimOptions}
           value={trim}
-          onChange={setTrim}
+          onChange={pickTrim}
           disabled={!model}
-          loading={trimLoading}
           className={fieldClass}
         />
         <SearchableSelect
           placeholder="Select Engine"
           options={engineOptions}
           value={engine}
-          onChange={setEngine}
+          onChange={pickEngine}
           disabled={!trim}
-          loading={engineLoading}
           className={fieldClass}
         />
 
         <button
           onClick={handleSubmit}
           disabled={!canSearch}
-          className="rounded-lg bg-red-600 hover:bg-red-500 active:bg-red-700 disabled:bg-zinc-700 disabled:text-zinc-500 text-white font-semibold py-3 px-4 flex items-center justify-center gap-2 transition-colors text-sm whitespace-nowrap"
+          className="rounded-lg bg-brand-600 hover:bg-brand-700 active:bg-brand-800 disabled:bg-zinc-200 disabled:text-zinc-500 text-white font-semibold py-3 px-4 flex items-center justify-center gap-2 transition-colors text-sm whitespace-nowrap"
         >
           <Search className="h-4 w-4 shrink-0" />
           <span className="lg:hidden">Find Parts</span>
@@ -186,7 +154,7 @@ export default function VehicleSearch({ onSearch, variant = "hero", className = 
               placeholder="Select Drive Type"
               options={driveOptions}
               value={driveType}
-              onChange={setDriveType}
+              onChange={pickDriveType}
             />
           )}
           {showBodyStyle && (
@@ -202,7 +170,7 @@ export default function VehicleSearch({ onSearch, variant = "hero", className = 
 
       <p className="mt-2.5 text-xs text-zinc-500 text-center sm:text-left">
         {year && make && model && trim && engine
-          ? `${year} ${make} ${model} ${trim} · ${engine}${driveType ? ` · ${driveType}` : ""}${bodyStyle ? ` · ${bodyStyle}` : ""}`
+          ? `${year} ${make} ${model} ${trim} · ${engine}${effectiveDrive ? ` · ${effectiveDrive}` : ""}${effectiveBody ? ` · ${effectiveBody}` : ""}`
           : "Select your vehicle step by step — each field narrows the next."}
       </p>
     </div>

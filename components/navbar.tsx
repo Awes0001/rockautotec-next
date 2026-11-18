@@ -2,23 +2,21 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  Wrench, Search, ShoppingCart, User,
-  LogOut, Phone, Menu, X, ChevronDown, ChevronRight,
-  Package, Truck, Tag, Building2, Car,
+  Search, Phone, Menu, X, ChevronDown, ChevronRight,
+  Package, Building2, Car, Tag, FileText, Mail,
 } from "lucide-react";
-import { QUOTE_SECTION_ID } from "@/lib/quote";
-import { useAuth } from "@/components/auth-context";
-import {
-  CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES,
-  BRANDS, brandSlug,
-} from "@/lib/catalog";
-import { searchProducts as searchProductsScored } from "@/lib/search";
+import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, BRANDS, brandSlug } from "@/lib/catalog";
+import { MAKES } from "@/lib/makes";
+import { searchProducts } from "@/lib/search";
+import { BUSINESS } from "@/lib/business";
+import { quoteHref } from "@/lib/quote";
 import PartIcon from "@/components/part-icon";
+import Logo from "@/components/logo";
 import { GarageDropdown } from "@/components/my-garage";
 
-// ── Static data ────────────────────────────────────────────────────────────
+type MegaPanel = "make" | "category" | "brand" | null;
 
 const NAV_CATEGORIES = CATEGORIES.map((label) => ({
   label,
@@ -26,554 +24,338 @@ const NAV_CATEGORIES = CATEGORIES.map((label) => ({
   iconName: CATEGORY_ICON_NAMES[label],
 }));
 
-const MAKES = [
-  "Ford", "Chevrolet", "GMC", "Ram", "Dodge", "Jeep",
-  "Toyota", "Honda", "Nissan", "Hyundai", "Kia", "Mazda",
-  "Subaru", "Volkswagen", "Audi", "BMW", "Mercedes-Benz", "Lexus",
-  "Acura", "Infiniti", "Cadillac", "Buick", "Lincoln", "Mitsubishi",
-  "Volvo", "Tesla",
+const QUICK_LINKS = [
+  { label: "Fleet & Commercial", href: "/fleet", icon: Building2 },
+  { label: "Order Status", href: "/orders", icon: Package },
+  { label: "Fitment Help", href: "/fitment", icon: Car },
+  { label: "Contact", href: "/contact", icon: Mail },
 ];
 
-const NAV_BRANDS = BRANDS.map((name) => ({ name, slug: brandSlug(name) }));
-
-type MegaPanel = "make" | "category" | "brand" | null;
-
-// ── Search suggestion hook ─────────────────────────────────────────────────
-
-function useLiveSearch(query: string) {
-  return query.trim().length >= 2
-    ? searchProductsScored(query).slice(0, 6).map((r) => r.product)
-    : [];
-}
-
-// ── Component ──────────────────────────────────────────────────────────────
-
 export default function Navbar() {
-  const { user, signOut } = useAuth();
+  const pathname = usePathname();
   const router = useRouter();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<MegaPanel>(null);
+  const [megaPanel, setMegaPanel] = useState<MegaPanel>(null);
+  const [searchQ, setSearchQ] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const megaTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [mobileOpen, setMobileOpen]   = useState(false);
-  const [mobileShop,  setMobileShop]  = useState(false);
-  const [megaPanel,   setMegaPanel]   = useState<MegaPanel>(null);
-  const [searchQ,     setSearchQ]     = useState("");
-  const [searchOpen,  setSearchOpen]  = useState(false);
+  const suggestions = searchQ.trim().length >= 2 ? searchProducts(searchQ).slice(0, 6).map((r) => r.product) : [];
 
-  const searchRef  = useRef<HTMLDivElement>(null);
-  const inputRef   = useRef<HTMLInputElement>(null);
-  const megaTimer  = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const suggestions = useLiveSearch(searchQ);
-
-  // Close mega panel with delay (allows moving to panel without flicker)
-  const openPanel  = useCallback((p: MegaPanel) => {
+  const openPanel = useCallback((p: MegaPanel) => {
     if (megaTimer.current) clearTimeout(megaTimer.current);
     setMegaPanel(p);
   }, []);
-
   const closePanel = useCallback(() => {
     megaTimer.current = setTimeout(() => setMegaPanel(null), 120);
   }, []);
 
-  const keepPanel  = useCallback(() => {
-    if (megaTimer.current) clearTimeout(megaTimer.current);
-  }, []);
-
-  // Close search on outside click
   useEffect(() => {
     function handler(e: MouseEvent) {
-      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) setSearchOpen(false);
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setMegaPanel(null);
         setSearchOpen(false);
+        setMobileOpen(false);
       }
     }
     document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", handler);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
-  // Lock body scroll when mobile menu open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [mobileOpen]);
 
-  function handleSearch(e: React.FormEvent) {
+  // The staff dashboard has its own chrome.
+  if (pathname?.startsWith("/admin")) return null;
+
+  function submitSearch(e: React.FormEvent) {
     e.preventDefault();
-    if (searchQ.trim()) {
-      router.push(`/search?q=${encodeURIComponent(searchQ.trim())}`);
-      setSearchOpen(false);
-      setSearchQ("");
-    }
+    const q = searchQ.trim();
+    if (!q) return;
+    router.push(`/search?q=${encodeURIComponent(q)}`);
+    setSearchOpen(false);
+    setMobileOpen(false);
+    setSearchQ("");
   }
 
-  return (
-    <header className="sticky top-0 z-50 shadow-lg shadow-black/30">
+  const panelButton = (panel: Exclude<MegaPanel, null>, label: string, Icon: typeof Car) => (
+    <button
+      type="button"
+      aria-expanded={megaPanel === panel}
+      onClick={() => setMegaPanel(megaPanel === panel ? null : panel)}
+      className={`flex h-11 items-center gap-1.5 px-4 text-[13px] font-bold uppercase tracking-wide transition-colors ${
+        megaPanel === panel ? "bg-brand-600 text-white" : "text-white hover:bg-white/10"
+      }`}
+    >
+      <Icon className="h-4 w-4" />
+      {label}
+      <ChevronDown className={`h-3.5 w-3.5 transition-transform ${megaPanel === panel ? "rotate-180" : ""}`} />
+    </button>
+  );
 
-      {/* ── Utility bar ─────────────────────────────────────────────────── */}
-      <div className="bg-zinc-950 border-b border-zinc-800/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-8 text-xs">
-            <div className="flex items-center gap-4 text-zinc-400">
-              <span className="hidden sm:flex items-center gap-1.5">
-                <Truck className="h-3 w-3 text-emerald-500" />
-                Free shipping on orders $75+
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Phone className="h-3 w-3 text-red-500" />
-                <a href="tel:+18444083004" className="hover:text-white transition-colors">
-                  1-844-408-3004
-                </a>
-              </span>
-            </div>
-            <div className="hidden sm:flex items-center gap-4 text-zinc-500">
-              <Link href="/fleet" className="hover:text-white transition-colors">Fleet Accounts</Link>
-              <Link href="/orders" className="hover:text-white transition-colors">Track Order</Link>
-              <Link href="/fitment" className="hover:text-white transition-colors">Fitment Guide</Link>
-            </div>
+  return (
+    <header className="sticky top-0 z-50 bg-white shadow-sm">
+      {/* Utility bar */}
+      <div className="bg-ink text-zinc-300">
+        <div className="container-site flex h-8 items-center justify-between text-xs">
+          <p className="truncate">
+            <span className="hidden sm:inline">OEM &amp; aftermarket parts sourcing · </span>
+            Every part VIN-checked and quoted individually
+          </p>
+          <div className="hidden items-center gap-5 sm:flex">
+            <Link href="/orders" className="hover:text-white">Order Status</Link>
+            <Link href="/fleet" className="hover:text-white">Fleet Accounts</Link>
+            <a href={BUSINESS.phoneTel} className="flex items-center gap-1.5 font-semibold text-white">
+              <Phone className="h-3 w-3 text-brand-500" /> {BUSINESS.phoneDisplay}
+            </a>
           </div>
         </div>
       </div>
 
-      {/* ── Main nav bar ────────────────────────────────────────────────── */}
-      <nav className="bg-zinc-900 border-b border-zinc-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-4 h-16">
+      {/* Main bar */}
+      <div className="border-b border-zinc-200">
+        <div className="container-site flex h-16 items-center gap-4 lg:h-[72px]">
+          <Logo />
 
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 shrink-0 group">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600 group-hover:bg-red-500 transition-colors">
-                <Wrench className="h-4 w-4 text-white" />
+          <div ref={searchRef} className="relative hidden flex-1 md:block md:max-w-xl lg:mx-4">
+            <form onSubmit={submitSearch} role="search" className="flex">
+              <label htmlFor="site-search" className="sr-only">Search parts</label>
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+                <input
+                  id="site-search"
+                  type="search"
+                  value={searchQ}
+                  autoComplete="off"
+                  onChange={(e) => {
+                    setSearchQ(e.target.value);
+                    setSearchOpen(true);
+                  }}
+                  onFocus={() => setSearchOpen(true)}
+                  placeholder="Search part, brand or category…"
+                  className="w-full rounded-l-md border border-r-0 border-zinc-300 bg-zinc-50 py-2.5 pl-10 pr-3 text-sm outline-none focus:border-brand-600 focus:bg-white"
+                />
               </div>
-              <div className="leading-none">
-                <span className="block text-white font-extrabold text-base tracking-tight">RockAutoTec</span>
-                <span className="block text-[10px] text-zinc-500 font-medium tracking-wide">PROFESSIONAL AUTO PARTS</span>
-              </div>
-            </Link>
-
-            {/* ── Live search bar (desktop) ──────────────────────────── */}
-            <div ref={searchRef} className="hidden md:flex flex-1 max-w-2xl relative">
-              <form onSubmit={handleSearch} className="w-full">
-                <div className="relative flex items-center">
-                  <Search className="absolute left-4 h-4 w-4 text-zinc-500 pointer-events-none z-10" />
-                  <input
-                    ref={inputRef}
-                    type="text"
-                    value={searchQ}
-                    onChange={(e) => { setSearchQ(e.target.value); setSearchOpen(true); }}
-                    onFocus={() => setSearchOpen(true)}
-                    placeholder="Search parts, SKU, OEM number…"
-                    className="w-full pl-11 pr-4 py-2.5 rounded-l-xl border border-zinc-700 bg-zinc-800 text-white placeholder:text-zinc-500 text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors"
-                    aria-label="Search parts"
-                  />
-                  <button
-                    type="submit"
-                    className="shrink-0 rounded-r-xl bg-red-600 hover:bg-red-500 active:bg-red-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors border border-red-600"
-                  >
-                    Search
-                  </button>
-                </div>
-              </form>
-
-              {/* Suggestions dropdown */}
-              {searchOpen && (suggestions.length > 0 || searchQ.length >= 2) && (
-                <div className="absolute top-full left-0 right-12 mt-1 rounded-xl border border-zinc-700 bg-zinc-900 shadow-2xl shadow-black/50 z-50 overflow-hidden">
-                  {suggestions.length > 0 ? (
-                    <>
-                      <div className="px-3 py-2 border-b border-zinc-800">
-                        <p className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">
-                          Suggestions
-                        </p>
-                      </div>
-                      {suggestions.map((part) => (
-                        <button
-                          key={part.id}
-                          onClick={() => {
-                            router.push(`/part/${part.id}`);
-                            setSearchOpen(false);
-                            setSearchQ("");
-                          }}
-                          className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-zinc-800 transition-colors text-left"
-                        >
-                          <PartIcon
-                            category={part.category}
-                            iconName={CATEGORY_ICON_NAMES[part.category]}
-                            className="h-8 w-8 rounded-md shrink-0"
-                            iconClassName="h-4 w-4"
-                          />
-                          <div className="min-w-0">
-                            <p className="text-sm text-white truncate">{part.name}</p>
-                            <p className="text-xs text-zinc-500">{part.brand} · OEM {part.oemNumber}</p>
-                          </div>
-                        </button>
-                      ))}
-                      <Link
-                        href={`/search?q=${encodeURIComponent(searchQ)}`}
-                        onClick={() => { setSearchOpen(false); setSearchQ(""); }}
-                        className="flex items-center justify-center gap-2 px-4 py-2.5 bg-zinc-950/50 border-t border-zinc-800 text-xs text-red-400 hover:text-red-300 font-semibold transition-colors"
-                      >
-                        See all results for &ldquo;{searchQ}&rdquo; <ChevronRight className="h-3 w-3" />
-                      </Link>
-                    </>
-                  ) : (
-                    <div className="px-4 py-3 text-sm text-zinc-500">
-                      No parts found for &ldquo;{searchQ}&rdquo;
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {/* Right actions */}
-            <div className="flex items-center gap-1 ml-auto md:ml-0">
-              {/* Mobile search */}
-              <Link
-                href="/search"
-                className="md:hidden flex h-9 w-9 items-center justify-center rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
-              >
-                <Search className="h-4 w-4" />
-              </Link>
-
-              {/* Orders */}
-              <Link
-                href="/orders"
-                className="hidden lg:flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
-              >
-                <Package className="h-4 w-4" />
-                Orders
-              </Link>
-
-              {/* Profile / Sign In */}
-              {user ? (
-                <>
-                  <Link
-                    href="/profile"
-                    className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
-                  >
-                    <User className="h-4 w-4" />
-                    <span className="hidden lg:inline">Profile</span>
-                  </Link>
-                  <button
-                    onClick={signOut}
-                    className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-red-400 hover:bg-zinc-800 transition-colors"
-                  >
-                    <LogOut className="h-4 w-4" />
-                  </button>
-                </>
-              ) : (
-                <Link
-                  href="/login"
-                  className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
-                >
-                  <User className="h-4 w-4" />
-                  <span className="hidden lg:inline">Sign In</span>
-                </Link>
-              )}
-
-              {/* My Garage (desktop only) */}
-              <GarageDropdown />
-
-              {/* Cart */}
-              <Link
-                href="/cart"
-                className="relative flex items-center gap-1.5 bg-red-600 hover:bg-red-500 active:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition-colors"
-              >
-                <ShoppingCart className="h-4 w-4" />
-                <span className="hidden sm:inline">Cart</span>
-              </Link>
-
-              {/* Mobile hamburger */}
-              <button
-                onClick={() => setMobileOpen((o) => !o)}
-                className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
-                aria-label="Toggle menu"
-              >
-                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              <button type="submit" className="rounded-r-md bg-ink px-5 text-xs font-bold uppercase tracking-wide text-white hover:bg-zinc-800">
+                Search
               </button>
-            </div>
+            </form>
+
+            {searchOpen && searchQ.trim().length >= 2 && (
+              <div className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-md border border-zinc-200 bg-white shadow-xl">
+                {suggestions.length > 0 ? (
+                  <>
+                    {suggestions.map((part) => (
+                      <Link
+                        key={part.id}
+                        href={`/part/${part.id}`}
+                        onClick={() => {
+                          setSearchOpen(false);
+                          setSearchQ("");
+                        }}
+                        className="flex items-center gap-3 px-4 py-2.5 hover:bg-zinc-50"
+                      >
+                        <PartIcon category={part.category} iconName={CATEGORY_ICON_NAMES[part.category]} className="h-8 w-8 shrink-0 rounded" iconClassName="h-4 w-4" />
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-medium text-zinc-900">{part.name}</span>
+                          <span className="block text-xs text-zinc-500">{part.brand} · {part.partType}</span>
+                        </span>
+                      </Link>
+                    ))}
+                    <Link
+                      href={`/search?q=${encodeURIComponent(searchQ)}`}
+                      onClick={() => setSearchOpen(false)}
+                      className="flex items-center justify-center gap-1 border-t border-zinc-100 bg-zinc-50 px-4 py-2.5 text-xs font-bold text-brand-700"
+                    >
+                      See all results <ChevronRight className="h-3 w-3" />
+                    </Link>
+                  </>
+                ) : (
+                  <div className="px-4 py-3 text-sm text-zinc-600">
+                    No catalog match.{" "}
+                    <Link href={quoteHref({ name: searchQ })} className="font-semibold text-brand-700 underline" onClick={() => setSearchOpen(false)}>
+                      Request a quote for &ldquo;{searchQ}&rdquo;
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="ml-auto flex items-center gap-2">
+            <GarageDropdown />
+            <Link href={quoteHref({ name: "" })} className="btn-dark hidden !px-4 !py-2.5 !text-xs lg:inline-flex">
+              <FileText className="h-4 w-4" /> Request Quote
+            </Link>
+            <a href={BUSINESS.phoneTel} className="btn-red !px-3 !py-2.5 !text-xs sm:!px-4">
+              <Phone className="h-4 w-4" />
+              <span className="hidden sm:inline">Call {BUSINESS.phoneDisplay}</span>
+              <span className="sm:hidden">Call</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((o) => !o)}
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-zinc-300 text-zinc-900 lg:hidden"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
-      </nav>
+      </div>
 
-      {/* ── Mega-nav bar (desktop) ───────────────────────────────────────── */}
-      <div className="hidden lg:block bg-zinc-950 border-b border-zinc-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center h-10 gap-0.5">
-
-            {/* Shop by Make */}
-            <div
-              className="relative"
-              onMouseEnter={() => openPanel("make")}
-              onMouseLeave={closePanel}
+      {/* Desktop nav row */}
+      <nav aria-label="Main" className="hidden bg-ink lg:block">
+        <div className="container-site relative flex items-center">
+          <div onMouseEnter={() => openPanel("make")} onMouseLeave={closePanel}>{panelButton("make", "Shop by Make", Car)}</div>
+          <div onMouseEnter={() => openPanel("category")} onMouseLeave={closePanel}>{panelButton("category", "Parts Categories", Package)}</div>
+          <div onMouseEnter={() => openPanel("brand")} onMouseLeave={closePanel}>{panelButton("brand", "Brands", Tag)}</div>
+          {QUICK_LINKS.map(({ label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              className={`flex h-11 items-center px-4 text-[13px] font-bold uppercase tracking-wide transition-colors ${
+                pathname === href ? "text-brand-500" : "text-zinc-300 hover:text-white"
+              }`}
             >
-              <button
-                className={`flex items-center gap-1.5 px-4 h-10 text-xs font-semibold transition-colors whitespace-nowrap rounded-sm ${
-                  megaPanel === "make" ? "text-white bg-zinc-800" : "text-zinc-300 hover:text-white hover:bg-zinc-800/60"
-                }`}
-              >
-                <Car className="h-3.5 w-3.5 text-red-500" />
-                Shop by Make
-                <ChevronDown className={`h-3 w-3 transition-transform ${megaPanel === "make" ? "rotate-180" : ""}`} />
-              </button>
+              {label}
+            </Link>
+          ))}
 
+          {megaPanel && (
+            <div
+              onMouseEnter={() => openPanel(megaPanel)}
+              onMouseLeave={closePanel}
+              className="absolute left-4 right-4 top-full z-50 rounded-b-lg border border-t-0 border-zinc-200 bg-white p-6 shadow-2xl sm:left-6 sm:right-6 lg:left-8 lg:right-8"
+            >
               {megaPanel === "make" && (
-                <div
-                  onMouseEnter={keepPanel}
-                  onMouseLeave={closePanel}
-                  className="absolute top-full left-0 z-50 w-[480px] rounded-b-xl border border-t-0 border-zinc-700 bg-zinc-900 shadow-2xl shadow-black/60 p-4"
-                >
-                  <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-3 px-1">
-                    Shop by Vehicle Make
-                  </p>
-                  <div className="grid grid-cols-4 gap-1">
-                    {MAKES.map((make) => (
-                      <Link
-                        key={make}
-                        href={`/make/${make.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                        onClick={() => setMegaPanel(null)}
-                        className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors"
-                      >
-                        <ChevronRight className="h-2.5 w-2.5 text-red-500 shrink-0" />
-                        {make}
+                <>
+                  <p className="eyebrow mb-4">Shop parts by vehicle make</p>
+                  <div className="grid grid-cols-6 gap-1">
+                    {MAKES.map((m) => (
+                      <Link key={m.slug} href={`/make/${m.slug}`} onClick={() => setMegaPanel(null)} className="rounded px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-brand-700">
+                        {m.name}
                       </Link>
                     ))}
                   </div>
-                  <div className="mt-3 pt-3 border-t border-zinc-800">
-                    <Link
-                      href="/parts"
-                      onClick={() => setMegaPanel(null)}
-                      className="text-xs text-red-400 hover:text-red-300 font-semibold transition-colors"
-                    >
-                      Browse all vehicles →
-                    </Link>
-                  </div>
-                </div>
+                </>
               )}
-            </div>
-
-            {/* Shop by Category */}
-            <div
-              className="relative"
-              onMouseEnter={() => openPanel("category")}
-              onMouseLeave={closePanel}
-            >
-              <button
-                className={`flex items-center gap-1.5 px-4 h-10 text-xs font-semibold transition-colors whitespace-nowrap rounded-sm ${
-                  megaPanel === "category" ? "text-white bg-zinc-800" : "text-zinc-300 hover:text-white hover:bg-zinc-800/60"
-                }`}
-              >
-                <Package className="h-3.5 w-3.5 text-red-500" />
-                Shop by Category
-                <ChevronDown className={`h-3 w-3 transition-transform ${megaPanel === "category" ? "rotate-180" : ""}`} />
-              </button>
-
               {megaPanel === "category" && (
-                <div
-                  onMouseEnter={keepPanel}
-                  onMouseLeave={closePanel}
-                  className="absolute top-full left-0 z-50 w-72 rounded-b-xl border border-t-0 border-zinc-700 bg-zinc-900 shadow-2xl shadow-black/60 py-2"
-                >
-                  {NAV_CATEGORIES.map((cat) => (
-                    <Link
-                      key={cat.slug}
-                      href={`/category/${cat.slug}`}
-                      onClick={() => setMegaPanel(null)}
-                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors"
-                    >
-                      <PartIcon
-                        category={cat.label}
-                        iconName={cat.iconName}
-                        className="h-7 w-7 rounded-md shrink-0"
-                        iconClassName="h-3.5 w-3.5"
-                      />
-                      {cat.label}
-                      <ChevronRight className="ml-auto h-3.5 w-3.5 text-zinc-600" />
-                    </Link>
-                  ))}
-                  <div className="mx-4 mt-2 pt-2 border-t border-zinc-800">
-                    <Link
-                      href="/parts"
-                      onClick={() => setMegaPanel(null)}
-                      className="text-xs text-red-400 hover:text-red-300 font-semibold transition-colors"
-                    >
-                      All categories →
-                    </Link>
+                <>
+                  <p className="eyebrow mb-4">Parts categories</p>
+                  <div className="grid grid-cols-4 gap-1">
+                    {NAV_CATEGORIES.map((c) => (
+                      <Link key={c.slug} href={`/category/${c.slug}`} onClick={() => setMegaPanel(null)} className="flex items-center gap-3 rounded px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-brand-700">
+                        <PartIcon category={c.label} iconName={c.iconName} className="h-8 w-8 shrink-0 rounded" iconClassName="h-4 w-4" />
+                        {c.label}
+                      </Link>
+                    ))}
                   </div>
-                </div>
+                </>
               )}
-            </div>
-
-            {/* Shop by Brand */}
-            <div
-              className="relative"
-              onMouseEnter={() => openPanel("brand")}
-              onMouseLeave={closePanel}
-            >
-              <button
-                className={`flex items-center gap-1.5 px-4 h-10 text-xs font-semibold transition-colors whitespace-nowrap rounded-sm ${
-                  megaPanel === "brand" ? "text-white bg-zinc-800" : "text-zinc-300 hover:text-white hover:bg-zinc-800/60"
-                }`}
-              >
-                <Tag className="h-3.5 w-3.5 text-red-500" />
-                Shop by Brand
-                <ChevronDown className={`h-3 w-3 transition-transform ${megaPanel === "brand" ? "rotate-180" : ""}`} />
-              </button>
-
               {megaPanel === "brand" && (
-                <div
-                  onMouseEnter={keepPanel}
-                  onMouseLeave={closePanel}
-                  className="absolute top-full left-0 z-50 w-64 rounded-b-xl border border-t-0 border-zinc-700 bg-zinc-900 shadow-2xl shadow-black/60 py-2"
-                >
-                  {NAV_BRANDS.map((brand) => (
-                    <Link
-                      key={brand.slug}
-                      href={`/brand/${brand.slug}`}
-                      onClick={() => setMegaPanel(null)}
-                      className="flex items-center gap-3 px-4 py-2 text-sm text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors"
-                    >
-                      <div className="h-6 w-6 rounded bg-zinc-700 flex items-center justify-center text-xs font-bold text-zinc-300 shrink-0">
-                        {brand.name[0]}
-                      </div>
-                      {brand.name}
-                    </Link>
-                  ))}
-                  <div className="mx-4 mt-2 pt-2 border-t border-zinc-800">
-                    <Link
-                      href="/search"
-                      onClick={() => setMegaPanel(null)}
-                      className="text-xs text-red-400 hover:text-red-300 font-semibold transition-colors"
-                    >
-                      All brands →
-                    </Link>
+                <>
+                  <p className="eyebrow mb-4">Brands we source</p>
+                  <div className="grid grid-cols-5 gap-1">
+                    {BRANDS.map((b) => (
+                      <Link key={b} href={`/brand/${brandSlug(b)}`} onClick={() => setMegaPanel(null)} className="rounded px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-brand-700">
+                        {b}
+                      </Link>
+                    ))}
                   </div>
-                </div>
+                </>
               )}
             </div>
-
-            {/* Separator */}
-            <div className="w-px h-5 bg-zinc-800 mx-1" />
-
-            {/* Quick links */}
-            {[
-              { label: "Fleet & Commercial", href: "/fleet", icon: Building2 },
-              { label: "Deals",              href: "/search?sort=savings", icon: Tag },
-            ].map(({ label, href, icon: Icon }) => (
-              <Link
-                key={label}
-                href={href}
-                className="flex items-center gap-1.5 px-4 h-10 text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-800/60 transition-colors whitespace-nowrap rounded-sm"
-              >
-                <Icon className="h-3.5 w-3.5 text-zinc-600" />
-                {label}
-              </Link>
-            ))}
-
-            {/* Spacer + Shop All CTA */}
-            <Link
-              href="/parts"
-              className="ml-auto flex items-center gap-1.5 px-4 h-10 text-xs font-bold text-red-400 hover:text-red-300 transition-colors whitespace-nowrap shrink-0"
-            >
-              Shop All Parts →
-            </Link>
-          </div>
+          )}
         </div>
-      </div>
+      </nav>
 
-      {/* ── Mobile drawer ────────────────────────────────────────────────── */}
+      {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 top-[calc(2rem+4rem)] z-40 bg-zinc-950/95 backdrop-blur-sm overflow-y-auto">
-          <div className="bg-zinc-900 border-b border-zinc-800 px-4 py-3 space-y-0.5 min-h-full">
-
-            {/* Mobile search */}
-            <form
-              onSubmit={(e) => { e.preventDefault(); router.push(`/search?q=${encodeURIComponent(searchQ)}`); setMobileOpen(false); setSearchQ(""); }}
-              className="mb-4"
-            >
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
-                <input
-                  type="text"
-                  value={searchQ}
-                  onChange={(e) => setSearchQ(e.target.value)}
-                  placeholder="Search parts, SKUs, OEM numbers…"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-zinc-700 bg-zinc-800 text-white placeholder:text-zinc-500 text-sm focus:outline-none focus:border-red-500"
-                />
-              </div>
+        <div className="fixed inset-x-0 bottom-0 top-24 z-40 overflow-y-auto bg-white lg:hidden">
+          <div className="container-site space-y-1 py-4">
+            <form onSubmit={submitSearch} role="search" className="mb-4 flex">
+              <label htmlFor="mobile-search" className="sr-only">Search parts</label>
+              <input
+                id="mobile-search"
+                type="search"
+                value={searchQ}
+                onChange={(e) => setSearchQ(e.target.value)}
+                placeholder="Search part, brand or category…"
+                className="field rounded-r-none"
+              />
+              <button type="submit" className="rounded-r-md bg-ink px-4 text-white" aria-label="Search">
+                <Search className="h-4 w-4" />
+              </button>
             </form>
 
-            {/* Shop by Make accordion */}
-            <button
-              onClick={() => setMobileShop(!mobileShop)}
-              className="flex items-center justify-between w-full px-3 py-3 rounded-xl text-sm font-semibold text-white hover:bg-zinc-800 transition-colors"
-            >
-              <span className="flex items-center gap-2"><Car className="h-4 w-4 text-red-500" /> Shop by Make</span>
-              <ChevronDown className={`h-4 w-4 text-zinc-500 transition-transform ${mobileShop ? "rotate-180" : ""}`} />
-            </button>
-
-            {mobileShop && (
-              <div className="grid grid-cols-2 gap-1 px-2 pb-2">
-                {MAKES.map((make) => (
-                  <Link
-                    key={make}
-                    href={`/make/${make.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
-                  >
-                    <ChevronRight className="h-3 w-3 text-red-500" /> {make}
-                  </Link>
-                ))}
+            {([
+              ["make", "Shop by Make"],
+              ["category", "Parts Categories"],
+              ["brand", "Brands"],
+            ] as const).map(([key, label]) => (
+              <div key={key} className="border-b border-zinc-100">
+                <button
+                  type="button"
+                  onClick={() => setMobileSection(mobileSection === key ? null : key)}
+                  aria-expanded={mobileSection === key}
+                  className="flex w-full items-center justify-between py-3 text-sm font-bold uppercase tracking-wide text-zinc-900"
+                >
+                  {label}
+                  <ChevronDown className={`h-4 w-4 transition-transform ${mobileSection === key ? "rotate-180" : ""}`} />
+                </button>
+                {mobileSection === key && (
+                  <div className="grid grid-cols-2 gap-1 pb-3">
+                    {key === "make" &&
+                      MAKES.map((m) => (
+                        <Link key={m.slug} href={`/make/${m.slug}`} onClick={() => setMobileOpen(false)} className="rounded px-2 py-2 text-sm text-zinc-700 hover:bg-zinc-100">
+                          {m.name}
+                        </Link>
+                      ))}
+                    {key === "category" &&
+                      NAV_CATEGORIES.map((c) => (
+                        <Link key={c.slug} href={`/category/${c.slug}`} onClick={() => setMobileOpen(false)} className="rounded px-2 py-2 text-sm text-zinc-700 hover:bg-zinc-100">
+                          {c.label}
+                        </Link>
+                      ))}
+                    {key === "brand" &&
+                      BRANDS.map((b) => (
+                        <Link key={b} href={`/brand/${brandSlug(b)}`} onClick={() => setMobileOpen(false)} className="rounded px-2 py-2 text-sm text-zinc-700 hover:bg-zinc-100">
+                          {b}
+                        </Link>
+                      ))}
+                  </div>
+                )}
               </div>
-            )}
+            ))}
 
-            {/* Categories */}
-            {NAV_CATEGORIES.map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/category/${cat.slug}`}
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors"
-              >
-                <PartIcon
-                  category={cat.label}
-                  iconName={cat.iconName}
-                  className="h-7 w-7 rounded-md shrink-0"
-                  iconClassName="h-3.5 w-3.5"
-                />
-                {cat.label}
+            {QUICK_LINKS.map(({ label, href, icon: Icon }) => (
+              <Link key={href} href={href} onClick={() => setMobileOpen(false)} className="flex items-center gap-3 border-b border-zinc-100 py-3 text-sm font-semibold text-zinc-800">
+                <Icon className="h-4 w-4 text-brand-600" /> {label}
               </Link>
             ))}
 
-            <div className="border-t border-zinc-800 my-2" />
-
-            {/* Account links */}
-            <Link href="/orders" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
-              <Package className="h-4 w-4 text-zinc-500" /> My Orders
-            </Link>
-            <Link href="/fleet" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
-              <Building2 className="h-4 w-4 text-zinc-500" /> Fleet & Commercial
-            </Link>
-
-            {user ? (
-              <>
-                <Link href="/profile" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
-                  <User className="h-4 w-4 text-zinc-500" /> My Profile
-                </Link>
-                <button onClick={() => { signOut(); setMobileOpen(false); }} className="flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-sm text-red-400 hover:bg-zinc-800 transition-colors">
-                  <LogOut className="h-4 w-4" /> Sign Out
-                </button>
-              </>
-            ) : (
-              <Link href="/login" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
-                <User className="h-4 w-4 text-zinc-500" /> Sign In / Register
-              </Link>
-            )}
-
-            <div className="border-t border-zinc-800 mt-2 pt-2">
-              <a href="tel:+18444083004" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-zinc-400">
-                <Phone className="h-4 w-4 text-red-500" />
-                <div>
-                  <p className="text-white font-semibold">1-844-408-3004</p>
-                  <p className="text-xs text-zinc-600">Mon–Sat 7am–9pm CT</p>
-                </div>
+            <div className="grid grid-cols-2 gap-2 pt-4">
+              <a href={BUSINESS.phoneTel} className="btn-red">
+                <Phone className="h-4 w-4" /> Call Now
               </a>
+              <Link href={quoteHref({ name: "" })} onClick={() => setMobileOpen(false)} className="btn-dark">
+                Request Quote
+              </Link>
             </div>
           </div>
         </div>

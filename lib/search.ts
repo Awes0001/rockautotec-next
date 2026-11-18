@@ -1,86 +1,44 @@
 /**
  * lib/search.ts
- * Unified, scored search across name/brand/category/SKU/OEM number/
- * aftermarket number/interchange numbers. Field names match the actual
- * lib/catalog.ts Product interface:
- *   sku: string
- *   oemNumber: string
- *   aftermarketNumber: string
- *   interchangeNumbers: string[]
- *   brand: Brand
- *   category: Category
- *   name: string
+ * Scored search over the sourcing listings: listing reference, brand, part
+ * type, category and name. Part numbers that aren't in the catalog are
+ * handled by the quote request flow instead.
  */
 
 import { ALL_PRODUCTS, type Product } from "./catalog";
 
 export interface SearchResult {
   product: Product;
-  matchType: "exact-sku" | "exact-oem" | "exact-interchange" | "exact-aftermarket" | "partial" | "brand" | "category" | "name";
+  matchType: "reference" | "part-type" | "brand" | "category" | "name";
   score: number;
 }
 
 export function searchProducts(query: string): SearchResult[] {
-  if (!query || query.trim().length < 1) return [];
-
   const q = query.trim().toLowerCase();
+  if (!q) return [];
   const qClean = q.replace(/[-\s]/g, "");
+  const words = q.split(/\s+/).filter(Boolean);
 
   const results: SearchResult[] = [];
-
   for (const product of ALL_PRODUCTS) {
-    const sku = (product.sku ?? "").toLowerCase();
-    const skuClean = sku.replace(/[-\s]/g, "");
+    const sku = product.sku.toLowerCase();
+    const name = product.name.toLowerCase();
+    const brand = product.brand.toLowerCase();
+    const partType = product.partType.toLowerCase();
+    const category = product.category.toLowerCase();
+    const haystack = `${name} ${brand} ${partType} ${category}`;
 
-    const oem = (product.oemNumber ?? "").toLowerCase();
-    const oemClean = oem.replace(/[-\s]/g, "");
-
-    const interchangeList: string[] = Array.isArray(product.interchangeNumbers)
-      ? product.interchangeNumbers
-      : [];
-
-    const brand = (product.brand ?? "").toLowerCase();
-    const name = (product.name ?? "").toLowerCase();
-
-    // Exact matches — highest priority
-    if (skuClean === qClean) {
-      results.push({ product, matchType: "exact-sku", score: 100 });
-      continue;
-    }
-    if (oemClean === qClean) {
-      results.push({ product, matchType: "exact-oem", score: 95 });
-      continue;
-    }
-    if (interchangeList.some((i) => i.toLowerCase().replace(/[-\s]/g, "") === qClean)) {
-      results.push({ product, matchType: "exact-interchange", score: 90 });
-      continue;
-    }
-
-    // Partial matches
     let score = 0;
-    let matchType: SearchResult["matchType"] = "partial";
-
-    if (skuClean.includes(qClean)) { score = Math.max(score, 80); matchType = "exact-sku"; }
-    if (oemClean.includes(qClean)) { score = Math.max(score, 75); matchType = "exact-oem"; }
-    if (interchangeList.some((i) => i.toLowerCase().replace(/[-\s]/g, "").includes(qClean))) {
-      score = Math.max(score, 70); matchType = "exact-interchange";
+    let matchType: SearchResult["matchType"] = "name";
+    if (sku === qClean) { score = 100; matchType = "reference"; }
+    else if (qClean.length >= 4 && sku.includes(qClean)) { score = 80; matchType = "reference"; }
+    else if (partType === q || partType.replace(/s$/, "") === q.replace(/s$/, "")) { score = 70; matchType = "part-type"; }
+    else if (name.includes(q)) { score = 60; matchType = "name"; }
+    else if (words.every((w) => haystack.includes(w))) {
+      score = 50;
+      matchType = brand.includes(q) ? "brand" : category.includes(q) ? "category" : "name";
     }
-    if (brand.includes(q)) { score = Math.max(score, 60); matchType = "brand"; }
-    if (name.includes(q)) { score = Math.max(score, 50); matchType = "name"; }
-
-    if (score > 0) {
-      results.push({ product, matchType, score });
-    }
+    if (score > 0) results.push({ product, matchType, score });
   }
-
-  // Sort: exact matches first, then by score
-  return results.sort((a, b) => b.score - a.score);
-}
-
-export function getExactMatches(query: string): SearchResult[] {
-  return searchProducts(query).filter((r) => r.score >= 90);
-}
-
-export function hasExactMatch(query: string): boolean {
-  return searchProducts(query).some((r) => r.score >= 90);
+  return results.sort((a, b) => b.score - a.score || a.product.id - b.product.id);
 }
