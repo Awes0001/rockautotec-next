@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle, Clock, FileText, Loader2, Phone, ShieldCheck } from "lucide-react";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_TEL, quotePartValue, QUOTE_SECTION_ID } from "@/lib/quote";
 import SmsConsentCheckbox from "@/components/sms-consent-checkbox";
+import HoneypotField from "@/components/honeypot-field";
 
 const PHONE_NUMBER = BUSINESS_PHONE_DISPLAY;
 
@@ -163,6 +164,7 @@ function AvailabilityRequestForm() {
             </label>
             <div className="sm:col-span-2">
               <SmsConsentCheckbox id="quote-sms-consent" />
+              <HoneypotField />
             </div>
           </div>
 

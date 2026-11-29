@@ -14,6 +14,14 @@ export function parseDollars(input: string): number | null {
   return Number(whole) * 100 + Number(frac.padEnd(2, "0"));
 }
 
+/**
+ * Largest amount accepted for a single quotation (before discount) or a single
+ * recorded payment: $1,000,000. Money columns are 32-bit integer cents
+ * (max about $21.4M), so this keeps every stored value and sum well inside range
+ * and turns an accidental extra digit into a clear validation error.
+ */
+export const MAX_AMOUNT_CENTS = 100_000_000;
+
 export interface QuoteAmounts {
   quantity: number;
   unitPriceCents: number;

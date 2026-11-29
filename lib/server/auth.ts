@@ -53,15 +53,21 @@ export async function login(email: string, password: string): Promise<LoginResul
     return generic;
   }
   if (user.locked) {
+    // Same message as a wrong password, so the response doesn't reveal which emails are staff accounts.
     await audit({ actorType: "staff", actorId: user.id, action: "staff.login_locked", ip: meta.ip });
-    return { ok: false, error: "This account is temporarily locked after repeated failed sign-ins. Try again later." };
+    return generic;
   }
   if (!valid) {
+    // Once a lock has expired the count starts again from 1, so a single typo
+    // after the lock doesn't immediately re-lock the account.
     await sql`
       update staff_users set
-        failed_logins = failed_logins + 1,
-        locked_until = case when failed_logins + 1 >= ${MAX_FAILED_LOGINS}
-                            then now() + make_interval(mins => ${LOCK_MINUTES}) else locked_until end
+        failed_logins = case when locked_until <= now() then 1 else failed_logins + 1 end,
+        locked_until = case
+          when (case when locked_until <= now() then 1 else failed_logins + 1 end) >= ${MAX_FAILED_LOGINS}
+            then now() + make_interval(mins => ${LOCK_MINUTES})
+          when locked_until <= now() then null
+          else locked_until end
       where id = ${user.id}`;
     await audit({ actorType: "staff", actorId: user.id, action: "staff.login_failed", ip: meta.ip });
     return generic;

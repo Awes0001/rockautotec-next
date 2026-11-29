@@ -27,10 +27,13 @@ if (!roles.length || roles.some((r) => !VALID_ROLES.includes(r))) {
   console.error(`Roles must be a comma-separated list of: ${VALID_ROLES.join(", ")}`);
   process.exit(1);
 }
-if (!process.env.DATABASE_URL) {
-  console.error("DATABASE_URL is not set.");
+// Prefer Neon's direct connection for scripts; fall back to DATABASE_URL.
+const databaseUrl = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
+if (!databaseUrl) {
+  console.error("DATABASE_URL_UNPOOLED or DATABASE_URL is not set.");
   process.exit(1);
 }
+const isLocalDb = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(new URL(databaseUrl).hostname);
 
 let password = process.env.STAFF_PASSWORD;
 if (!password) {
@@ -44,7 +47,7 @@ if (problem) {
   process.exit(1);
 }
 
-const sql = postgres(process.env.DATABASE_URL, { max: 1, prepare: false, onnotice: () => {} });
+const sql = postgres(databaseUrl, { max: 1, prepare: false, ssl: isLocalDb ? undefined : "require", onnotice: () => {} });
 try {
   const [row] = await sql`
     insert into staff_users (email, full_name, password_hash, roles)

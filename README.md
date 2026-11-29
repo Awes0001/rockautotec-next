@@ -2,7 +2,7 @@
 
 Website and operations dashboard for RockAutoTec LLC — a call-first, quote-confirmed
 OEM and aftermarket auto parts sourcing business. Built with Next.js (App Router),
-Tailwind CSS and Postgres.
+Tailwind CSS and Postgres (Neon).
 
 ## How the business flow works
 
@@ -21,14 +21,26 @@ Tailwind CSS and Postgres.
 
 ```bash
 npm install
-cp .env.example .env.local      # fill in DATABASE_URL and RESEND_API_KEY
-npm run db:migrate              # creates the tables (safe to re-run)
+cp .env.example .env.local      # fill in DATABASE_URL, DATABASE_URL_UNPOOLED and RESEND_API_KEY
+npm run db:migrate              # applies db/migrations/*.sql once each (safe to re-run)
 npm run staff:create -- --email owner@rockautotec.com --name "Owner Name" --roles owner
 npm run dev
 ```
 
 `staff:create` prompts for a password (12+ characters, letters and numbers). After the first
 Owner exists, further agents are created in the dashboard at `/admin/staff`.
+
+### Database (Neon)
+
+- Create a Neon branch for development and previews (e.g. `dev`); keep the main branch for production.
+  Run migrations on `dev` and test there before running them on production.
+- `DATABASE_URL` is the **pooled** connection string (host contains `-pooler`) used by the site.
+  `DATABASE_URL_UNPOOLED` is the **direct** string used by `db:migrate` and `staff:create`.
+- Connections to any non-local database always use TLS.
+- Keep Neon's **Data API disabled**. The app connects with its own credentials and does not use row-level
+  security, so the tables must not be exposed through a public API.
+- Migrations are append-only: never edit a migration that has been applied anywhere. Add a new numbered file.
+  The runner takes a lock so two runs can't overlap, and prints only the host and database name.
 
 ### Roles
 
@@ -60,8 +72,16 @@ order confirmed, shipped or delivered.
   (`components/sms-consent-checkbox.tsx`). The wording lives in `lib/sms-consent.ts`; bump
   `SMS_CONSENT_VERSION` whenever it changes.
 - Consents and opt-outs are stored in the append-only `sms_consent_events` table with time,
-  method (web form / verbal / STOP), source, IP and wording version.
+  method (web form / verbal / text reply / STOP), source, IP and wording version. The wording and
+  version are set by the server.
+- **Double opt-in for web forms.** A ticked box is stored as *pending confirmation*. Staff send the
+  single confirmation text shown at `/admin/sms` from RingCentral; only when the customer replies YES,
+  and the agent records that reply (text, received time and optional RingCentral reference, after
+  checking it in RingCentral), does the number become *opted in*. Pending numbers must not receive any
+  other texts. Opt-ins not confirmed within 30 days expire.
 - Staff record verbal consent (after reading the script) and STOP opt-outs at `/admin/sms`.
+- The public form APIs accept only JSON from the site's own origins, ignore submissions that fill the
+  hidden honeypot field, and record at most 3 web opt-ins per number per day.
 - Policies: `/privacy` and `/terms#sms-terms`.
 
 ## Notes

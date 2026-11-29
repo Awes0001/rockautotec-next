@@ -5,7 +5,7 @@ import { emailLayout, sendEmail, siteUrl } from "@/lib/server/email";
 import type { StaffUser } from "@/lib/server/auth";
 import type { RequestMeta } from "@/lib/server/request";
 import type { Result } from "@/lib/server/quotes";
-import { formatCents, parseDollars } from "@/lib/money";
+import { MAX_AMOUNT_CENTS, formatCents, parseDollars } from "@/lib/money";
 import {
   checkOrderTransition, derivePaymentStatus, ORDER_STATUS_LABELS,
   type OrderStatus, type PaymentStatus,
@@ -27,6 +27,7 @@ export function parsePaymentForm(form: FormData): Result<PaymentInput> {
   const kind = form.get("kind") === "refund" ? "refund" : "payment";
   const amountCents = parseDollars(clean(form.get("amount"), 20));
   if (!amountCents || amountCents <= 0) return { ok: false, error: "Enter the verified amount." };
+  if (amountCents > MAX_AMOUNT_CENTS) return { ok: false, error: `A single payment can't exceed ${formatCents(MAX_AMOUNT_CENTS)}.` };
   const provider = clean(form.get("provider"), 60);
   if (!(PAYMENT_PROVIDERS as readonly string[]).includes(provider)) return { ok: false, error: "Choose the payment provider." };
   const providerReference = clean(form.get("providerReference"), 100);

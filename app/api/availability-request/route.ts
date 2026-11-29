@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { isDatabaseConfigured } from "@/lib/server/db";
-import { createCustomerRequest } from "@/lib/server/requests";
+import { createCustomerRequest, smsEmailLine } from "@/lib/server/requests";
 import { NOTIFY, sendEmail } from "@/lib/server/email";
 import { rateLimit } from "@/lib/server/rate-limit";
 import { requestMeta } from "@/lib/server/request";
+import { isHoneypotFilled, rejectUntrustedPost } from "@/lib/server/public-guard";
 import { toE164 } from "@/lib/sms-consent";
+import type { WebOptInResult } from "@/lib/server/customers";
 
 type AvailabilityRequest = {
   firstName: string;
@@ -40,11 +42,20 @@ function isAvailabilityRequest(value: unknown): value is AvailabilityRequest {
 }
 
 export async function POST(request: Request) {
+  // Only our own pages may call this API, and only with JSON.
+  const rejected = rejectUntrustedPost(request);
+  if (rejected) return rejected;
+
   let payload: unknown;
   try {
     payload = await request.json();
   } catch {
     return NextResponse.json({ error: "Please submit a valid request." }, { status: 400 });
+  }
+
+  // Automated submission: answer like a success, but store and send nothing.
+  if (typeof payload === "object" && payload !== null && !Array.isArray(payload) && isHoneypotFilled(payload as Record<string, unknown>)) {
+    return NextResponse.json({ success: true, reference: null });
   }
 
   if (!isAvailabilityRequest(payload)) {
@@ -69,7 +80,6 @@ export async function POST(request: Request) {
   // SMS consent is optional and only counts when the box was actually ticked.
   const raw = payload as Record<string, unknown>;
   const smsConsent = raw.smsConsent === "yes";
-  const smsConsentVersion = typeof raw.smsConsentVersion === "string" ? raw.smsConsentVersion.slice(0, 20) : "";
 
   const fieldLimits: [keyof AvailabilityRequest, number][] = [
     ["firstName", 80],
@@ -115,6 +125,7 @@ export async function POST(request: Request) {
   // Store the request (customer, vehicle, consent) when the database is available.
   // The email below is still sent if storage fails so no lead is lost.
   let reference: string | null = null;
+  let sms: WebOptInResult | "none" = "none";
   if (isDatabaseConfigured()) {
     try {
       if (!(await rateLimit(`request:${meta.ip}`, 10, 60 * 60))) {
@@ -123,7 +134,7 @@ export async function POST(request: Request) {
           { status: 429 }
         );
       }
-      reference = await createCustomerRequest(
+      ({ reference, sms } = await createCustomerRequest(
         {
           firstName: data.firstName,
           lastName: data.lastName,
@@ -133,10 +144,9 @@ export async function POST(request: Request) {
           partRequested: data.part,
           source: "web:availability-form",
           smsConsent,
-          smsConsentVersion,
         },
         meta
-      );
+      ));
     } catch (err) {
       console.error("Availability request could not be stored:", err instanceof Error ? err.message : err);
     }
@@ -162,9 +172,7 @@ export async function POST(request: Request) {
     `VIN: ${data.vin || "Not provided"}`,
     `Requested part: ${data.part}`,
     "",
-    smsConsent
-      ? `SMS consent: YES — web form opt-in at ${new Date().toISOString()} (wording version ${smsConsentVersion || "unknown"}, IP ${meta.ip})`
-      : "SMS consent: NO — do not text this customer",
+    smsEmailLine(smsConsent, sms, meta.ip),
   ].join("\n");
 
   const email = await sendEmail({

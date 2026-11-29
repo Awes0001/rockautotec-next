@@ -13,7 +13,8 @@ export interface EmailMessage {
 
 export type EmailResult = { sent: true } | { sent: false; reason: string };
 
-const FROM = process.env.EMAIL_FROM ?? "RockAutoTec <orders@rockautotec.com>";
+// An empty EMAIL_FROM (e.g. a blank variable in the hosting dashboard) falls back to the default sender.
+const FROM = process.env.EMAIL_FROM?.trim() || "RockAutoTec <orders@rockautotec.com>";
 
 /** Where internal notifications go. Each team can be pointed at its own inbox. */
 export const NOTIFY = {

@@ -6,22 +6,25 @@ import { login, logout, requireStaff } from "@/lib/server/auth";
 import { db } from "@/lib/server/db";
 import { audit } from "@/lib/server/audit";
 import { requestMeta } from "@/lib/server/request";
-import { recordSmsConsent } from "@/lib/server/customers";
+import { confirmSmsReply, recordSmsConsent } from "@/lib/server/customers";
 import { createQuote, issueQuoteLink, isUuid, parseQuoteForm, revokeQuote, updateQuote } from "@/lib/server/quotes";
 import { changeOrderStatus, parsePaymentForm, recordPayment } from "@/lib/server/orders";
 import { createStaff, resetStaffPassword, updateStaff } from "@/lib/server/staff";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/order-status";
 import { toE164 } from "@/lib/sms-consent";
+import { centralTimeToDate } from "@/lib/central-time";
 import { EMAIL_RE, clean, containsCardNumber } from "@/lib/validation";
 import type { Permission } from "@/lib/roles";
 
 export type ActionState = { ok?: boolean; error?: string; message?: string; link?: string } | null;
 
-function idFrom(form: FormData): string {
+/** The record id posted by a dashboard form, or null if it is missing or malformed. */
+function idFrom(form: FormData): string | null {
   const id = clean(form.get("id"), 40);
-  if (!isUuid(id)) throw new Error("Invalid id");
-  return id;
+  return isUuid(id) ? id : null;
 }
+
+const INVALID_RECORD: ActionState = { error: "This record could not be found. Reload the page and try again." };
 
 // ─── Auth ──────────────────────────────────────────────────────────────────
 
@@ -44,6 +47,7 @@ export async function logoutAction(): Promise<void> {
 export async function updateRequestStatusAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const staff = await requireStaff("requests.edit");
   const id = idFrom(form);
+  if (!id) return INVALID_RECORD;
   const status = clean(form.get("status"), 20);
   if (!["new", "in_progress", "quoted", "closed"].includes(status)) return { error: "Invalid status." };
   const meta = await requestMeta();
@@ -58,6 +62,7 @@ export async function updateRequestStatusAction(_prev: ActionState, form: FormDa
 export async function updateCustomerNotesAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const staff = await requireStaff("customers.edit");
   const id = idFrom(form);
+  if (!id) return INVALID_RECORD;
   const notes = clean(form.get("notes"), 4000);
   if (containsCardNumber(notes)) return { error: "Card numbers must never be stored. Remove it from the notes." };
   const meta = await requestMeta();
@@ -92,13 +97,51 @@ export async function recordConsentAction(_prev: ActionState, form: FormData): P
       phone, status, method: method as "verbal" | "sms_keyword" | "staff_update",
       customerId: isUuid(customerId) ? customerId : null,
       source: `staff:${staff.email}`, recordedBy: staff.id, notes: notes || null, ip: meta.ip,
-      consentVersion: status === "opted_in" ? "verbal-script" : null,
     });
     await audit({ actorType: "staff", actorId: staff.id, actorLabel: staff.email, action: `sms.${status}`, entityType: "phone", entityId: toE164(phone)!, details: { method }, ip: meta.ip }, tx);
   });
   revalidatePath("/admin/sms");
   if (isUuid(customerId)) revalidatePath(`/admin/customers/${customerId}`);
   return { ok: true, message: status === "opted_in" ? "Verbal SMS consent recorded." : "Opt-out recorded — do not text this number." };
+}
+
+/**
+ * Confirms a pending web opt-in from the customer's YES reply to the
+ * confirmation text. The agent copies the reply, its time and (optionally) the
+ * RingCentral message reference from the RingCentral message history; all of
+ * it is stored as evidence. Refused unless the number has a pending web opt-in
+ * and the reply is an unambiguous YES received after that opt-in.
+ */
+export async function confirmSmsReplyAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const staff = await requireStaff("sms.record");
+  const phone = clean(form.get("phone"), 30);
+  const replyText = clean(form.get("replyText"), 160);
+  const replyReceivedAt = centralTimeToDate(clean(form.get("replyReceivedAt"), 16));
+  const replyReference = clean(form.get("replyReference"), 120);
+  const notes = clean(form.get("notes"), 500);
+  if (!toE164(phone)) return { error: "Enter the valid 10-digit US number the reply came from." };
+  if (!replyText) return { error: "Copy the customer's reply exactly as it appears in RingCentral." };
+  if (!replyReceivedAt) return { error: "Enter the date and time RingCentral shows for the reply (Central Time)." };
+  if (form.get("verifiedInRingCentral") !== "on") {
+    return { error: "Confirm you opened this reply in RingCentral and checked it came from this number. Never confirm consent you haven't seen." };
+  }
+  const meta = await requestMeta();
+  const result = await db().begin(async (tx) => {
+    const r = await confirmSmsReply(tx, {
+      phone, replyText, replyReceivedAt, replyReference: replyReference || null, notes: notes || null, staffId: staff.id, ip: meta.ip,
+    });
+    if (r.ok) {
+      await audit({
+        actorType: "staff", actorId: staff.id, actorLabel: staff.email, action: "sms.confirmed_by_reply", entityType: "phone", entityId: r.phone,
+        details: { replyText, replyReceivedAt: replyReceivedAt.toISOString(), replyReference: replyReference || null }, ip: meta.ip,
+      }, tx);
+    }
+    return r;
+  });
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/admin/sms");
+  if (result.customerId) revalidatePath(`/admin/customers/${result.customerId}`);
+  return { ok: true, message: "Confirmed — this number is now opted in. The reply evidence is saved in the ledger." };
 }
 
 // ─── Quotes ────────────────────────────────────────────────────────────────
@@ -114,6 +157,7 @@ export async function createQuoteAction(_prev: ActionState, form: FormData): Pro
 export async function updateQuoteAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const staff = await requireStaff("quotes.edit");
   const id = idFrom(form);
+  if (!id) return INVALID_RECORD;
   const parsed = parseQuoteForm(form);
   if (!parsed.ok) return { error: parsed.error };
   const result = await updateQuote(staff, id, parsed.value, await requestMeta());
@@ -125,6 +169,7 @@ export async function updateQuoteAction(_prev: ActionState, form: FormData): Pro
 export async function issueQuoteLinkAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const staff = await requireStaff("quotes.edit");
   const id = idFrom(form);
+  if (!id) return INVALID_RECORD;
   const result = await issueQuoteLink(staff, id, { email: form.get("email") === "on" }, await requestMeta());
   if (!result.ok) return { error: result.error };
   revalidatePath(`/admin/quotes/${id}`);
@@ -142,6 +187,7 @@ export async function issueQuoteLinkAction(_prev: ActionState, form: FormData): 
 export async function revokeQuoteAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const staff = await requireStaff("quotes.edit");
   const id = idFrom(form);
+  if (!id) return INVALID_RECORD;
   const reason = clean(form.get("reason"), 300);
   if (!reason) return { error: "Enter a reason for revoking." };
   const result = await revokeQuote(staff, id, reason, await requestMeta());
@@ -155,6 +201,7 @@ export async function revokeQuoteAction(_prev: ActionState, form: FormData): Pro
 export async function recordPaymentAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const staff = await requireStaff("payments.record");
   const id = idFrom(form);
+  if (!id) return INVALID_RECORD;
   const parsed = parsePaymentForm(form);
   if (!parsed.ok) return { error: parsed.error };
   const result = await recordPayment(staff, id, parsed.value, await requestMeta());
@@ -184,6 +231,7 @@ export async function changeOrderStatusAction(_prev: ActionState, form: FormData
   if (!(ORDER_STATUSES as readonly string[]).includes(to) || !STATUS_PERMISSION[to]) return { error: "Invalid status." };
   const staff = await requireStaff(STATUS_PERMISSION[to]!);
   const id = idFrom(form);
+  if (!id) return INVALID_RECORD;
   const extra = {
     carrier: clean(form.get("carrier"), 60) || undefined,
     trackingNumber: clean(form.get("trackingNumber"), 80) || undefined,
@@ -207,7 +255,9 @@ export async function createStaffAction(_prev: ActionState, form: FormData): Pro
 
 export async function updateStaffAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const staff = await requireStaff("staff.manage");
-  const result = await updateStaff(staff, idFrom(form), form, await requestMeta());
+  const targetId = idFrom(form);
+  if (!targetId) return INVALID_RECORD;
+  const result = await updateStaff(staff, targetId, form, await requestMeta());
   if (!result.ok) return { error: result.error };
   revalidatePath("/admin/staff");
   return { ok: true, message: "Account updated." };
@@ -215,7 +265,9 @@ export async function updateStaffAction(_prev: ActionState, form: FormData): Pro
 
 export async function resetStaffPasswordAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const staff = await requireStaff("staff.manage");
-  const result = await resetStaffPassword(staff, idFrom(form), form, await requestMeta());
+  const targetId = idFrom(form);
+  if (!targetId) return INVALID_RECORD;
+  const result = await resetStaffPassword(staff, targetId, form, await requestMeta());
   if (!result.ok) return { error: result.error };
   return { ok: true, message: "Password reset. The agent has been signed out everywhere." };
 }

@@ -1,13 +1,19 @@
 import { NextResponse } from "next/server";
 import { isDatabaseConfigured } from "@/lib/server/db";
-import { createCustomerRequest } from "@/lib/server/requests";
+import { createCustomerRequest, smsEmailLine } from "@/lib/server/requests";
 import { NOTIFY, sendEmail } from "@/lib/server/email";
 import { rateLimit } from "@/lib/server/rate-limit";
 import { requestMeta } from "@/lib/server/request";
+import { isHoneypotFilled, rejectUntrustedPost } from "@/lib/server/public-guard";
 import { toE164 } from "@/lib/sms-consent";
+import type { WebOptInResult } from "@/lib/server/customers";
 import { EMAIL_RE, clean, containsCardNumber, isValidPhone } from "@/lib/validation";
 
 export async function POST(request: Request) {
+  // Only our own pages may call this API, and only with JSON.
+  const rejected = rejectUntrustedPost(request);
+  if (rejected) return rejected;
+
   let body: Record<string, unknown>;
   try {
     const parsed: unknown = await request.json();
@@ -16,6 +22,9 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "Please submit a valid request." }, { status: 400 });
   }
+
+  // Automated submission: answer like a success, but store and send nothing.
+  if (isHoneypotFilled(body)) return NextResponse.json({ success: true, reference: null });
 
   const data = {
     firstName: clean(body.firstName, 80),
@@ -28,7 +37,6 @@ export async function POST(request: Request) {
     message: clean(body.message, 3000),
   };
   const smsConsent = body.smsConsent === "yes";
-  const smsConsentVersion = clean(body.smsConsentVersion, 20);
 
   if (!data.firstName || !data.lastName || !EMAIL_RE.test(data.email) || !data.subject || data.message.length < 5) {
     return NextResponse.json({ error: "Please complete the required fields." }, { status: 400 });
@@ -51,12 +59,13 @@ export async function POST(request: Request) {
 
   const meta = await requestMeta();
   let reference: string | null = null;
+  let sms: WebOptInResult | "none" = "none";
   if (isDatabaseConfigured()) {
     try {
       if (!(await rateLimit(`contact:${meta.ip}`, 10, 60 * 60))) {
         return NextResponse.json({ error: "Too many messages. Please call 1-844-408-3004." }, { status: 429 });
       }
-      reference = await createCustomerRequest(
+      ({ reference, sms } = await createCustomerRequest(
         {
           firstName: data.firstName,
           lastName: data.lastName,
@@ -68,10 +77,9 @@ export async function POST(request: Request) {
           message: [data.orderNumber && `Order number: ${data.orderNumber}`, data.message].filter(Boolean).join("\n\n"),
           source: "web:contact-form",
           smsConsent,
-          smsConsentVersion,
         },
         meta
-      );
+      ));
     } catch (err) {
       console.error("Contact message could not be stored:", err instanceof Error ? err.message : err);
     }
@@ -93,9 +101,7 @@ export async function POST(request: Request) {
       "",
       data.message,
       "",
-      smsConsent
-        ? `SMS consent: YES — web form opt-in at ${new Date().toISOString()} (wording version ${smsConsentVersion || "unknown"})`
-        : "SMS consent: NO — do not text this customer",
+      smsEmailLine(smsConsent, sms, meta.ip),
     ].join("\n"),
   });
 

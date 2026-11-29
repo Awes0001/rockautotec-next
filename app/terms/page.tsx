@@ -176,7 +176,11 @@ export default function TermsPage() {
       </p>
       <h3>Opt-In Methods</h3>
       <ul>
-        <li>Voluntary online form submission with a separate SMS checkbox. The checkbox is optional and never pre-selected.</li>
+        <li>
+          Voluntary online form submission with a separate SMS checkbox. The checkbox is optional and never pre-selected.
+          After you opt in online, we&apos;ll send one text asking you to reply YES to confirm; we won&apos;t send other
+          messages until you do.
+        </li>
         <li>Verbal consent during a phone call with a RockAutoTec representative, recorded by the representative with the date and time.</li>
       </ul>
       <h3>Opt-Out</h3>

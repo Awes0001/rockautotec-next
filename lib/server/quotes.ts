@@ -2,12 +2,12 @@ import "server-only";
 import type postgres from "postgres";
 import { db } from "@/lib/server/db";
 import { audit } from "@/lib/server/audit";
-import { upsertCustomer, recordSmsConsent } from "@/lib/server/customers";
+import { upsertCustomer, recordWebSmsOptIn } from "@/lib/server/customers";
 import { emailLayout, NOTIFY, sendEmail, siteUrl } from "@/lib/server/email";
 import { hashToken, newToken, orderNumber, quoteNumber } from "@/lib/server/tokens";
 import type { StaffUser } from "@/lib/server/auth";
 import type { RequestMeta } from "@/lib/server/request";
-import { formatCents, parseDollars, quoteTotalCents } from "@/lib/money";
+import { MAX_AMOUNT_CENTS, formatCents, parseDollars, quoteTotalCents } from "@/lib/money";
 import { effectiveQuoteStatus, type QuoteStatus } from "@/lib/order-status";
 import { toE164 } from "@/lib/sms-consent";
 import { EMAIL_RE, VIN_RE, clean, containsCardNumber, escapeHtml, isValidPhone } from "@/lib/validation";
@@ -84,6 +84,9 @@ export function parseQuoteForm(form: FormData): Result<QuoteInput> {
     taxCents: money.tax!,
     discountCents: money.discount!,
   };
+  if (quantity * unitPriceCents + amounts.shippingCents + amounts.taxCents > MAX_AMOUNT_CENTS) {
+    return { ok: false, error: `A single quotation can't exceed ${formatCents(MAX_AMOUNT_CENTS)}. Check the price and quantity, or split the order.` };
+  }
   const totalCents = quoteTotalCents(amounts);
   if (amounts.discountCents > quantity * unitPriceCents + amounts.shippingCents + amounts.taxCents) {
     return { ok: false, error: "Discount can't exceed the quote amount." };
@@ -379,7 +382,6 @@ export interface AcceptanceInput {
   vin: string;
   notes: string;
   smsConsent: boolean;
-  smsConsentVersion: string;
 }
 
 const US_STATES = new Set(
@@ -442,7 +444,6 @@ export function parseAcceptanceForm(form: FormData): Result<AcceptanceInput> {
       vin,
       notes,
       smsConsent,
-      smsConsentVersion: clean(form.get("smsConsentVersion"), 20),
     },
   };
 }
@@ -509,23 +510,21 @@ export async function acceptQuote(token: string, input: AcceptanceInput, meta: R
         ${tx.json({ ...input.billing })}, ${tx.json({ ...input.shipping })}, ${input.notes || null}, ${meta.ip})
       returning id`;
     await tx`update quotes set status = 'accepted', accepted_at = now(), updated_at = now() where id = ${q.id}`;
-    if (input.smsConsent) {
-      await recordSmsConsent(tx, {
-        phone: input.contactPhone,
-        customerId: q.customer_id,
-        status: "opted_in",
-        method: "web_form",
-        source: `web:quote-acceptance:${q.quote_number}`,
-        consentVersion: input.smsConsentVersion,
-        ip: meta.ip,
-        userAgent: meta.userAgent,
-      });
-    }
+    // A ticked box is a pending opt-in until the customer replies YES to the confirmation text.
+    const sms = input.smsConsent
+      ? await recordWebSmsOptIn(tx, {
+          phone: input.contactPhone,
+          customerId: q.customer_id,
+          source: `web:quote-acceptance:${q.quote_number}`,
+          ip: meta.ip,
+          userAgent: meta.userAgent,
+        })
+      : "none";
     await audit(
       {
         actorType: "customer", actorId: q.customer_id, actorLabel: q.email, action: "quote.accepted",
         entityType: "order", entityId: order.id,
-        details: { orderNumber: number, quoteNumber: q.quote_number, quoteVersion: q.version, totalCents: q.total_cents, smsConsent: input.smsConsent },
+        details: { orderNumber: number, quoteNumber: q.quote_number, quoteVersion: q.version, totalCents: q.total_cents, sms },
         ip: meta.ip,
       },
       tx

@@ -1,13 +1,15 @@
 // Unit tests for the pure business rules. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseDollars, quoteTotalCents, formatCents } from "../lib/money.ts";
+import { parseDollars, quoteTotalCents, formatCents, MAX_AMOUNT_CENTS } from "../lib/money.ts";
 import {
   checkOrderTransition, derivePaymentStatus, effectiveQuoteStatus, nextOrderStatuses,
 } from "../lib/order-status.ts";
 import { can } from "../lib/roles.ts";
 import { containsCardNumber, escapeHtml, VIN_RE } from "../lib/validation.ts";
-import { toE164, SMS_CONSENT_TEXT } from "../lib/sms-consent.ts";
+import { toE164, SMS_CONSENT_TEXT, SMS_CONFIRMATION_REQUEST, isConfirmationReply, smsStatusLabel } from "../lib/sms-consent.ts";
+import { checkPublicPost, exactOrigin, isHoneypotFilled, trustedOrigins } from "../lib/public-origin.ts";
+import { centralTimeToDate } from "../lib/central-time.ts";
 import { hashPassword, verifyPassword, passwordProblem } from "../lib/server/password.mjs";
 
 test("parseDollars handles common formats and rejects junk", () => {
@@ -109,4 +111,79 @@ test("password hashing round-trips and enforces policy", async () => {
   assert.notEqual(passwordProblem("short1"), null);
   assert.notEqual(passwordProblem("longpasswordnonumber"), null);
   assert.equal(passwordProblem("longpassword123"), null);
+});
+
+test("amount cap keeps every stored money value inside 32-bit integer cents", () => {
+  const INT4_MAX = 2_147_483_647;
+  assert.equal(MAX_AMOUNT_CENTS, 100_000_000);
+  // Largest values that pass validation: total at the cap, plus a discount up to the gross amount.
+  assert.ok(MAX_AMOUNT_CENTS < INT4_MAX);
+  // A single parsed field is at most 7 dollar digits.
+  assert.ok((parseDollars("9999999.99") ?? 0) < INT4_MAX);
+  // The reproduced overflow (999 × $9,999,999.99) is far above the cap, so validation rejects it before the database.
+  assert.ok(999 * (parseDollars("9999999.99") ?? 0) > MAX_AMOUNT_CENTS);
+});
+
+const H = (h: Record<string, string>) => new Headers(h);
+const PROD = { NODE_ENV: "production" } as NodeJS.ProcessEnv;
+
+test("public form API accepts only JSON from exact trusted origins", () => {
+  const json = { "content-type": "application/json" };
+  assert.deepEqual(checkPublicPost(H({ ...json, origin: "https://www.rockautotec.com" }), PROD), { ok: true });
+  assert.deepEqual(checkPublicPost(H({ ...json, origin: "https://rockautotec.com" }), PROD), { ok: true });
+  assert.deepEqual(checkPublicPost(H({ "content-type": "application/json; charset=utf-8", origin: "https://www.rockautotec.com" }), PROD), { ok: true });
+  // Untrusted, look-alike, missing and wildcard-style origins.
+  for (const origin of ["https://evil.example", "https://www.rockautotec.com.evil.example", "http://www.rockautotec.com", "https://rockautotec-git-x-someone.vercel.app", "null"]) {
+    assert.equal(checkPublicPost(H({ ...json, origin }), PROD).ok, false, origin);
+  }
+  assert.equal(checkPublicPost(H(json), PROD).ok, false);
+  // Non-JSON bodies (plain-text / form posts that skip CORS preflight).
+  for (const ct of ["text/plain", "application/x-www-form-urlencoded", "multipart/form-data", ""]) {
+    const r = checkPublicPost(H({ "content-type": ct, origin: "https://www.rockautotec.com" }), PROD);
+    assert.equal(r.ok, false, ct);
+    if (!r.ok) assert.equal(r.status, 415);
+  }
+  assert.equal(checkPublicPost(H({ ...json, origin: "https://www.rockautotec.com", "sec-fetch-site": "cross-site" }), PROD).ok, false);
+});
+
+test("trusted origins: dev only in next dev, previews only for this project's exact Vercel hosts", () => {
+  assert.ok(!trustedOrigins(PROD).has("http://localhost:3000"));
+  assert.ok(trustedOrigins({ NODE_ENV: "development" } as NodeJS.ProcessEnv).has("http://localhost:3000"));
+  const preview = trustedOrigins({ NODE_ENV: "production", VERCEL_ENV: "preview", VERCEL_URL: "rockautotec-abc123-team.vercel.app", VERCEL_BRANCH_URL: "rockautotec-git-phase2-team.vercel.app" } as NodeJS.ProcessEnv);
+  assert.ok(preview.has("https://rockautotec-abc123-team.vercel.app"));
+  assert.ok(preview.has("https://rockautotec-git-phase2-team.vercel.app"));
+  assert.ok(!preview.has("https://another-project.vercel.app"));
+  // Vercel hosts are ignored outside preview deployments.
+  assert.ok(!trustedOrigins({ NODE_ENV: "production", VERCEL_ENV: "production", VERCEL_URL: "x.vercel.app" } as NodeJS.ProcessEnv).has("https://x.vercel.app"));
+  // ALLOWED_ORIGINS takes exact origins only; wildcards and paths are ignored.
+  const extra = trustedOrigins({ NODE_ENV: "production", ALLOWED_ORIGINS: "https://staging.rockautotec.com, https://*.vercel.app, https://a.example/path, javascript:alert(1)" } as NodeJS.ProcessEnv);
+  assert.ok(extra.has("https://staging.rockautotec.com"));
+  assert.equal(extra.size, 3);
+  assert.equal(exactOrigin("https://*.vercel.app"), null);
+  assert.equal(exactOrigin("https://user:pw@example.com"), null);
+});
+
+test("honeypot field", () => {
+  assert.equal(isHoneypotFilled({ website: "" }), false);
+  assert.equal(isHoneypotFilled({}), false);
+  assert.equal(isHoneypotFilled({ website: "http://spam.example" }), true);
+});
+
+test("SMS double opt-in: only an unambiguous YES confirms", () => {
+  for (const ok of ["YES", "yes", " Yes ", "Y", "y", "YES!", "yes."]) assert.equal(isConfirmationReply(ok), true, ok);
+  for (const no of ["", "NO", "STOP", "yes please stop", "yeah", "ok", "YES STOP", "maybe yes"]) assert.equal(isConfirmationReply(no), false, no);
+  assert.match(SMS_CONFIRMATION_REQUEST, /Reply YES/);
+  assert.match(SMS_CONFIRMATION_REQUEST, /STOP/);
+  assert.match(SMS_CONFIRMATION_REQUEST, /HELP/);
+  assert.match(SMS_CONFIRMATION_REQUEST, /RockAutoTec LLC/);
+  assert.equal(smsStatusLabel("pending_confirmation").tone, "amber");
+  assert.match(smsStatusLabel("pending_confirmation").label, /do not text/);
+  assert.equal(smsStatusLabel("opted_in").label, "Opted in");
+});
+
+test("Central time entry converts to the right instant across DST", () => {
+  assert.equal(centralTimeToDate("2026-11-19T14:05")?.toISOString(), "2026-11-19T20:05:00.000Z"); // CST, UTC-6
+  assert.equal(centralTimeToDate("2026-07-01T09:30")?.toISOString(), "2026-07-01T14:30:00.000Z"); // CDT, UTC-5
+  assert.equal(centralTimeToDate("2026-13-01T09:30"), null);
+  assert.equal(centralTimeToDate("yesterday"), null);
 });

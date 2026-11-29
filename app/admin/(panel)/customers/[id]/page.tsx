@@ -4,7 +4,7 @@ import { requireStaff } from "@/lib/server/auth";
 import { db } from "@/lib/server/db";
 import { isUuid } from "@/lib/server/quotes";
 import { can } from "@/lib/roles";
-import { toE164 } from "@/lib/sms-consent";
+import { smsStatusLabel, toE164 } from "@/lib/sms-consent";
 import { effectiveQuoteStatus, type OrderStatus, type PaymentStatus, type QuoteStatus } from "@/lib/order-status";
 import { updateCustomerNotesAction } from "@/app/admin/actions";
 import ActionForm from "@/components/admin/action-form";
@@ -98,10 +98,18 @@ export default async function CustomerPage({ params }: Props) {
                 <div key={p} className="mb-3 text-sm">
                   <p className="font-mono">{p}</p>
                   {e ? (
-                    <p>
-                      <Badge tone={e.status === "opted_in" ? "green" : "red"}>{e.status === "opted_in" ? "Opted in" : "Opted out"}</Badge>{" "}
-                      <span className="text-xs text-zinc-500">{e.method.replace("_", " ")} · {fmtDate(e.created_at)}{e.by ? ` · ${e.by}` : ""}</span>
-                    </p>
+                    <>
+                      <p>
+                        <Badge tone={smsStatusLabel(e.status).tone}>{smsStatusLabel(e.status).label}</Badge>{" "}
+                        <span className="text-xs text-zinc-500">{e.method === "sms_reply" ? "confirmed by text reply" : e.method.replace("_", " ")} · {fmtDate(e.created_at)}{e.by ? ` · ${e.by}` : ""}</span>
+                      </p>
+                      {e.status === "pending_confirmation" && (
+                        <p className="mt-1 text-xs text-zinc-600">
+                          Opted in online — waiting for the customer&apos;s YES reply. Send only the confirmation text, then record the
+                          reply on the <Link href="/admin/sms" className="font-semibold text-brand-700 underline">SMS consent page</Link>.
+                        </p>
+                      )}
+                    </>
                   ) : (
                     <p><Badge>No consent — do not text</Badge></p>
                   )}

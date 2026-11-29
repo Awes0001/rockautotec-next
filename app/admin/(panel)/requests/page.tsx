@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireStaff } from "@/lib/server/auth";
 import { db } from "@/lib/server/db";
 import { can } from "@/lib/roles";
+import { toE164 } from "@/lib/sms-consent";
 import { updateRequestStatusAction } from "@/app/admin/actions";
 import ActionForm from "@/components/admin/action-form";
 import { Badge, PageTitle, RowLink, Table, Td, fmtDate } from "@/components/admin/ui";
@@ -20,11 +21,14 @@ export default async function RequestsPage({ searchParams }: Props) {
     {
       id: string; reference: string; created_at: Date; status: string; source: string; part_requested: string;
       message: string | null; customer_id: string; name: string; email: string; phone: string | null;
+      contact_first_name: string | null; contact_last_name: string | null; contact_phone: string | null;
+      first_name: string; last_name: string;
       year: string | null; make: string | null; model: string | null; vin: string | null;
     }[]
   >`
     select r.id, r.reference, r.created_at, r.status, r.source, r.part_requested, r.message, r.customer_id,
-           c.first_name || ' ' || c.last_name as name, c.email, c.phone, v.year, v.make, v.model, v.vin
+           c.first_name || ' ' || c.last_name as name, c.first_name, c.last_name, c.email, c.phone,
+           r.contact_first_name, r.contact_last_name, r.contact_phone, v.year, v.make, v.model, v.vin
     from quote_requests r
     join customers c on c.id = r.customer_id
     left join customer_vehicles v on v.id = r.vehicle_id
@@ -55,9 +59,7 @@ export default async function RequestsPage({ searchParams }: Props) {
                 <p className="text-xs text-zinc-500">{r.source.replace("web:", "")}</p>
               </Td>
               <Td>
-                <RowLink href={`/admin/customers/${r.customer_id}`}>{r.name}</RowLink>
-                <p className="text-xs text-zinc-600">{r.email}</p>
-                <p className="text-xs text-zinc-600">{r.phone}</p>
+                <RequestContact r={r} />
               </Td>
               <Td>
                 {[r.year, r.make, r.model].filter(Boolean).join(" ") || "—"}
@@ -84,6 +86,47 @@ export default async function RequestsPage({ searchParams }: Props) {
           );
         })}
       </Table>
+    </>
+  );
+}
+
+/**
+ * Who submitted the request. Public forms never change the customer record, so
+ * the name and phone typed on this request are shown here; when they differ
+ * from the record, staff should verify before using them.
+ */
+function RequestContact({ r }: {
+  r: {
+    customer_id: string; name: string; email: string; phone: string | null; first_name: string; last_name: string;
+    contact_first_name: string | null; contact_last_name: string | null; contact_phone: string | null;
+  };
+}) {
+  // Requests stored before contact details were kept on the request show the customer record.
+  if (r.contact_first_name === null) {
+    return (
+      <>
+        <RowLink href={`/admin/customers/${r.customer_id}`}>{r.name}</RowLink>
+        <p className="text-xs text-zinc-600">{r.email}</p>
+        <p className="text-xs text-zinc-600">{r.phone}</p>
+      </>
+    );
+  }
+  const same = (a: string | null, b: string | null) => (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
+  const samePhone = !r.contact_phone || (toE164(r.contact_phone) ?? r.contact_phone) === (r.phone ? toE164(r.phone) ?? r.phone : null);
+  const differs = !same(r.contact_first_name, r.first_name) || !same(r.contact_last_name, r.last_name) || !samePhone;
+  return (
+    <>
+      <p className="font-semibold">{r.contact_first_name} {r.contact_last_name}</p>
+      <p className="text-xs text-zinc-600">{r.email}</p>
+      {r.contact_phone && <p className="text-xs text-zinc-600">{r.contact_phone}</p>}
+      {differs ? (
+        <p className="mt-1 text-xs text-amber-800">
+          <Badge tone="amber">Differs from record</Badge>{" "}
+          Record: <RowLink href={`/admin/customers/${r.customer_id}`}>{r.name}</RowLink>{r.phone ? ` · ${r.phone}` : ""}. Verify before using.
+        </p>
+      ) : (
+        <p className="text-xs"><RowLink href={`/admin/customers/${r.customer_id}`}>Customer record</RowLink></p>
+      )}
     </>
   );
 }

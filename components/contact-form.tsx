@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { CheckCircle, Loader2, Send } from "lucide-react";
 import SmsConsentCheckbox from "@/components/sms-consent-checkbox";
+import HoneypotField from "@/components/honeypot-field";
 
 /** Contact / fleet inquiry form posting to /api/contact, with optional SMS consent. */
 export default function ContactForm({
@@ -92,6 +93,7 @@ export default function ContactForm({
         </label>
       </div>
       <SmsConsentCheckbox id={`sms-${defaultSubject || "contact"}`.replace(/\W+/g, "-")} />
+      <HoneypotField />
       <button type="submit" disabled={status === "sending"} className="btn-red w-full sm:w-auto">
         {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         {status === "sending" ? "Sending…" : submitLabel}
