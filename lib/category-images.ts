@@ -2,9 +2,9 @@ import type { Category } from "@/lib/catalog";
 
 /** Representative photography per category (see public/images/CREDITS.md). Categories without a photo fall back to an icon tile. */
 export const CATEGORY_IMAGES: Partial<Record<Category, string>> = {
-  Brakes: "/images/brakes-red-caliper.webp",
-  Suspension: "/images/suspension-coilovers.webp",
-  Engine: "/images/engine-bay-red.webp",
+  Brakes: "/images/brake-rotor-workshop.webp",
+  Suspension: "/images/suspension-strut-workshop.webp",
+  Engine: "/images/engine-on-stand.webp",
   Performance: "/images/engine-turbo.webp",
   Lighting: "/images/lighting-headlights.webp",
   Cooling: "/images/engine-chrome-v8.webp",

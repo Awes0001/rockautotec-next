@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, ClipboardCheck, FileText, Phone, ScanLine, ShieldCheck, Truck } from "lucide-react";
-import { CATEGORY_ICON_NAMES, CATEGORY_SLUGS, brandSlug, getProductById, getRelatedProducts } from "@/lib/catalog";
+import { CATEGORY_ICON_NAMES, CATEGORY_SLUGS, brandSlug, getProductById, getProductsByCategory } from "@/lib/catalog";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
 import ProductGallery from "@/components/product-gallery";
 import ListingCard from "@/components/listing-card";
-import { CATEGORY_IMAGES } from "@/lib/category-images";
+import BrandMark from "@/components/brand-mark";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -35,7 +35,13 @@ export default async function PartPage({ params, searchParams }: Props) {
   if (!product) notFound();
   const { year = "", make = "", model = "" } = await searchParams;
   const vehicle = year && make && model ? { year, make, model } : undefined;
-  const related = getRelatedProducts(product, 4);
+  // Related: other part types in the same category (one each), same brand first where available.
+  const seen = new Set([product.partType]);
+  const related = getProductsByCategory(product.category)
+    .slice()
+    .sort((a, b) => Number(b.brand === product.brand) - Number(a.brand === product.brand))
+    .filter((p) => (seen.has(p.partType) ? false : (seen.add(p.partType), true)))
+    .slice(0, 4);
   const categorySlug = CATEGORY_SLUGS[product.category];
 
   const breadcrumbJsonLd = {
@@ -51,7 +57,7 @@ export default async function PartPage({ params, searchParams }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      <div className="border-b border-zinc-200 bg-zinc-50">
+      <div className="border-b border-zinc-200 bg-surface">
         <nav aria-label="Breadcrumb" className="container-site flex flex-wrap items-center gap-1 py-3 text-xs text-zinc-500">
           <Link href="/" className="hover:text-zinc-900">Home</Link>
           <ChevronRight className="h-3 w-3" />
@@ -62,20 +68,22 @@ export default async function PartPage({ params, searchParams }: Props) {
       </div>
 
       <section className="container-site grid gap-10 py-10 lg:grid-cols-2">
-        <div>
         <ProductGallery
-          images={CATEGORY_IMAGES[product.category] ? [CATEGORY_IMAGES[product.category]!] : product.images}
+          images={product.images}
           category={product.category}
+          partType={product.partType}
           iconName={CATEGORY_ICON_NAMES[product.category]}
-          alt={`${product.category} — illustrative category photo`}
+          alt={`${product.partType} — representative photo`}
         />
-        <p className="mt-2 text-xs text-zinc-500">Illustrative {product.category.toLowerCase()} photo — not the specific part. Part photos are available on request.</p>
-        </div>
 
         <div>
-          <Link href={`/brand/${brandSlug(product.brand)}`} className="eyebrow hover:text-brand-800">
-            {product.brand}
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href={`/brand/${brandSlug(product.brand)}`} aria-label={`More ${product.brand} parts`}>
+              <BrandMark name={product.brand} size="md" />
+            </Link>
+            <span className="chip">{product.partType}</span>
+            <span className="chip">{product.condition}</span>
+          </div>
           <h1 className="h-display mt-2 text-4xl text-zinc-900 sm:text-5xl">{product.name}</h1>
           <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
             <div><dt className="text-zinc-500">Part type</dt><dd className="font-semibold text-zinc-900">{product.partType}</dd></div>
@@ -85,7 +93,7 @@ export default async function PartPage({ params, searchParams }: Props) {
             <div className="col-span-2 sm:col-span-3"><dt className="text-zinc-500">RockAutoTec listing ref.</dt><dd className="font-mono text-zinc-900">{product.sku}</dd></div>
           </dl>
 
-          <div className="mt-6 rounded-lg border-2 border-ink p-5">
+          <div className="panel mt-6 border-t-4 !border-t-brand-600 p-5">
             <p className="font-display text-2xl font-bold uppercase text-zinc-900">Price on quotation</p>
             <p className="mt-1 text-sm text-zinc-600">
               Pricing, availability and the exact part number depend on your vehicle and our suppliers. A specialist
@@ -95,7 +103,7 @@ export default async function PartPage({ params, searchParams }: Props) {
               <Link href={quoteHref({ name: product.name, sku: product.sku, year, make, model })} className="btn-red !py-3.5">
                 <FileText className="h-4 w-4" /> Request a Quote
               </Link>
-              <a href={BUSINESS.phoneTel} className="btn-dark !py-3.5">
+              <a href={BUSINESS.phoneTel} className="btn-navy !py-3.5">
                 <Phone className="h-4 w-4" /> {BUSINESS.phoneDisplay}
               </a>
             </div>
@@ -104,18 +112,18 @@ export default async function PartPage({ params, searchParams }: Props) {
           <ul className="mt-6 space-y-3 text-sm text-zinc-700">
             <li className="flex gap-3"><ScanLine className="h-5 w-5 shrink-0 text-brand-600" /> <span>Fitment is confirmed against your VIN or year/make/model/engine before you pay.</span></li>
             <li className="flex gap-3"><ClipboardCheck className="h-5 w-5 shrink-0 text-brand-600" /> <span>Your quote shows the part, quantity, shipping, tax and total — you approve it before any payment.</span></li>
-            <li className="flex gap-3"><Truck className="h-5 w-5 shrink-0 text-brand-600" /> <span>Ships from our supplier network; tracking is sent once it leaves the warehouse. See the <Link href="/shipping" className="font-semibold text-brand-700 underline">Shipping Policy</Link>.</span></li>
+            <li className="flex gap-3"><Truck className="h-5 w-5 shrink-0 text-brand-600" /> <span>Ships directly from our supplier network; tracking is emailed once it ships. See the <Link href="/shipping" className="font-semibold text-brand-700 underline">Shipping Policy</Link>.</span></li>
             <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-brand-600" /> <span>Covered by our <Link href="/returns" className="font-semibold text-brand-700 underline">Returns</Link> and <Link href="/warranty" className="font-semibold text-brand-700 underline">Warranty</Link> policies.</span></li>
           </ul>
           <p className="mt-6 text-xs text-zinc-500">
             {product.brand} is a trademark of {product.manufacturer}. RockAutoTec is an independent parts sourcing company
-            and is not affiliated with or endorsed by the manufacturer. Images are illustrative.
+            and is not affiliated with or endorsed by the manufacturer. Photos are representative of the part type.
           </p>
         </div>
       </section>
 
       {related.length > 0 && (
-        <section className="bg-zinc-50 py-12">
+        <section className="border-t border-zinc-200 bg-surface py-12">
           <div className="container-site">
             <h2 className="h-display text-3xl text-zinc-900">Related {product.category.toLowerCase()} parts</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

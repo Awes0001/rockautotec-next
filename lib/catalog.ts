@@ -1,3 +1,4 @@
+import { partTypeImage } from "./part-images";
 /**
  * lib/catalog.ts
  * Single source of truth for the RockAutoTec parts catalog.
@@ -356,7 +357,8 @@ function generateProducts(): Product[] {
         category: tpl.category,
         partType: tpl.partType,
         condition: name.includes("Remanufactured") ? "Remanufactured" : "New",
-        images: ["placeholder-1"],
+        // Genuine representative photo for the part type, or a placeholder token (branded fallback).
+        images: [partTypeImage(tpl.category, tpl.partType) ?? "placeholder-1"],
       });
     });
   });

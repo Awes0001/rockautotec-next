@@ -73,7 +73,7 @@ export default function FitmentPage() {
         <li>Parts that have been installed, modified or damaged.</li>
       </ul>
       <p>
-        These returns are handled under our standard <Link href="/returns">Return &amp; Refund Policy</Link>. Nothing in
+        These returns are handled under our standard <Link href="/returns">Return &amp; Replacement Policy</Link>. Nothing in
         this guarantee limits rights you have under applicable consumer protection law.
       </p>
     </PolicyPage>

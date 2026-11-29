@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PolicyPage from "@/components/policy-page";
 import { BUSINESS } from "@/lib/business";
+import SmsTermsContent from "@/components/sms-terms-content";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions and SMS Terms",
@@ -19,7 +20,7 @@ const SECTIONS = [
   { id: "payment", label: "Payment" },
   { id: "availability", label: "Supplier availability" },
   { id: "shipping", label: "Shipping, returns & warranty" },
-  { id: "chargebacks", label: "Chargebacks & disputes" },
+  { id: "chargebacks", label: "Problems, disputes & chargebacks" },
   { id: "liability", label: "Limitation of liability" },
   { id: "website", label: "Website use" },
   { id: "sms-terms", label: "SMS Terms" },
@@ -38,7 +39,7 @@ export default function TermsPage() {
         These Terms &amp; Conditions (&ldquo;Terms&rdquo;) apply when you use rockautotec.com, request or accept a
         quotation, place an order request, or communicate with {BUSINESS.legalName} (&ldquo;RockAutoTec,&rdquo;
         &ldquo;we,&rdquo; &ldquo;us&rdquo;). Our <Link href="/privacy">Privacy Policy</Link>,{" "}
-        <Link href="/shipping">Shipping Policy</Link>, <Link href="/returns">Return &amp; Refund Policy</Link>,{" "}
+        <Link href="/shipping">Shipping Policy</Link>, <Link href="/returns">Return &amp; Replacement Policy</Link>, <Link href="/refunds">Refund Policy</Link>,{" "}
         <Link href="/warranty">Warranty Policy</Link> and <Link href="/fitment#guarantee">Fitment Guarantee</Link> form
         part of these Terms. Nothing in these Terms limits any right you have under applicable consumer protection law
         that cannot be limited by agreement.
@@ -115,23 +116,26 @@ export default function TermsPage() {
 
       <h2 id="shipping">Shipping, returns &amp; warranty</h2>
       <p>
-        Shipping, lost and damaged packages, returns, refunds and warranty claims are governed by our{" "}
-        <Link href="/shipping">Shipping Policy</Link>, <Link href="/returns">Return &amp; Refund Policy</Link> and{" "}
-        <Link href="/warranty">Warranty Policy</Link>. All returns require a Return Authorization (RA) number issued
-        by us before the part is sent back.
+        Shipping, lost and damaged packages, returns, replacements, refunds and warranty claims are governed by our{" "}
+        <Link href="/shipping">Shipping Policy</Link>, <Link href="/returns">Return &amp; Replacement Policy</Link>,{" "}
+        <Link href="/refunds">Refund Policy</Link> and <Link href="/warranty">Warranty Policy</Link>. All returns require a
+        Return Merchandise Authorization (RMA) number issued by us before the part is sent back.
       </p>
 
       <h2 id="chargebacks">Chargebacks &amp; disputes</h2>
       <p>
-        If you have a problem with an order, please contact us first — most issues are resolved quickly by phone. If
-        you dispute a charge with your card issuer, we will respond with the records of the transaction, which may
-        include your quotation, the version and time you accepted it, the IP address used, the payment record,
-        shipping and delivery confirmation, and our communications with you. Filing a chargeback for an order that was
-        delivered as quoted does not cancel your obligation to pay for it, and we may pursue amounts lawfully owed.
+        If you have a problem with an order, please contact us first — most issues are resolved quickly, and our
+        escalation steps and response times are set out on our <Link href="/contact#escalation">Contact page</Link>.
+        Contacting us first is a request, not a requirement: nothing in these Terms limits your right to dispute a
+        charge with your card issuer or bank. If a charge is disputed, we will provide the issuer with the records of
+        the transaction, which may include your quotation, the version and time you accepted it, the IP address used,
+        the payment record, shipping and delivery confirmation, and our communications with you.
       </p>
       <p>
-        Before starting any formal legal proceeding, you and we agree to try to resolve a dispute informally by
-        contacting the other party with a written description of the issue and allowing 30 days for a response.
+        Before starting a formal legal proceeding, you and we agree to try to resolve a dispute informally by contacting
+        the other party with a written description of the issue and allowing 30 days for a response. This does not
+        apply to card-issuer disputes, small-claims actions or complaints to a government consumer agency, and does not
+        limit any right you have under applicable law.
       </p>
 
       <h2 id="liability">Limitation of liability</h2>
@@ -152,61 +156,7 @@ export default function TermsPage() {
         not affiliated with or endorsed by those manufacturers unless stated.
       </p>
 
-      <h2 id="sms-terms">SMS Terms</h2>
-      <h3>SMS Consent Communication</h3>
-      <p>
-        Phone numbers obtained as part of the SMS consent process will not be shared with third parties for marketing
-        purposes.
-      </p>
-      <h3>Types of SMS Communications</h3>
-      <p>If you opt in, {BUSINESS.legalName} may send you text messages for:</p>
-      <ul>
-        <li>Customer care.</li>
-        <li>Delivery notifications.</li>
-        <li>Order-related updates.</li>
-        <li>Conversational messages related to customer inquiries and support.</li>
-      </ul>
-      <p>We do not send marketing messages based on this consent.</p>
-      <h3>Message Frequency</h3>
-      <p>Message frequency may vary depending on the type of communication.</p>
-      <h3>Potential Fees</h3>
-      <p>
-        Message and data rates may apply depending on the customer&apos;s carrier and pricing plan. Fees may vary for
-        domestic and international messages.
-      </p>
-      <h3>Opt-In Methods</h3>
-      <ul>
-        <li>
-          Voluntary online form submission with a separate SMS checkbox. The checkbox is optional and never pre-selected.
-          After you opt in online, we&apos;ll send one text asking you to reply YES to confirm; we won&apos;t send other
-          messages until you do.
-        </li>
-        <li>Verbal consent during a phone call with a RockAutoTec representative, recorded by the representative with the date and time.</li>
-      </ul>
-      <h3>Opt-Out</h3>
-      <p>
-        Reply <strong>STOP</strong> to any SMS message to opt out. You will receive one confirmation message and no
-        further messages unless you opt in again. Customers may also contact RockAutoTec directly at{" "}
-        <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> or <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> to opt out.
-      </p>
-      <h3>Help</h3>
-      <p>
-        Reply <strong>HELP</strong> or contact <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a>.
-      </p>
-      <h3>Privacy</h3>
-      <p>
-        See our <Link href="/privacy">Privacy Policy</Link> and these <a href="#sms-terms">SMS Terms</a> for how we
-        handle your phone number and consent.
-      </p>
-      <h3>Standard Disclosures</h3>
-      <ul>
-        <li>Message and data rates may apply.</li>
-        <li>Reply STOP to opt out.</li>
-        <li>Reply HELP for assistance.</li>
-        <li>Message frequency may vary.</li>
-        <li>Consent is not a condition of purchase.</li>
-      </ul>
-      <p>Carriers are not liable for delayed or undelivered messages.</p>
+      <SmsTermsContent />
 
       <h2 id="general">General</h2>
       <p>

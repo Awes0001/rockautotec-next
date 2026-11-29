@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FileText, Mail, Package, Phone } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
+import { HOURS_TEXT, POLICY } from "@/lib/policy";
 import PageHero from "@/components/page-hero";
 import ContactForm from "@/components/contact-form";
 
@@ -15,10 +16,12 @@ export const metadata: Metadata = {
 const SUBJECTS = [
   "Quote question",
   "Order status / tracking",
-  "Returns & exchanges",
+  "Returns & replacements",
   "Fitment question",
   "Warranty claim",
-  "Billing & payment",
+  "Billing, payment & refunds",
+  "Delivery problem / tracking issue",
+  "Complaint / escalation",
   "Fleet / commercial inquiry",
   "SMS / text message preferences",
   "Privacy request",
@@ -29,7 +32,7 @@ const FAQS = [
   { q: "How do I get a price?", a: "Call us or send a quote request with the part and your vehicle details (VIN recommended). A specialist confirms fitment and availability and sends you an itemized quotation." },
   { q: "How do I pay?", a: "After you accept your quotation, our team contacts you to take payment through our payment provider. We never ask for card numbers by email, text or web form." },
   { q: "How do I track my order?", a: "Use the Order Status page with your order number and email. We also email tracking details when your order ships." },
-  { q: "What is your return window?", a: "Request a Return Authorization within 30 days of delivery. Full details, including non-returnable parts and fees, are in our Return & Refund Policy." },
+  { q: "What is your return window?", a: `Change-of-mind returns need an RMA within ${POLICY.returnWindowDays} days of delivery; wrong or damaged parts should be reported within ${POLICY.reportIssueDays} days. Full details, including non-returnable parts and any disclosed restocking fee, are in our Return & Replacement Policy.` },
 ];
 
 export default function ContactPage() {
@@ -84,9 +87,50 @@ export default function ContactPage() {
           </div>
           <p className="mt-5 text-sm text-zinc-600">
             Policies: <Link href="/returns" className="font-semibold text-brand-700 underline">Returns</Link> ·{" "}
+            <Link href="/refunds" className="font-semibold text-brand-700 underline">Refunds</Link> ·{" "}
             <Link href="/shipping" className="font-semibold text-brand-700 underline">Shipping</Link> ·{" "}
             <Link href="/warranty" className="font-semibold text-brand-700 underline">Warranty</Link>
           </p>
+        </div>
+      </section>
+
+      <section id="escalation" aria-labelledby="escalation-title" className="scroll-mt-40 border-t border-zinc-200 bg-surface py-14">
+        <div className="container-site grid gap-8 lg:grid-cols-3">
+          <div>
+            <p className="eyebrow">Problem with an order?</p>
+            <h2 id="escalation-title" className="h-display mt-2 text-3xl text-zinc-900">How we resolve issues</h2>
+            <p className="mt-3 text-sm text-zinc-600">
+              Please contact us before contacting your bank about an order problem — we can usually fix it faster, and we keep
+              the tracking, payment and order records needed to resolve it. Contacting us first never affects your legal rights,
+              including your right to dispute a charge with your card issuer.
+            </p>
+          </div>
+          <ol className="grid gap-4 sm:grid-cols-3 lg:col-span-2">
+            <li className="panel p-5">
+              <p className="font-display text-sm font-bold uppercase tracking-wide text-brand-700">Step 1 · Contact us</p>
+              <p className="mt-2 text-sm text-zinc-700">
+                Call <a href={BUSINESS.phoneTel} className="font-semibold text-zinc-900">{BUSINESS.phoneDisplay}</a> or email{" "}
+                <a href={`mailto:${BUSINESS.email}`} className="break-all font-semibold text-zinc-900">{BUSINESS.email}</a> with your
+                order number, what happened and photos where relevant. You will receive a reference for your issue.
+              </p>
+              <p className="mt-2 text-xs text-zinc-500">We aim to reply within {POLICY.responseTarget} {HOURS_TEXT}.</p>
+            </li>
+            <li className="panel p-5">
+              <p className="font-display text-sm font-bold uppercase tracking-wide text-brand-700">Step 2 · Investigation</p>
+              <p className="mt-2 text-sm text-zinc-700">
+                We check the order, fitment, supplier and carrier records, keep you updated and propose a resolution — replacement,
+                repair, refund or a carrier claim — under our published policies.
+              </p>
+            </li>
+            <li className="panel p-5">
+              <p className="font-display text-sm font-bold uppercase tracking-wide text-brand-700">Step 3 · Escalation</p>
+              <p className="mt-2 text-sm text-zinc-700">
+                If you are not satisfied, reply with &ldquo;Escalation&rdquo; in the subject (or choose &ldquo;Complaint /
+                escalation&rdquo; in the form). A manager reviews the case and responds in writing, aiming for a decision within{" "}
+                {POLICY.escalationTarget}.
+              </p>
+            </li>
+          </ol>
         </div>
       </section>
     </>

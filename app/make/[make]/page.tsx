@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Car, ChevronRight, ArrowLeft, Search } from "lucide-react";
@@ -12,6 +13,17 @@ const SHOP_CATEGORIES = CATEGORIES.map((label) => ({ label, slug: CATEGORY_SLUGS
 
 interface Props {
   params: Promise<{ make: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { make } = await params;
+  const data = MAKES_BY_SLUG[make];
+  if (!data) return { title: "Make not found", robots: { index: false } };
+  return {
+    title: `${data.name} Parts — OEM & Aftermarket`,
+    description: `Source OEM and aftermarket parts for your ${data.name}. Tell us the model, year and VIN and a RockAutoTec specialist confirms fitment, price and availability in a personal quote.`,
+    alternates: { canonical: `/make/${make}` },
+  };
 }
 
 export default async function MakePage({ params }: Props) {
@@ -102,7 +114,7 @@ export default async function MakePage({ params }: Props) {
                 Most Popular {makeName} Models
               </h2>
               <p className="text-sm text-zinc-600 mt-1">
-                Top-selling models — click to shop compatible parts
+                Popular models — choose yours to browse parts; fitment is confirmed in your quote
               </p>
             </div>
           </div>
@@ -182,7 +194,7 @@ export default async function MakePage({ params }: Props) {
               Shop {makeName} Parts by Category
             </h2>
             <p className="text-sm text-zinc-600 mt-1">
-              Browse OEM-quality parts filtered to fit your {makeName}
+              Browse parts categories for your {makeName} — we confirm fitment for your exact vehicle before you pay
             </p>
           </div>
 

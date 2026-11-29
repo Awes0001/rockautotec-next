@@ -16,6 +16,11 @@
   --color-brand-700: #b80500;
   --color-brand-800: #8f0400;
   --color-ink: #0d0d0d;
+  /* Sourcing-desk palette: deep navy for dark accents, cool light-grey surfaces. */
+  --color-navy-900: #0f172a;
+  --color-navy-800: #1e293b;
+  --color-surface: #f4f5f7;
+  --color-surface-2: #eceef1;
 }
 
 :root {
@@ -62,6 +67,32 @@ body {
 
   .card {
     @apply rounded-lg border border-zinc-200 bg-white shadow-sm;
+  }
+
+  /* ── Sourcing-desk components ── */
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-zinc-200 bg-surface-2 px-5 py-3 text-sm font-bold uppercase tracking-wide text-zinc-900 transition-colors hover:border-zinc-400 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2;
+  }
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-navy-900 px-5 py-3 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2;
+  }
+  .panel {
+    @apply rounded-xl border border-zinc-200/80 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.06)];
+  }
+  .tag {
+    @apply inline-flex items-center gap-1.5 rounded bg-navy-900/90 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white;
+  }
+  .tag-red {
+    @apply inline-flex items-center gap-1.5 rounded bg-brand-50 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-700 ring-1 ring-inset ring-brand-100;
+  }
+  .chip {
+    @apply inline-flex items-center rounded border border-zinc-200 bg-surface px-2 py-0.5 text-[11px] font-semibold text-zinc-700;
+  }
+  .fact-tile {
+    @apply rounded-md border border-zinc-200 bg-white/80 px-3 py-2.5;
+  }
+  .section-title {
+    @apply font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl;
   }
 
   .field-label {

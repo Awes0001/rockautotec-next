@@ -34,7 +34,9 @@ export default function WarrantyPage() {
       </p>
       <p>
         RockAutoTec does not provide its own additional warranty unless one is expressly stated in your quotation.
-        We act as your point of contact and handle the claim with the supplier and manufacturer on your behalf.
+        We act as your point of contact and handle the claim with the supplier and manufacturer on your behalf. Using
+        a qualified repair facility of your choice does not void a manufacturer&apos;s warranty, though the
+        manufacturer may decline a claim for damage caused by improper installation.
       </p>
 
       <h2 id="exclusions">Exclusions</h2>
@@ -58,8 +60,10 @@ export default function WarrantyPage() {
       <h2 id="remedies">Remedies</h2>
       <p>
         If a claim is approved, the remedy is the one provided by the manufacturer&apos;s warranty — usually
-        replacement of the part, or a refund of the part price if a replacement is unavailable. Original shipping
-        charges are generally not refundable under warranty.
+        replacement or repair of the part, or a refund of the part price if replacement or repair is unavailable or
+        unsuccessful. When a defect is confirmed we refund your reasonable return shipping cost. Original shipping
+        charges are generally not refundable under warranty. Refunds are issued under our{" "}
+        <Link href="/refunds">Refund Policy</Link>.
       </p>
 
       <h2 id="limits">Limits</h2>
@@ -69,7 +73,8 @@ export default function WarrantyPage() {
         <Link href="/terms#liability">Terms &amp; Conditions</Link>. Some states do not allow limitations on implied
         warranties or the exclusion of incidental or consequential damages, so these limits may not apply to you, and
         you may have other rights that vary by state. Problems found on arrival — damaged, defective or incorrect
-        parts — are handled under our <Link href="/returns">Return &amp; Refund Policy</Link>.
+        parts — are handled under our <Link href="/returns">Return &amp; Replacement Policy</Link>. If you disagree with
+        a warranty decision, see the escalation steps on our <Link href="/contact#escalation">Contact page</Link>.
       </p>
     </PolicyPage>
   );

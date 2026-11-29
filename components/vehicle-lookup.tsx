@@ -14,8 +14,12 @@ const TABS: { id: Tab; label: string; icon: typeof Car }[] = [
   { id: "part", label: "Part # or Name", icon: Hash },
 ];
 
-/** Homepage finder: vehicle selector, NHTSA VIN decoder, or a free-text part / part-number search. */
-export default function VehicleLookup() {
+/**
+ * Homepage finder: vehicle selector, NHTSA VIN decoder, or a free-text part / part-number search.
+ * "card" is the boxed widget; "strip" is the light, full-width row used under the homepage hero.
+ */
+export default function VehicleLookup({ variant = "card" }: { variant?: "card" | "strip" }) {
+  const strip = variant === "strip";
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("vehicle");
   const [vin, setVin] = useState("");
@@ -52,8 +56,12 @@ export default function VehicleLookup() {
   }
 
   return (
-    <div className="card overflow-hidden shadow-xl">
-      <div role="tablist" aria-label="Find parts by" className="grid grid-cols-3 bg-ink">
+    <div className={strip ? "" : "card overflow-hidden shadow-xl"}>
+      <div
+        role="tablist"
+        aria-label="Find parts by"
+        className={strip ? "flex flex-wrap gap-1.5" : "grid grid-cols-3 bg-ink"}
+      >
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -61,17 +69,25 @@ export default function VehicleLookup() {
             type="button"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`flex items-center justify-center gap-1.5 px-2 py-3 text-[11px] font-bold uppercase tracking-wide sm:text-xs ${
-              tab === id ? "bg-brand-600 text-white" : "text-zinc-300 hover:bg-white/10 hover:text-white"
-            }`}
+            className={
+              strip
+                ? `flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide ${
+                    tab === id
+                      ? "border-navy-900 bg-navy-900 text-white"
+                      : "border-zinc-300 bg-white text-zinc-700 hover:border-zinc-500"
+                  }`
+                : `flex items-center justify-center gap-1.5 px-2 py-3 text-[11px] font-bold uppercase tracking-wide sm:text-xs ${
+                    tab === id ? "bg-brand-600 text-white" : "text-zinc-300 hover:bg-white/10 hover:text-white"
+                  }`
+            }
           >
             <Icon className="hidden h-4 w-4 sm:block" /> {label}
           </button>
         ))}
       </div>
 
-      <div className="p-5 sm:p-6" role="tabpanel">
-        {tab === "vehicle" && <VehicleSearch onSearch={handleVehicleSearch} />}
+      <div className={strip ? "pt-3" : "p-5 sm:p-6"} role="tabpanel">
+        {tab === "vehicle" && <VehicleSearch onSearch={handleVehicleSearch} variant={strip ? "strip" : "hero"} />}
 
         {tab === "vin" && (
           <div>

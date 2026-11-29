@@ -11,4 +11,4 @@ export const BUSINESS = {
 } as const;
 
 /** Policy pages are dated so customers can tell which version applied to their order. */
-export const POLICIES_UPDATED = "November 18, 2026";
+export const POLICIES_UPDATED = "November 28, 2026";

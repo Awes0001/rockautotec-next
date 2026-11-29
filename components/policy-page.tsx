@@ -30,7 +30,7 @@ export default function PolicyPage({
               ))}
             </ol>
           </nav>
-          <div className="mt-4 rounded-lg bg-ink p-4 text-sm text-zinc-300">
+          <div className="mt-4 rounded-lg bg-navy-900 p-4 text-sm text-zinc-300">
             <p className="font-bold text-white">Questions?</p>
             <a href={BUSINESS.phoneTel} className="mt-2 flex items-center gap-2 font-semibold text-white">
               <Phone className="h-4 w-4 text-brand-500" /> {BUSINESS.phoneDisplay}
@@ -42,10 +42,10 @@ export default function PolicyPage({
           <p className="!mt-0 text-sm text-zinc-500">Last updated: {POLICIES_UPDATED}</p>
           {children}
           <p className="!mt-12 border-t border-zinc-200 pt-6 text-sm text-zinc-500">
-            Related policies: <Link href="/terms">Terms &amp; Conditions</Link> · <Link href="/terms#sms-terms">SMS Terms</Link> ·{" "}
+            Related policies: <Link href="/terms">Terms &amp; Conditions</Link> · <Link href="/sms-terms">SMS Terms</Link> ·{" "}
             <Link href="/privacy">Privacy Policy</Link> · <Link href="/shipping">Shipping</Link> ·{" "}
-            <Link href="/returns">Returns &amp; Refunds</Link> · <Link href="/warranty">Warranty</Link> ·{" "}
-            <Link href="/fitment#guarantee">Fitment Guarantee</Link>
+            <Link href="/returns">Return &amp; Replacement</Link> · <Link href="/refunds">Refunds</Link> · <Link href="/warranty">Warranty</Link> ·{" "}
+            <Link href="/fitment#guarantee">Fitment Guarantee</Link> · <Link href="/contact#escalation">Contact &amp; escalation</Link>
           </p>
         </article>
       </div>

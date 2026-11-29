@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import MobileCallBar from "@/components/mobile-call-bar";
+import FloatingCall from "@/components/floating-call";
 import CallTracker from "@/components/call-tracker";
 import { BUSINESS } from "@/lib/business";
 
@@ -57,7 +58,6 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-  alternates: { canonical: "/" },
 };
 
 const organizationJsonLd = {
@@ -91,11 +91,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <Navbar />
         <CallTracker />
-        <main id="main-content" className="pb-16 lg:pb-0">
+        <main id="main-content">
           {children}
         </main>
         <Footer />
         <MobileCallBar />
+        <FloatingCall />
 
         <script
           type="application/ld+json"

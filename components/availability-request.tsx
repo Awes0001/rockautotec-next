@@ -2,10 +2,11 @@
 
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle, Clock, FileText, Loader2, Phone, ShieldCheck } from "lucide-react";
+import { CheckCircle, ClipboardList, Loader2, Phone, Send, ShieldCheck } from "lucide-react";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_TEL, quotePartValue, QUOTE_SECTION_ID } from "@/lib/quote";
 import SmsConsentCheckbox from "@/components/sms-consent-checkbox";
 import HoneypotField from "@/components/honeypot-field";
+import { NEXT_STEPS } from "@/lib/home-content";
 
 const PHONE_NUMBER = BUSINESS_PHONE_DISPLAY;
 
@@ -93,37 +94,36 @@ function AvailabilityRequestForm() {
   }
 
   return (
-    <section id={QUOTE_SECTION_ID} className="scroll-mt-28 bg-zinc-100 py-16">
-      <div className="container-site grid gap-10 lg:grid-cols-5 lg:items-start">
-        <div className="lg:col-span-2">
-          <p className="eyebrow">Request a quote</p>
-          <h2 className="h-display mt-2 text-4xl text-zinc-900 sm:text-5xl">
-            Tell us the part. <span className="text-brand-600">We&apos;ll source it.</span>
-          </h2>
-          <p className="mt-4 max-w-md text-zinc-600">
-            Send the part you need and your vehicle details. A specialist checks fitment, finds availability
-            from our supplier network and sends you a personal quotation — no obligation.
-          </p>
-          <ul className="mt-6 space-y-3 text-sm text-zinc-700">
-            <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-brand-600" /> Fitment checked against your vehicle — include your VIN for the most accurate match</li>
-            <li className="flex gap-3"><FileText className="h-5 w-5 shrink-0 text-brand-600" /> Itemized quote with part, shipping and tax before you commit</li>
-            <li className="flex gap-3"><Clock className="h-5 w-5 shrink-0 text-brand-600" /> Prefer to talk? Calling is the fastest way to get a price</li>
-          </ul>
-          <a href={BUSINESS_PHONE_TEL} className="btn-dark mt-7">
-            <Phone className="h-4 w-4" /> Call {PHONE_NUMBER}
-          </a>
-        </div>
-
+    <section id={QUOTE_SECTION_ID} className="scroll-mt-28 bg-white py-14 sm:py-16" aria-labelledby="quote-form-title">
+      <div className="container-site grid gap-6 lg:grid-cols-12 lg:items-start">
         <form
           key={formKey}
           onSubmit={handleSubmit}
-          className="card p-5 sm:p-7 lg:col-span-3"
+          className="rounded-xl border border-zinc-200 bg-surface p-5 sm:p-7 lg:col-span-8"
           aria-describedby="quote-form-note"
         >
-          <h3 className="font-display text-2xl font-bold uppercase text-zinc-900">Parts quote request</h3>
-          <p id="quote-form-note" className="mt-1 text-xs text-zinc-500">Fields marked * are required.</p>
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="eyebrow">Request a quote</p>
+              <h2 id="quote-form-title" className="section-title mt-1 !text-3xl sm:!text-4xl">Technical Sourcing Request Form</h2>
+            </div>
+            <p id="quote-form-note" className="text-xs text-zinc-500">Fields marked * are required.</p>
+          </div>
+          <p className="mt-3 max-w-2xl text-sm text-zinc-600">
+            Send the part you need and your vehicle details. A specialist checks fitment and availability and sends you a
+            personal, itemized quotation — no obligation.
+          </p>
 
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className="mt-5 flex flex-col gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+            <span className="flex items-center gap-2 text-zinc-700">
+              <Phone className="h-4 w-4 shrink-0 text-brand-600" /> Prefer to talk it through with a specialist?
+            </span>
+            <a href={BUSINESS_PHONE_TEL} className="font-display text-lg font-bold tracking-wide text-brand-700 hover:text-brand-600">
+              {PHONE_NUMBER}
+            </a>
+          </div>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <label className="block">
               <span className="field-label">First Name *</span>
               <input name="firstName" type="text" autoComplete="given-name" required maxLength={80} className="field" />
@@ -132,11 +132,11 @@ function AvailabilityRequestForm() {
               <span className="field-label">Last Name *</span>
               <input name="lastName" type="text" autoComplete="family-name" required maxLength={80} className="field" />
             </label>
-            <label className="block">
+            <label className="block sm:col-span-2 lg:col-span-1">
               <span className="field-label">Email Address *</span>
               <input name="email" type="email" autoComplete="email" required maxLength={254} className="field" placeholder="you@example.com" />
             </label>
-            <label className="block">
+            <label className="block sm:col-span-2 lg:col-span-1">
               <span className="field-label">Phone Number *</span>
               <input name="phone" type="tel" autoComplete="tel" required maxLength={30} className="field" placeholder="(555) 555-0123" />
             </label>
@@ -154,15 +154,15 @@ function AvailabilityRequestForm() {
                 <input name="model" type="text" required maxLength={100} defaultValue={model} className="field" placeholder="Camry" />
               </label>
             </div>
-            <label className="block sm:col-span-2">
+            <label className="block sm:col-span-2 lg:col-span-3">
               <span className="field-label">VIN (recommended)</span>
               <input name="vin" type="text" maxLength={17} defaultValue={vin} className="field font-mono uppercase tracking-wider" placeholder="17-character VIN" />
             </label>
-            <label className="block sm:col-span-2">
+            <label className="block sm:col-span-2 lg:col-span-3">
               <span className="field-label">Which part do you need? *</span>
               <textarea name="part" required minLength={3} maxLength={1000} rows={3} defaultValue={partValue} className="field" placeholder="Part name, OEM / part number, or a description of the problem" />
             </label>
-            <div className="sm:col-span-2">
+            <div className="sm:col-span-2 lg:col-span-3">
               <SmsConsentCheckbox id="quote-sms-consent" />
               <HoneypotField />
             </div>
@@ -175,7 +175,9 @@ function AvailabilityRequestForm() {
                 Submitting…
               </>
             ) : (
-              "Send Quote Request"
+              <>
+                <Send className="h-4 w-4" /> Send Quote Request
+              </>
             )}
           </button>
 
@@ -195,6 +197,45 @@ function AvailabilityRequestForm() {
             Submitting a request doesn&apos;t place an order. We never ask for card details by web form, email or text.
           </p>
         </form>
+
+        <aside className="space-y-4 lg:col-span-4" aria-label="Talk to a specialist">
+          <div className="rounded-xl bg-navy-900 p-6 text-white shadow-[0_8px_30px_rgba(15,23,42,0.25)]">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-brand-600">
+              <Phone className="h-5 w-5" />
+            </span>
+            <h3 className="mt-4 font-display text-2xl font-bold uppercase leading-tight">Talk to a parts specialist</h3>
+            <p className="mt-2 text-sm text-zinc-300">Calling is the fastest way to a price. Have your VIN ready.</p>
+            <a href={BUSINESS_PHONE_TEL} className="btn-red mt-5 w-full">
+              <Phone className="h-4 w-4" /> Call {PHONE_NUMBER}
+            </a>
+          </div>
+
+          <div className="panel p-6">
+            <h3 className="flex items-center gap-2 font-display text-lg font-bold uppercase text-zinc-900">
+              <ClipboardList className="h-5 w-5 text-brand-600" /> What happens next
+            </h3>
+            <ol className="mt-3 space-y-2.5 text-sm text-zinc-700">
+              {NEXT_STEPS.map((step, i) => (
+                <li key={step} className="flex gap-3">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-2 text-[11px] font-bold text-zinc-900">
+                    {i + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="panel p-6">
+            <h3 className="flex items-center gap-2 font-display text-lg font-bold uppercase text-zinc-900">
+              <ShieldCheck className="h-5 w-5 text-brand-600" /> Payment safety
+            </h3>
+            <p className="mt-2 text-sm text-zinc-700">
+              We never ask for card numbers by web form, email or text. Orders are confirmed only after our team has
+              verified your payment.
+            </p>
+          </div>
+        </aside>
       </div>
     </section>
   );

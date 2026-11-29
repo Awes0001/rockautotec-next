@@ -8,10 +8,12 @@ import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
 import PageHero from "@/components/page-hero";
 import ListingCard from "@/components/listing-card";
+import Pagination, { PAGE_SIZE, pageFrom } from "@/components/pagination";
+import { interleaveBy } from "@/lib/interleave";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ type?: string; brand?: string; year?: string; make?: string; model?: string }>;
+  searchParams: Promise<{ type?: string; brand?: string; year?: string; make?: string; model?: string; page?: string }>;
 };
 
 export function generateStaticParams() {
@@ -33,15 +35,20 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const { slug } = await params;
   const category = SLUG_TO_CATEGORY[slug];
   if (!category) notFound();
-  const { type, brand, year = "", make = "", model = "" } = await searchParams;
+  const { type, brand, year = "", make = "", model = "", page: pageParam } = await searchParams;
   const vehicle = year && make && model ? { year, make, model } : undefined;
 
   const all = getProductsByCategory(category);
   const types = Array.from(new Set(all.map((p) => p.partType)));
-  const parts = all.filter((p) => (!type || p.partType === type) && (!brand || p.brand === brand));
+  const filtered = all.filter((p) => (!type || p.partType === type) && (!brand || p.brand === brand));
+  // Without a part-type filter, mix part types so each page shows a variety of parts.
+  const parts = type ? filtered : interleaveBy(filtered, (p) => p.partType);
+  const page = pageFrom(pageParam, parts.length);
+  const pageParts = parts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  const filterHref = (next: { type?: string; brand?: string }) => {
+  const filterHref = (next: { type?: string; brand?: string; page?: number }) => {
     const qs = new URLSearchParams();
+    if (next.page && next.page > 1) qs.set("page", String(next.page));
     const t = "type" in next ? next.type : type;
     const b = "brand" in next ? next.brand : brand;
     if (t) qs.set("type", t);
@@ -52,7 +59,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   };
   const chip = (active: boolean) =>
     `rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
-      active ? "border-ink bg-ink text-white" : "border-zinc-300 bg-white text-zinc-700 hover:border-ink"
+      active ? "border-navy-900 bg-navy-900 text-white" : "border-zinc-300 bg-white text-zinc-700 hover:border-navy-900"
     }`;
 
   return (
@@ -68,7 +75,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           <Link href={quoteHref({ name: `${category} part`, year, make, model })} className="btn-red">
             <FileText className="h-4 w-4" /> Request a {category.toLowerCase()} quote
           </Link>
-          <a href={BUSINESS.phoneTel} className="btn-ghost-light">
+          <a href={BUSINESS.phoneTel} className="btn-light">
             <Phone className="h-4 w-4" /> {BUSINESS.phoneDisplay}
           </a>
         </div>
@@ -92,12 +99,16 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           </div>
         </div>
 
-        <p className="mt-6 text-sm text-zinc-600" aria-live="polite">{parts.length} listings</p>
+        <p className="mt-6 text-sm text-zinc-600" aria-live="polite">
+          {parts.length} listings{parts.length > PAGE_SIZE ? ` · showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, parts.length)}` : ""}
+        </p>
         {parts.length > 0 ? (
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {parts.map((p) => <ListingCard key={p.id} part={p} vehicle={vehicle} />)}
+            {pageParts.map((p) => <ListingCard key={p.id} part={p} vehicle={vehicle} />)}
           </div>
-        ) : (
+        ) : null}
+        {parts.length > 0 && <Pagination page={page} total={parts.length} hrefFor={(n) => filterHref({ page: n })} />}
+        {parts.length === 0 && (
           <div className="card mt-4 p-8 text-center">
             <p className="font-semibold text-zinc-900">No listings match those filters.</p>
             <p className="mt-1 text-sm text-zinc-600">We can still source it — send us a quote request.</p>

@@ -6,8 +6,11 @@ import { BRAND_DISPLAY_NAMES, BRAND_SLUGS, CATEGORIES, MANUFACTURER_NAMES, getPr
 import { quoteHref } from "@/lib/quote";
 import PageHero from "@/components/page-hero";
 import ListingCard from "@/components/listing-card";
+import BrandMark from "@/components/brand-mark";
+import Pagination, { PAGE_SIZE, pageFrom } from "@/components/pagination";
+import { interleaveBy } from "@/lib/interleave";
 
-type Props = { params: Promise<{ brand: string }>; searchParams: Promise<{ category?: string }> };
+type Props = { params: Promise<{ brand: string }>; searchParams: Promise<{ category?: string; page?: string }> };
 
 export function generateStaticParams() {
   return BRAND_SLUGS.map((brand) => ({ brand }));
@@ -28,10 +31,20 @@ export default async function BrandPage({ params, searchParams }: Props) {
   const slug = (await params).brand;
   const name = BRAND_DISPLAY_NAMES[slug] as Brand | undefined;
   if (!name) notFound();
-  const { category } = await searchParams;
+  const { category, page: pageParam } = await searchParams;
   const all = getProductsByBrand(slug);
   const categories = CATEGORIES.filter((c) => all.some((p) => p.category === c));
-  const parts = category ? all.filter((p) => p.category === category) : all;
+  // Mix part types so each page shows a variety of parts.
+  const parts = interleaveBy(category ? all.filter((p) => p.category === category) : all, (p) => p.partType);
+  const page = pageFrom(pageParam, parts.length);
+  const pageParts = parts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const hrefFor = (n: number) => {
+    const qs = new URLSearchParams();
+    if (category) qs.set("category", category);
+    if (n > 1) qs.set("page", String(n));
+    const q = qs.toString();
+    return `/brand/${slug}${q ? `?${q}` : ""}`;
+  };
 
   return (
     <>
@@ -41,6 +54,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
         description={`${all.length} ${name} listings across ${categories.length} categories. ${name} is a trademark of ${MANUFACTURER_NAMES[name]}; RockAutoTec is an independent sourcing company and is not affiliated with the manufacturer.`}
         crumbs={[{ label: "Brands" }, { label: name }]}
       >
+        <div className="mt-5"><BrandMark name={name} size="lg" /></div>
         <Link href={quoteHref({ name: `${name} part` })} className="btn-red mt-6">
           <FileText className="h-4 w-4" /> Request a {name} quote
         </Link>
@@ -52,16 +66,17 @@ export default async function BrandPage({ params, searchParams }: Props) {
               key={c ?? "all"}
               href={c ? `/brand/${slug}?category=${encodeURIComponent(c)}` : `/brand/${slug}`}
               className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${
-                category === c ? "border-ink bg-ink text-white" : "border-zinc-300 text-zinc-700 hover:border-ink"
+                category === c ? "border-navy-900 bg-navy-900 text-white" : "border-zinc-300 bg-white text-zinc-700 hover:border-navy-900"
               }`}
             >
-              {c ?? "All categories"}
+              {c ?? "All categories"} <span className="opacity-60">({c ? all.filter((p) => p.category === c).length : all.length})</span>
             </Link>
           ))}
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {parts.map((p) => <ListingCard key={p.id} part={p} />)}
+          {pageParts.map((p) => <ListingCard key={p.id} part={p} />)}
         </div>
+        <Pagination page={page} total={parts.length} hrefFor={hrefFor} />
       </section>
     </>
   );

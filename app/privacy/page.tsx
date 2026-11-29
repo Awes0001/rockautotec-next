@@ -47,14 +47,20 @@ export default function PrivacyPage() {
         <li><strong>Vehicle details:</strong> year, make, model, trim, engine and Vehicle Identification Number (VIN), used to confirm part fitment.</li>
         <li><strong>Request and order details:</strong> the parts you ask about, quotations you receive, quantities you confirm, notes you send us, and order history.</li>
         <li><strong>Billing and shipping addresses</strong> you provide when accepting a quotation.</li>
-        <li><strong>SMS consent records:</strong> whether you opted in or out of text messages, when, how (online form or verbal consent during a call) and the wording you agreed to.</li>
-        <li><strong>Communications:</strong> emails, messages and notes from phone calls with our team.</li>
+        <li><strong>SMS consent records:</strong> whether you opted in or out of text messages, when, how (online form, confirmation reply or verbal consent during a call), the wording you agreed to and, for online opt-ins, your confirmation reply.</li>
+        <li><strong>Communications:</strong> emails, messages and notes from phone calls with our team. If we record a phone call, we will tell you at the start of the call, and only where recording is permitted by law.</li>
       </ul>
       <h3>Information collected automatically</h3>
       <p>
         When you use our website we receive standard technical information such as IP address, browser and device
         type, pages viewed and referring pages. We record the IP address and time when you submit a form, accept a
         quotation or give SMS consent, as a record of that action.
+      </p>
+      <h3>Information from carriers and payment providers</h3>
+      <p>
+        We receive shipment tracking and delivery information from carriers and suppliers, and transaction references
+        and status (but not full card numbers) from our payment provider, so that we can confirm, deliver, refund and
+        support your order.
       </p>
       <h3>Information we do not collect through our website</h3>
       <p>
@@ -87,7 +93,7 @@ export default function PrivacyPage() {
       </p>
       <p>
         We use your phone number and SMS consent only to send the kinds of messages described in our{" "}
-        <Link href="/terms#sms-terms">SMS Terms</Link> — customer care, delivery notifications, order-related updates
+        <Link href="/sms-terms">SMS Terms</Link> — customer care, delivery notifications, order-related updates
         and conversational messages about your inquiries. We do not use transactional SMS consent to send marketing
         messages. Your consent record is stored separately from your general contact details so that opt-ins and
         opt-outs are tracked accurately.
@@ -122,9 +128,9 @@ export default function PrivacyPage() {
         Payments are collected by authorized RockAutoTec staff through our payment provider. Card data is entered
         into and processed by the payment provider&apos;s systems; RockAutoTec does not store card numbers, CVV codes or
         expiry dates. We keep only the information needed to reconcile your payment, such as the amount, date and the
-        provider&apos;s transaction reference. Our payment provider is responsible for the security of the card data it
-        processes under the Payment Card Industry Data Security Standard (PCI DSS). We will never ask you to send card
-        details by email, text message or web form.
+        provider&apos;s transaction reference. Card data is protected by the payment provider that processes it, under the
+        security requirements that apply to card processing, including the Payment Card Industry Data Security Standard
+        (PCI DSS). We will never ask you to send card details by email, text message or web form.
       </p>
 
       <h2 id="cookies">Cookies &amp; analytics</h2>

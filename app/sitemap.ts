@@ -18,6 +18,8 @@ const STATIC_PAGES: MetadataRoute.Sitemap = [
   // Policy pages
   { url: `${BASE_URL}/shipping`, changeFrequency: "monthly", priority: 0.5 },
   { url: `${BASE_URL}/returns`,  changeFrequency: "monthly", priority: 0.5 },
+  { url: `${BASE_URL}/refunds`,  changeFrequency: "monthly", priority: 0.5 },
+  { url: `${BASE_URL}/sms-terms`, changeFrequency: "monthly", priority: 0.4 },
   { url: `${BASE_URL}/warranty`, changeFrequency: "monthly", priority: 0.5 },
   { url: `${BASE_URL}/privacy`,  changeFrequency: "yearly",  priority: 0.3 },
   { url: `${BASE_URL}/terms`,    changeFrequency: "yearly",  priority: 0.3 },

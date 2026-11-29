@@ -23,8 +23,9 @@ export interface VehicleSelection {
 interface VehicleSearchProps {
   /** Called with the full selection once Year/Make/Model/Trim/Engine are all set and the button is clicked. */
   onSearch?: (selection: VehicleSelection) => void;
-  /** Visual variant — "hero" is the larger one-row desktop layout, "compact" is a tighter inline row. */
-  variant?: "hero" | "compact";
+  /** Visual variant — "hero" is the larger one-row desktop layout, "compact" is a tighter inline row,
+   *  "strip" puts every field and the button on a single row on wide screens (homepage search strip). */
+  variant?: "hero" | "compact" | "strip";
   className?: string;
 }
 
@@ -90,7 +91,10 @@ export default function VehicleSearch({ onSearch, variant = "hero", className = 
   }
 
   const fieldClass = variant === "hero" ? "" : "";
-  const gridClass = "grid grid-cols-1 sm:grid-cols-3 gap-2.5";
+  const gridClass =
+    variant === "strip"
+      ? "grid grid-cols-2 gap-2.5 md:grid-cols-3 2xl:grid-cols-6"
+      : "grid grid-cols-1 sm:grid-cols-3 gap-2.5";
 
   return (
     <div className={className}>

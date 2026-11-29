@@ -2,120 +2,174 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PolicyPage from "@/components/policy-page";
 import { BUSINESS } from "@/lib/business";
+import { POLICY } from "@/lib/policy";
 
 export const metadata: Metadata = {
-  title: "Return & Refund Policy",
+  title: "Return & Replacement Policy",
   description:
-    "RockAutoTec return authorization, eligibility, restocking fees, non-returnable parts, damaged or incorrect parts, and refund timelines.",
+    "RockAutoTec return and replacement rules: Return Merchandise Authorization (RMA), deadlines, condition requirements, wrong-part, transit-damage, defective-part and change-of-mind procedures, and exclusions.",
   alternates: { canonical: "/returns" },
 };
 
 const SECTIONS = [
   { id: "summary", label: "Summary" },
-  { id: "authorization", label: "Return authorization" },
-  { id: "eligibility", label: "Eligibility" },
-  { id: "non-returnable", label: "Non-returnable parts" },
-  { id: "our-error", label: "Damaged, defective or incorrect" },
-  { id: "fees", label: "Restocking fees & shipping" },
+  { id: "rma", label: "RMA required" },
+  { id: "wrong-part", label: "Wrong part sent" },
+  { id: "damaged", label: "Damaged in transit" },
+  { id: "defective", label: "Defective part" },
+  { id: "fitment", label: "Does not fit" },
+  { id: "change-of-mind", label: "Change of mind" },
+  { id: "condition", label: "Condition requirements" },
+  { id: "exclusions", label: "Non-returnable & restricted parts" },
+  { id: "restocking", label: "Restocking fees" },
   { id: "cores", label: "Core charges" },
-  { id: "refunds", label: "Refunds" },
-  { id: "refused", label: "Refused or undeliverable" },
+  { id: "outcome", label: "Replacement, repair or refund" },
+  { id: "rights", label: "Your legal rights" },
 ];
 
 export default function ReturnsPage() {
   return (
     <PolicyPage
-      title="Return & Refund Policy"
-      intro="Because every part is sourced and quoted for your specific vehicle, returns follow a clear authorization process."
+      title="Return & Replacement Policy"
+      intro="Strict, clear rules so every return is handled quickly and fairly. Every return needs an RMA number from us before anything is sent back."
       sections={SECTIONS}
     >
       <h2 id="summary">Summary</h2>
+      <table className="mt-4 w-full border-collapse text-left text-sm">
+        <thead>
+          <tr className="border-b border-zinc-300">
+            <th className="py-2 pr-3">Situation</th>
+            <th className="py-2 pr-3">Report within</th>
+            <th className="py-2 pr-3">Return shipping</th>
+            <th className="py-2">Restocking fee</th>
+          </tr>
+        </thead>
+        <tbody className="text-zinc-700">
+          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Wrong part sent by us</td><td className="py-2 pr-3">{POLICY.reportIssueDays} days of delivery</td><td className="py-2 pr-3">Paid by us</td><td className="py-2">None</td></tr>
+          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Damaged in transit</td><td className="py-2 pr-3">{POLICY.reportIssueDays} days of delivery</td><td className="py-2 pr-3">Paid by us</td><td className="py-2">None</td></tr>
+          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Defective part</td><td className="py-2 pr-3">Within the warranty period</td><td className="py-2 pr-3">Paid by us once confirmed</td><td className="py-2">None</td></tr>
+          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Does not fit — our fitment error</td><td className="py-2 pr-3">{POLICY.reportIssueDays} days of delivery</td><td className="py-2 pr-3">Paid by us</td><td className="py-2">None</td></tr>
+          <tr><td className="py-2 pr-3">Change of mind / ordered incorrectly</td><td className="py-2 pr-3">{POLICY.returnWindowDays} days of delivery</td><td className="py-2 pr-3">Paid by customer</td><td className="py-2">Up to {POLICY.maxRestockingFeePercent}%, if stated in your quote</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="rma">Return Merchandise Authorization (RMA) required</h2>
+      <ol>
+        <li>Contact us at {BUSINESS.phoneDisplay} or {BUSINESS.email} with your order number, the part, the reason for the return and photos where relevant.</li>
+        <li>We review the request and, if it is eligible, issue an <strong>RMA number</strong> with written return instructions — including the return address, which may be a supplier location rather than our office.</li>
+        <li>Ship the part back within <strong>{POLICY.rmaShipBackDays} days</strong> of receiving the RMA, using a trackable service, with the RMA number clearly marked on the package. Where we pay for return shipping, we will send you a prepaid label.</li>
+        <li>When the part arrives, it is inspected. We tell you the outcome and, where a refund is due, issue it under our <Link href="/refunds">Refund Policy</Link>.</li>
+      </ol>
+      <p>
+        Parts sent back without an RMA, to an address other than the one we provide, or after the RMA has expired cannot
+        be processed by our suppliers and may be refused or returned to you. If that happens we will contact you and help
+        put it right where we can.
+      </p>
+
+      <h2 id="wrong-part">Wrong part sent</h2>
+      <p>
+        If the part you received does not match the part number or description on your quotation, report it within{" "}
+        {POLICY.reportIssueDays} days of delivery with photos of the part and its labels. Do not install it. Once confirmed,
+        we ship the correct part (if available) and send a prepaid return label, or issue a full refund including original
+        shipping — your choice.
+      </p>
+
+      <h2 id="damaged">Damaged in transit</h2>
+      <p>
+        Report damage within {POLICY.reportIssueDays} days of delivery with photos of the part, the outer box, the packing
+        material and the shipping label. Keep all packaging until the claim is complete, as the carrier may inspect it. We
+        will arrange a replacement or a full refund; you do not need to wait for the carrier claim to be settled. See also
+        our <Link href="/shipping">Shipping Policy</Link>.
+      </p>
+
+      <h2 id="defective">Defective part</h2>
+      <p>
+        A part that fails because of a defect in materials or workmanship is handled under our{" "}
+        <Link href="/warranty">Warranty Policy</Link>. Some manufacturers require diagnostic information (for example a
+        scan-tool report or a technician&apos;s statement) before approving a claim; we will tell you what is needed. When a
+        defect is confirmed we provide a replacement, repair or refund as described below, and refund your reasonable return
+        shipping cost.
+      </p>
+
+      <h2 id="fitment">Part does not fit</h2>
       <ul>
-        <li>Request a Return Authorization (RA) within <strong>30 days of delivery</strong>. Returns sent without an RA number cannot be accepted.</li>
-        <li>Parts must be new, uninstalled, undamaged and in the original, unmarked packaging.</li>
-        <li>Report shipping damage, missing items or an incorrect part within <strong>48 hours of delivery</strong>.</li>
-        <li>If we made the mistake — wrong part shipped, defective on arrival, or our confirmed fitment was wrong — there is no restocking fee and we pay return shipping.</li>
-        <li>Special-order and other non-returnable parts are identified in your quotation before you accept it.</li>
+        <li>
+          <strong>Our fitment error:</strong> if we quoted a part for the vehicle details and VIN you provided and it does not
+          fit that vehicle, the return is handled at no cost to you under our <Link href="/fitment#guarantee">Fitment Guarantee</Link> —
+          provided the part has not been installed or modified.
+        </li>
+        <li>
+          <strong>Incorrect or incomplete information supplied:</strong> if the part does not fit because the vehicle details
+          given to us were inaccurate or incomplete, or the vehicle has been modified, the return is treated as a change-of-mind
+          return.
+        </li>
       </ul>
 
-      <h2 id="authorization">Return authorization</h2>
+      <h2 id="change-of-mind">Change of mind or ordered incorrectly</h2>
       <p>
-        To start a return, call <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> or email{" "}
-        <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> with your order number, the part, the reason for
-        the return and, where relevant, photos. We will confirm eligibility and issue an RA number with return
-        instructions. Parts usually return to our supplier rather than to RockAutoTec, so please use only the address
-        and method we give you. Ship the return within 10 days of receiving the RA, with tracking.
+        You may request an RMA for a part you no longer need, or ordered incorrectly, within{" "}
+        <strong>{POLICY.returnWindowDays} days of delivery</strong>, provided the part is eligible (see exclusions) and meets
+        the condition requirements. Return shipping is paid by you and a restocking fee may apply if it was disclosed in your
+        quotation. Original shipping charges are not refundable for change-of-mind returns.
       </p>
 
-      <h2 id="eligibility">Eligibility</h2>
-      <p>A part is eligible for return when all of the following are true:</p>
+      <h2 id="condition">Condition requirements</h2>
+      <p>To be accepted, a returned part must be:</p>
       <ul>
-        <li>The RA was requested within 30 days of delivery.</li>
-        <li>The part has not been installed, mounted, wired, filled with fluid, painted, modified or damaged. A brief test fit that leaves no marks is acceptable.</li>
-        <li>It is in the original manufacturer packaging, which has not been written on, taped over or damaged, with all hardware, instructions and accessories.</li>
-        <li>The part is not listed as non-returnable in your quotation.</li>
+        <li>Unused and uninstalled — no fluid, grease, tool marks, scratches or signs of fitting.</li>
+        <li>In the original, undamaged manufacturer packaging with all labels, seals, hardware, instructions and accessories.</li>
+        <li>Packed securely inside a separate shipping box (do not write on or tape labels directly onto the manufacturer&apos;s box).</li>
       </ul>
       <p>
-        Returned parts are inspected on arrival. A return that does not meet these conditions may be refused and sent
-        back to you at your cost, or accepted with a deduction for its reduced value, which we will tell you about
-        before processing.
+        If a returned part fails inspection — for example because it has been installed, damaged after delivery, modified or is
+        incomplete — we will contact you with photos and the reason before deciding the outcome. Depending on the circumstances,
+        we may return the part to you at your cost, or offer a partial refund that reflects the condition.
       </p>
 
-      <h2 id="non-returnable">Non-returnable parts</h2>
-      <p>The following are non-returnable unless they arrive damaged, defective or incorrect:</p>
+      <h2 id="exclusions">Non-returnable and restricted parts</h2>
+      <p>Unless the part is wrong, damaged in transit or defective, the following cannot be returned for change of mind:</p>
       <ul>
-        <li>Special-order, dealer-only, made-to-order or custom-programmed parts identified as non-returnable in your quotation.</li>
-        <li>Electrical and electronic parts (such as sensors, modules and control units) whose sealed packaging has been opened.</li>
-        <li>Parts that have been installed or show signs of installation.</li>
-        <li>Fluids, chemicals and opened consumables.</li>
+        <li>Parts that have been installed, used, modified, painted, cut or wired.</li>
+        <li>Electrical and electronic components once the sealed packaging has been opened (for example sensors, modules, ECUs and switches).</li>
+        <li>Special-order, dealer-only, made-to-order, programmed or VIN-coded parts.</li>
+        <li>Engines, transmissions, and other major assemblies once delivered, unless your quotation states otherwise.</li>
+        <li>Fluids, chemicals, gaskets, seals and hardware kits once opened.</li>
+        <li>Oversized or freight items, where return freight and restocking are quoted individually before an RMA is issued.</li>
       </ul>
-      <p>We state these conditions in your quotation so you can decide before accepting it.</p>
-
-      <h2 id="our-error">Damaged, defective, missing or incorrect parts</h2>
       <p>
-        Inspect your shipment when it arrives. If the package is damaged, an item is missing, the part is damaged, or
-        it is not the part shown on your quotation, contact us within 48 hours of delivery with your order number and
-        photos of the part, packaging and shipping label. Prompt reports let us file carrier and supplier claims;
-        later reports are still reviewed, but may limit the remedies available from the carrier.
-      </p>
-      <p>
-        Once confirmed, we will send a replacement or issue a full refund — including original shipping — at no
-        restocking fee, and provide a prepaid return label where a return is needed. Parts that fail after
-        installation are handled under our <Link href="/warranty">Warranty Policy</Link>. Parts that don&apos;t fit
-        despite our fitment confirmation are covered by the <Link href="/fitment#guarantee">Fitment Guarantee</Link>.
+        Where a part has return restrictions, we will state them in your quotation before you accept it. These exclusions do not
+        limit returns for parts that are wrong, damaged in transit or defective.
       </p>
 
-      <h2 id="fees">Restocking fees &amp; return shipping</h2>
+      <h2 id="restocking">Restocking fees</h2>
       <p>
-        For returns not caused by our error — for example, you changed your mind, ordered the wrong part yourself, or
-        the vehicle information you gave us was inaccurate — you pay return shipping, original shipping is not
-        refunded, and a restocking fee of up to 20% of the part price may apply. Suppliers set these fees, so the
-        exact fee, if any, is stated in your quotation.
+        A restocking fee applies only to change-of-mind returns, only where it was disclosed in your quotation before you
+        accepted it, and never more than {POLICY.maxRestockingFeePercent}% of the part price. No restocking fee applies to wrong,
+        damaged-in-transit or defective parts, or where the return results from our fitment error. Restocking fees are not
+        charged where prohibited by law.
       </p>
 
       <h2 id="cores">Core charges</h2>
       <p>
-        Some remanufactured parts carry a refundable core charge, shown separately in your quotation. Return the old
-        part (the &ldquo;core&rdquo;) drained, complete, uncracked and in the new part&apos;s box within 30 days of
-        delivery using the RA we provide, and the core charge is refunded once the supplier accepts the core.
+        Some remanufactured parts carry a refundable core charge, shown separately in your quotation. To receive the core
+        refund, return the old part under a core RMA within the period stated in your quotation, drained of fluids and in
+        rebuildable condition, in the packaging the new part arrived in.
       </p>
 
-      <h2 id="refunds">Refunds</h2>
-      <p>
-        Approved refunds are issued to the original payment method within 5 business days after the returned part is
-        received and inspected (or, where no return is needed, after approval). Your bank or card issuer may take a
-        further 5–10 business days to post the credit. Refunds equal the amount you paid for the returned item, less
-        any disclosed restocking fee and non-refundable shipping. We will email you when the refund is issued.
-      </p>
+      <h2 id="outcome">Replacement, repair or refund</h2>
+      <ul>
+        <li><strong>Wrong part, damaged in transit or our fitment error:</strong> the correct or undamaged part where available, otherwise a full refund including original shipping — your choice.</li>
+        <li><strong>Defective part:</strong> replacement or repair under the applicable warranty; a refund if replacement or repair is not available or not successful.</li>
+        <li><strong>Change of mind:</strong> a refund of the part price, less any disclosed restocking fee; original and return shipping are not refunded.</li>
+      </ul>
+      <p>Refund timing and methods are explained in our <Link href="/refunds">Refund Policy</Link>.</p>
 
-      <h2 id="refused">Refused or undeliverable shipments</h2>
+      <h2 id="rights">Your legal rights</h2>
       <p>
-        If you refuse a delivery or a shipment is returned because of an incorrect address you provided, it is treated
-        as a return: we refund the part price once it is received back by the supplier, less original and return
-        shipping and any disclosed restocking fee. Please contact us before refusing a package.
-      </p>
-      <p>
-        This policy does not limit any rights you have under applicable consumer protection law.
+        This policy does not limit any rights you have under federal or state consumer protection law, including implied
+        warranties where they cannot lawfully be excluded. If any part of this policy conflicts with the law that applies to
+        you, the law prevails. If you are not satisfied with how a return was handled, see the escalation steps on our{" "}
+        <Link href="/contact#escalation">Contact page</Link>.
       </p>
     </PolicyPage>
   );
