@@ -16,7 +16,7 @@ interface ProductGalleryProps {
  */
 export default function ProductGallery({ images, category, partType, iconName, alt }: ProductGalleryProps) {
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 lg:sticky lg:top-36 lg:self-start">
       <div className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-zinc-200 shadow-[0_12px_34px_rgba(15,23,42,0.10)]">
         <PartImage
           src={images[0]}

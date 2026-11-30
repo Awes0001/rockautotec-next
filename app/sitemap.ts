@@ -23,6 +23,8 @@ const STATIC_PAGES: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/warranty`, changeFrequency: "monthly", priority: 0.5 },
   { url: `${BASE_URL}/privacy`,  changeFrequency: "yearly",  priority: 0.3 },
   { url: `${BASE_URL}/terms`,    changeFrequency: "yearly",  priority: 0.3 },
+  { url: `${BASE_URL}/reviews`,  changeFrequency: "weekly",  priority: 0.5 },
+  { url: `${BASE_URL}/credits`,  changeFrequency: "yearly",  priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

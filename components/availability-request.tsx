@@ -94,7 +94,7 @@ function AvailabilityRequestForm() {
   }
 
   return (
-    <section id={QUOTE_SECTION_ID} className="scroll-mt-28 bg-white py-14 sm:py-16" aria-labelledby="quote-form-title">
+    <section id={QUOTE_SECTION_ID} className="scroll-mt-28 bg-white py-10 sm:py-16" aria-labelledby="quote-form-title">
       <div className="container-site grid gap-6 lg:grid-cols-12 lg:items-start">
         <form
           key={formKey}

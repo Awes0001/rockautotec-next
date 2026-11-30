@@ -271,3 +271,41 @@ export async function resetStaffPasswordAction(_prev: ActionState, form: FormDat
   if (!result.ok) return { error: result.error };
   return { ok: true, message: "Password reset. The agent has been signed out everywhere." };
 }
+
+// ─── Customer reviews ─────────────────────────────────────────────────────
+
+/**
+ * Approve, reject or unpublish a customer review. Only approved reviews are public. The verified-
+ * purchase flag is never set here — it comes only from an order match at submission time; staff
+ * may remove it (e.g. after a refund) but cannot add it.
+ */
+export async function moderateReviewAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const staff = await requireStaff("reviews.moderate");
+  const id = idFrom(form);
+  if (!id) return INVALID_RECORD;
+  const decision = clean(form.get("decision"), 20);
+  if (!["approve", "reject", "unpublish", "remove_verified"].includes(decision)) return { error: "Invalid action." };
+  const note = clean(form.get("note"), 500) || null;
+  const meta = await requestMeta();
+  const updated = await db().begin(async (tx) => {
+    let rows;
+    if (decision === "remove_verified") {
+      rows = await tx`update customer_reviews set verified_purchase = false, moderation_note = coalesce(${note}, moderation_note)
+                      where id = ${id} returning id`;
+    } else {
+      const status = decision === "approve" ? "approved" : decision === "reject" ? "rejected" : "pending";
+      rows = await tx`update customer_reviews set status = ${status}, moderation_note = coalesce(${note}, moderation_note),
+                        reviewed_at = now(), reviewed_by = ${staff.id}
+                      where id = ${id} returning id`;
+    }
+    if (rows.length === 0) return false;
+    await audit({ actorType: "staff", actorId: staff.id, actorLabel: staff.email, action: `review.${decision}`, entityType: "customer_review", entityId: id, details: note ? { note } : undefined, ip: meta.ip }, tx);
+    return true;
+  });
+  if (!updated) return INVALID_RECORD;
+  revalidatePath("/admin/reviews");
+  revalidatePath("/reviews");
+  revalidatePath("/");
+  const labels: Record<string, string> = { approve: "Review approved and published.", reject: "Review rejected.", unpublish: "Review moved back to pending.", remove_verified: "Verified-purchase badge removed." };
+  return { ok: true, message: labels[decision] };
+}

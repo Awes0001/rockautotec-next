@@ -129,3 +129,45 @@ body {
     @apply text-zinc-900;
   }
 }
+
+/* ── Continuous logo / make marquee (homepage) ── */
+@keyframes rat-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: rat-marquee 70s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee { overflow-x: auto; }
+}
+
+/* ── Cinematic hero: photo fades into the light text side on desktop ── */
+@media (min-width: 1024px) {
+  .hero-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.6) 16%, #000 36%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.6) 16%, #000 36%);
+  }
+}
+
+/* ── Print / "Save as PDF": keep photos, dark overlays and red buttons; drop floating UI ── */
+@media print {
+  html, body, * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .marquee-track { animation: none !important; }
+  /* Hero: always print the first (active) slide fully visible. */
+  [aria-roledescription="slide"][aria-hidden="false"] { opacity: 1 !important; transform: none !important; }
+  article, li { break-inside: avoid; }
+}

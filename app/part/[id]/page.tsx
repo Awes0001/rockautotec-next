@@ -8,6 +8,7 @@ import { quoteHref } from "@/lib/quote";
 import ProductGallery from "@/components/product-gallery";
 import ListingCard from "@/components/listing-card";
 import BrandMark from "@/components/brand-mark";
+import { photosFirst } from "@/lib/part-images";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -35,13 +36,15 @@ export default async function PartPage({ params, searchParams }: Props) {
   if (!product) notFound();
   const { year = "", make = "", model = "" } = await searchParams;
   const vehicle = year && make && model ? { year, make, model } : undefined;
-  // Related: other part types in the same category (one each), same brand first where available.
+  // Related: other part types in the same category (one each — so no photo repeats), same brand
+  // first where available, part types with a genuine photo before those without.
   const seen = new Set([product.partType]);
-  const related = getProductsByCategory(product.category)
-    .slice()
-    .sort((a, b) => Number(b.brand === product.brand) - Number(a.brand === product.brand))
-    .filter((p) => (seen.has(p.partType) ? false : (seen.add(p.partType), true)))
-    .slice(0, 4);
+  const related = photosFirst(
+    getProductsByCategory(product.category)
+      .slice()
+      .sort((a, b) => Number(b.brand === product.brand) - Number(a.brand === product.brand))
+      .filter((p) => (seen.has(p.partType) ? false : (seen.add(p.partType), true))),
+  ).slice(0, 4);
   const categorySlug = CATEGORY_SLUGS[product.category];
 
   const breadcrumbJsonLd = {
@@ -126,7 +129,7 @@ export default async function PartPage({ params, searchParams }: Props) {
         <section className="border-t border-zinc-200 bg-surface py-12">
           <div className="container-site">
             <h2 className="h-display text-3xl text-zinc-900">Related {product.category.toLowerCase()} parts</h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
               {related.map((p) => <ListingCard key={p.id} part={p} vehicle={vehicle} />)}
             </div>
           </div>

@@ -8,6 +8,7 @@ import { quoteHref } from "@/lib/quote";
 import PageHero from "@/components/page-hero";
 import PartIcon from "@/components/part-icon";
 import ListingCard from "@/components/listing-card";
+import { uniqueImages } from "@/lib/part-images";
 
 type Props = {
   searchParams: Promise<{ q?: string; year?: string; make?: string; model?: string; engine?: string; vin?: string }>;
@@ -84,8 +85,10 @@ export default async function SearchPage({ searchParams }: Props) {
                 : `${results.length} listing${results.length === 1 ? "" : "s"}${results.length > MAX_RESULTS ? ` — showing the top ${MAX_RESULTS}` : ""}`}
             </p>
             {results.length > 0 && (
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {results.slice(0, MAX_RESULTS).map(({ product }) => <ListingCard key={product.id} part={product} vehicle={vehicle} />)}
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+                {uniqueImages(results.slice(0, MAX_RESULTS).map(({ product }) => product)).map((product) => (
+                  <ListingCard key={product.id} part={product} vehicle={vehicle} />
+                ))}
               </div>
             )}
             <div className="card mt-8 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">

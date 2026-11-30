@@ -15,6 +15,7 @@ const HELP_LINKS: [string, string][] = [
   ["Fleet & Commercial", "/fleet"],
   ["Contact Us", "/contact"],
   ["About RockAutoTec", "/about"],
+  ["Customer Reviews", "/reviews"],
 ];
 
 const POLICY_LINKS: [string, string][] = [
@@ -27,6 +28,7 @@ const POLICY_LINKS: [string, string][] = [
   ["Terms & Conditions", "/terms"],
   ["SMS Terms", "/sms-terms"],
   ["Contact & Escalation", "/contact#escalation"],
+  ["Photo Credits", "/credits"],
 ];
 
 export default function Footer() {

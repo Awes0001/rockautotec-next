@@ -9,6 +9,7 @@ import ListingCard from "@/components/listing-card";
 import BrandMark from "@/components/brand-mark";
 import Pagination, { PAGE_SIZE, pageFrom } from "@/components/pagination";
 import { interleaveBy } from "@/lib/interleave";
+import { photosFirst, uniqueImages } from "@/lib/part-images";
 
 type Props = { params: Promise<{ brand: string }>; searchParams: Promise<{ category?: string; page?: string }> };
 
@@ -35,9 +36,9 @@ export default async function BrandPage({ params, searchParams }: Props) {
   const all = getProductsByBrand(slug);
   const categories = CATEGORIES.filter((c) => all.some((p) => p.category === c));
   // Mix part types so each page shows a variety of parts.
-  const parts = interleaveBy(category ? all.filter((p) => p.category === category) : all, (p) => p.partType);
+  const parts = interleaveBy(photosFirst(category ? all.filter((p) => p.category === category) : all), (p) => p.partType);
   const page = pageFrom(pageParam, parts.length);
-  const pageParts = parts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const pageParts = uniqueImages(parts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE));
   const hrefFor = (n: number) => {
     const qs = new URLSearchParams();
     if (category) qs.set("category", category);
@@ -73,7 +74,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
             </Link>
           ))}
         </div>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
           {pageParts.map((p) => <ListingCard key={p.id} part={p} />)}
         </div>
         <Pagination page={page} total={parts.length} hrefFor={hrefFor} />

@@ -34,8 +34,9 @@ Policy numbers live in `lib/policy.ts`; changing a value there updates every pol
 - "Live experts ready to help" (we say "Talk to a parts specialist").
 - Genuine/OEM guarantee, "100% guaranteed", expedited shipping, LTL freight & protective crating, OEM inventory.
 - Manufacturing solutions, bulk orders programme, dealer accounts, resources section.
-- "Hard-to-find parts? We can source it."
-- Car-maker logos on the make tiles (trademark permission).
+- ~~"Hard-to-find parts? We can source it."~~ — **now shown on the homepage** (it is in the owner's reference
+  design). Please confirm the wording; the supporting text says a specialist checks the supplier network and quotes.
+- ~~Car-maker logos on the make tiles~~ — **now shown** in the make slider, pending owner/legal sign-off (see below).
 - Any PCI certification, processor approval, or RingCentral/TCR campaign approval.
 - Call recording: Privacy says we will announce any recording; confirm whether calls are recorded.
 
@@ -44,3 +45,28 @@ Policy numbers live in `lib/policy.ts`; changing a value there updates every pol
 These policies were written to be clear and consumer-protective and to avoid waiving statutory rights, but they
 are not legal advice. Have a US attorney review the Terms, Privacy Policy (including state privacy laws such as
 CCPA/CPRA if applicable), Return & Replacement, Refund, Warranty and SMS Terms before launch.
+
+## Vehicle-make logos and photography (added 2026-11-29)
+
+- **Make logos on the homepage slider — owner/legal sign-off needed before launch.** The 30 logo files come from
+  Wikimedia Commons, where they are hosted as copyright-free (public domain or CC). They are still trademarks of
+  the vehicle manufacturers. They are used only to identify the make a customer is shopping for, with a visible
+  "not affiliated" notice. To switch to text wordmarks only, set `SHOW_MAKE_LOGOS = false` in
+  `components/home/make-marquee.tsx`.
+- **Part photos:** 89 of 110 part types have a genuine, licensed photo (credited on /credits and in
+  public/images/CREDITS.md). These 21 still show "Photo available on request" and need supplier/manufacturer
+  product images: Brake Hoses, Brake Hardware, Wheel Bearings, Engine Mounts, Fuel Pumps, Fuel Tanks, Fuel System
+  Hoses, Exhaust Gaskets & Seals, Lighting Detailing Products, Hood Parts, Body Panels, Body Window Parts,
+  Body Pumps, Performance Electronics, Towing Mirrors, Heating Components, Blower Motors, Axles, Drain Hardware,
+  Fuel Filters (maintenance), Transmission Filters.
+
+## Customer reviews (added 2026-11-29)
+
+- Migration `db/migrations/0003_customer_reviews.sql` (additive: one new table) must be applied to Neon with
+  `npm run db:migrate` before the review form can store submissions. So far it has only been applied to the local
+  test database.
+- Reviews are published only after staff approval (Owner or Sales Agent → Dashboard → Reviews). Publish genuine
+  critical reviews too; never edit a customer's words or post reviews on a customer's behalf (FTC rule on fake and
+  suppressed reviews).
+- "Verified purchase" is set automatically and only when the order number and email match a paid order that has
+  shipped or been delivered. Staff can remove the badge but cannot add it.

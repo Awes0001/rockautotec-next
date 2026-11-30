@@ -27,17 +27,18 @@ export type Permission =
   | "shipping.update"
   | "sms.record"
   | "staff.manage"
-  | "audit.view";
+  | "audit.view"
+  | "reviews.moderate";
 
 const GRANTS: Record<Role, Permission[]> = {
   owner: [
     "dashboard.view", "customers.view", "customers.edit", "requests.view", "requests.edit",
     "quotes.view", "quotes.edit", "orders.view", "orders.confirm", "orders.cancel",
-    "payments.record", "shipping.update", "sms.record", "staff.manage", "audit.view",
+    "payments.record", "shipping.update", "sms.record", "staff.manage", "audit.view", "reviews.moderate",
   ],
   sales: [
     "dashboard.view", "customers.view", "customers.edit", "requests.view", "requests.edit",
-    "quotes.view", "quotes.edit", "orders.view", "sms.record",
+    "quotes.view", "quotes.edit", "orders.view", "sms.record", "reviews.moderate",
   ],
   payment: [
     "dashboard.view", "customers.view", "quotes.view", "orders.view", "orders.confirm",

@@ -3,6 +3,7 @@ import { Barlow_Condensed, Inter } from "next/font/google";
 import Analytics from "@/components/analytics";
 import "./globals.css";
 import Navbar from "@/components/navbar";
+import ReviewTrustBar from "@/components/review-trust-bar";
 import Footer from "@/components/footer";
 import MobileCallBar from "@/components/mobile-call-bar";
 import FloatingCall from "@/components/floating-call";
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
+        <ReviewTrustBar />
         <Navbar />
         <CallTracker />
         <main id="main-content">

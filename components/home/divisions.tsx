@@ -8,7 +8,7 @@ import { DIVISIONS, type Division } from "@/lib/home-content";
 /** Specialized Assembly Divisions: four photo cards, each with a call action and a pre-filled quote request. */
 export default function Divisions() {
   return (
-    <section aria-labelledby="divisions-title" className="bg-white py-14 sm:py-16">
+    <section aria-labelledby="divisions-title" className="bg-white pb-14 pt-8 sm:pb-16 sm:pt-10">
       <div className="container-site">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
@@ -55,11 +55,10 @@ function DivisionCard({ d }: { d: Division }) {
           <Link href={quoteHref({ name: d.quotePart })} className="btn-light !py-2.5 !text-xs">
             <FileText className="h-3.5 w-3.5" /> Request this part
           </Link>
-          {d.href && (
-            <Link href={d.href} className="pt-1 text-center text-xs font-semibold text-zinc-600 underline-offset-2 hover:text-zinc-900 hover:underline">
-              Browse {d.tag.toLowerCase()}
-            </Link>
-          )}
+          {/* Always rendered so the buttons line up across all four cards. */}
+          <Link href={d.href ?? "/parts"} className="pt-1 text-center text-xs font-semibold text-zinc-600 underline-offset-2 hover:text-zinc-900 hover:underline">
+            {d.href ? `Browse ${d.tag.toLowerCase()}` : "Browse all categories"}
+          </Link>
         </div>
       </div>
     </article>

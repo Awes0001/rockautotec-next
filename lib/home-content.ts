@@ -19,12 +19,191 @@ export const HERO = {
     { title: "Itemized quote", text: "part, shipping and tax before you pay" },
     { title: "No card data online", text: "payment arranged with our team" },
   ],
-  image: {
-    src: "/images/workshop-hero.webp",
-    alt: "Mechanic moving an engine on a stand in a working auto repair shop",
-    caption: "Real parts · real workshops",
-  },
 } as const;
+
+/**
+ * Cinematic hero slideshow — real photographs (Unsplash License; sources in lib/image-credits.ts and
+ * on /credits). Vehicles are examples of what we source parts for; no manufacturer affiliation or
+ * endorsement is implied. `position` is the CSS object-position that keeps the vehicle in view.
+ */
+export interface HeroSlide {
+  src: string;
+  alt: string;
+  /** Short label shown on the slide. */
+  label: string;
+  /** Pre-fills the quote form's "part" field for this vehicle type. */
+  quotePart: string;
+  position: string;
+}
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    src: "/images/hero/hero-truck-f150.webp",
+    alt: "Blue full-size pickup truck parked on a mountain road at sunset",
+    label: "Trucks & fleet",
+    quotePart: "Truck part",
+    position: "70% 55%",
+  },
+  {
+    src: "/images/hero/hero-performance-911.webp",
+    alt: "Silver sports car parked in front of snow-covered alpine mountains",
+    label: "Sports & performance",
+    quotePart: "Performance part",
+    position: "50% 70%",
+  },
+  {
+    src: "/images/hero/hero-luxury-amg.webp",
+    alt: "Red luxury sports coupe on a forest road in warm evening light",
+    label: "Luxury & exotic",
+    quotePart: "Luxury / exotic vehicle part",
+    position: "78% 70%",
+  },
+  {
+    src: "/images/hero/hero-classic-nova.webp",
+    alt: "Cream 1960s classic coupe on a desert road below red rock mountains",
+    label: "Classic & antique",
+    quotePart: "Classic / antique car part",
+    position: "70% 75%",
+  },
+  {
+    src: "/images/hero/hero-muscle-mustang.webp",
+    alt: "Dark blue classic muscle car driving along a winding road",
+    label: "American muscle",
+    quotePart: "Muscle car part",
+    position: "45% 60%",
+  },
+];
+
+/** Verified service points shown on the hero (no unconfirmed claims). */
+export const HERO_RAIL = [
+  { icon: "scan", title: "Fitment checked", text: "VIN or vehicle details" },
+  { icon: "quote", title: "Itemized quotes", text: "Approve before you pay" },
+  { icon: "phone", title: "Parts specialists", text: "Talk to a real person" },
+  { icon: "truck", title: "Ships direct", text: "Tracking by email" },
+] as const;
+
+/**
+ * Makes in the sliding "Shop by popular make" strip — everyday, luxury, performance, classic and
+ * antique. `logo` = a vetted logo file (see MAKE_LOGO_CREDITS); without one a clean wordmark is used.
+ */
+export interface ShowcaseMake { name: string; slug: string; logo?: boolean }
+export const SHOWCASE_MAKES: ShowcaseMake[] = [
+  { name: "Ford", slug: "ford", logo: true },
+  { name: "Chevrolet", slug: "chevrolet", logo: true },
+  { name: "Toyota", slug: "toyota" },
+  { name: "Honda", slug: "honda" },
+  { name: "Nissan", slug: "nissan", logo: true },
+  { name: "GMC", slug: "gmc", logo: true },
+  { name: "Jeep", slug: "jeep", logo: true },
+  { name: "Ram", slug: "ram" },
+  { name: "Dodge", slug: "dodge" },
+  { name: "BMW", slug: "bmw", logo: true },
+  { name: "Mercedes-Benz", slug: "mercedes-benz", logo: true },
+  { name: "Audi", slug: "audi", logo: true },
+  { name: "Porsche", slug: "porsche" },
+  { name: "Ferrari", slug: "ferrari" },
+  { name: "Lamborghini", slug: "lamborghini", logo: true },
+  { name: "Maserati", slug: "maserati", logo: true },
+  { name: "Cadillac", slug: "cadillac", logo: true },
+  { name: "Lincoln", slug: "lincoln", logo: true },
+  { name: "Buick", slug: "buick", logo: true },
+  { name: "Lexus", slug: "lexus", logo: true },
+  { name: "Acura", slug: "acura", logo: true },
+  { name: "Infiniti", slug: "infiniti", logo: true },
+  { name: "Land Rover", slug: "land-rover", logo: true },
+  { name: "Jaguar", slug: "jaguar", logo: true },
+  { name: "Volvo", slug: "volvo", logo: true },
+  { name: "Volkswagen", slug: "volkswagen", logo: true },
+  { name: "Subaru", slug: "subaru", logo: true },
+  { name: "Mazda", slug: "mazda", logo: true },
+  { name: "Hyundai", slug: "hyundai", logo: true },
+  { name: "Kia", slug: "kia", logo: true },
+  { name: "Mitsubishi", slug: "mitsubishi", logo: true },
+  { name: "Chrysler", slug: "chrysler", logo: true },
+  { name: "Rolls-Royce", slug: "rolls-royce", logo: true },
+  { name: "Bentley", slug: "bentley" },
+  { name: "Tesla", slug: "tesla" },
+  { name: "Pontiac", slug: "pontiac", logo: true },
+  { name: "Oldsmobile", slug: "oldsmobile", logo: true },
+  { name: "Plymouth", slug: "plymouth" },
+  { name: "Studebaker", slug: "studebaker", logo: true },
+  { name: "Packard", slug: "packard" },
+  { name: "AMC", slug: "amc" },
+];
+
+/**
+ * "Shop by vehicle make" photo carousel — every make has a real photo in public/images/vehicles
+ * (Wikimedia Commons quality images; credits in lib/image-credits.ts). Ordered to mix segments.
+ */
+export const VEHICLE_MAKES: { name: string; slug: string; segment: string }[] = [
+  { name: "Ford", slug: "ford", segment: "American" },
+  { name: "Chevrolet", slug: "chevrolet", segment: "American" },
+  { name: "Porsche", slug: "porsche", segment: "Performance" },
+  { name: "Toyota", slug: "toyota", segment: "Japanese" },
+  { name: "Mercedes-Benz", slug: "mercedes-benz", segment: "Luxury" },
+  { name: "Dodge", slug: "dodge", segment: "Muscle" },
+  { name: "Ferrari", slug: "ferrari", segment: "Exotic" },
+  { name: "GMC", slug: "gmc", segment: "Truck" },
+  { name: "Honda", slug: "honda", segment: "Japanese" },
+  { name: "BMW", slug: "bmw", segment: "European" },
+  { name: "Jeep", slug: "jeep", segment: "4×4" },
+  { name: "Lamborghini", slug: "lamborghini", segment: "Exotic" },
+  { name: "Ram", slug: "ram", segment: "Truck" },
+  { name: "Cadillac", slug: "cadillac", segment: "Classic" },
+  { name: "Nissan", slug: "nissan", segment: "Japanese" },
+  { name: "Audi", slug: "audi", segment: "European" },
+  { name: "Pontiac", slug: "pontiac", segment: "Classic muscle" },
+  { name: "Lexus", slug: "lexus", segment: "Luxury" },
+  { name: "Jaguar", slug: "jaguar", segment: "Luxury" },
+  { name: "Buick", slug: "buick", segment: "Classic" },
+  { name: "Subaru", slug: "subaru", segment: "Japanese" },
+  { name: "Land Rover", slug: "land-rover", segment: "4×4" },
+  { name: "Plymouth", slug: "plymouth", segment: "Classic muscle" },
+  { name: "Volkswagen", slug: "volkswagen", segment: "European" },
+  { name: "Maserati", slug: "maserati", segment: "Luxury" },
+  { name: "Mazda", slug: "mazda", segment: "Japanese" },
+  { name: "Oldsmobile", slug: "oldsmobile", segment: "Classic muscle" },
+  { name: "Volvo", slug: "volvo", segment: "Classic" },
+  { name: "Hyundai", slug: "hyundai", segment: "Everyday" },
+  { name: "Kia", slug: "kia", segment: "Everyday" },
+  { name: "Chrysler", slug: "chrysler", segment: "Classic" },
+  { name: "Lincoln", slug: "lincoln", segment: "Antique" },
+  { name: "Acura", slug: "acura", segment: "Performance" },
+  { name: "Infiniti", slug: "infiniti", segment: "Luxury" },
+  { name: "Mitsubishi", slug: "mitsubishi", segment: "Performance" },
+  { name: "Tesla", slug: "tesla", segment: "Electric" },
+];
+
+/** Homepage feature banners (Reference 1: luxury · classic · hard-to-find). */
+export const BANNERS = [
+  {
+    eyebrow: "Luxury · exotic · performance",
+    title: "Luxury & Performance Parts",
+    text: "OEM & aftermarket parts for European, exotic and high-performance vehicles — matched by part number or VIN before you pay.",
+    cta: "Shop performance parts",
+    href: "/category/performance",
+    image: "/images/hero/banner-luxury.webp",
+    alt: "Orange exotic sports car on a city street",
+  },
+  {
+    eyebrow: "American muscle",
+    title: "Muscle Car Parts",
+    text: "Engine, drivetrain, brake and body parts for classic and modern American muscle.",
+    cta: "Request muscle parts",
+    quotePart: "Muscle car part",
+    image: "/images/vehicles/showcase-muscle.webp",
+    alt: "Teal 1969 American muscle car on a road",
+  },
+  {
+    eyebrow: "Classic & antique",
+    title: "Classic & Antique Car Parts",
+    text: "Restoration and replacement parts for vintage and antique vehicles — send casting numbers or photos.",
+    cta: "Find classic parts",
+    quotePart: "Classic / antique car part",
+    image: "/images/vehicles/showcase-antique.webp",
+    alt: "1941 Buick antique car parked outdoors",
+  },
+] as const;
 
 export interface Division {
   tag: string;

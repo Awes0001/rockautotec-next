@@ -50,6 +50,10 @@ export default function Navbar() {
   const searchRef = useRef<HTMLDivElement>(null);
   const mobileSearchRef = useRef<HTMLDivElement>(null);
   const megaTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  // Where the mobile drawer starts: just below the header's first row, wherever the header currently
+  // sits (it is lower while the homepage review bar above it is still on screen).
+  const [drawerTop, setDrawerTop] = useState<number | null>(null);
 
   const suggestions = searchQ.trim().length >= 2 ? searchProducts(searchQ).slice(0, 6).map((r) => r.product) : [];
 
@@ -82,6 +86,10 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (mobileOpen && headerRef.current) {
+      const rowHeight = window.matchMedia("(min-width: 1024px)").matches ? 76 : 64;
+      setDrawerTop(Math.max(0, headerRef.current.getBoundingClientRect().top) + rowHeight);
+    }
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -181,7 +189,7 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-[0_1px_0_rgba(15,23,42,0.08),0_6px_20px_rgba(15,23,42,0.05)]">
+    <header ref={headerRef} className="sticky top-0 z-50 bg-white shadow-[0_1px_0_rgba(15,23,42,0.08),0_6px_20px_rgba(15,23,42,0.05)]">
       {/* Row 1 */}
       <div className="container-site flex h-16 items-center gap-3 lg:h-[76px] lg:gap-6">
         <button
@@ -295,7 +303,10 @@ export default function Navbar() {
 
       {/* Mobile / tablet drawer */}
       {mobileOpen && (
-        <div className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-white lg:top-[76px] xl:hidden">
+        <div
+          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-white lg:top-[76px] xl:hidden"
+          style={drawerTop !== null ? { top: drawerTop } : undefined}
+        >
           <div className="container-site space-y-1 py-4">
             <div className="mb-3"><GarageDropdown /></div>
             <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 border-b border-zinc-100 py-3 text-sm font-semibold text-zinc-800">

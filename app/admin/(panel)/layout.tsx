@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
-  ClipboardList, FileText, History, Inbox, LayoutDashboard, LogOut, MessageSquare, Package, Users, UserCog, Car,
+  ClipboardList, FileText, History, Inbox, LayoutDashboard, LogOut, MessageSquare, Package, Users, UserCog, Car, Star,
 } from "lucide-react";
 import { getCurrentStaff } from "@/lib/server/auth";
 import { isDatabaseConfigured } from "@/lib/server/db";
@@ -22,6 +22,7 @@ const NAV: { href: string; label: string; icon: typeof Inbox; permission: Permis
   { href: "/admin/customers", label: "Customers", icon: Users, permission: "customers.view" },
   { href: "/admin/vehicles", label: "Vehicles", icon: Car, permission: "customers.view" },
   { href: "/admin/sms", label: "SMS Consent", icon: MessageSquare, permission: "sms.record" },
+  { href: "/admin/reviews", label: "Reviews", icon: Star, permission: "reviews.moderate" },
   { href: "/admin/staff", label: "Agents", icon: UserCog, permission: "staff.manage" },
   { href: "/admin/audit", label: "Audit Log", icon: History, permission: "audit.view" },
 ];
