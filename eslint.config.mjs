@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local snapshots of earlier work; not part of the app.
+    ".checkpoints/**",
+    "*.backup-*",
+    "app/**/*.backup-*",
   ]),
 ]);
 

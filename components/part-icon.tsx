@@ -9,24 +9,6 @@ const ICONS: Record<string, LucideIcon> = {
   CircleDot, Rocket, Truck, Snowflake, Cog, Filter,
 };
 
-const GRADIENTS: Record<string, string> = {
-  Brakes:             "from-red-950 to-zinc-900",
-  Suspension:         "from-zinc-800 to-zinc-900",
-  Engine:             "from-orange-950 to-zinc-900",
-  Cooling:            "from-blue-950 to-zinc-900",
-  Electrical:         "from-amber-950 to-zinc-900",
-  "Fuel System":      "from-emerald-950 to-zinc-900",
-  Ignition:           "from-red-950 to-zinc-900",
-  Exhaust:            "from-zinc-700 to-zinc-900",
-  Lighting:           "from-yellow-950 to-zinc-900",
-  "Body Parts":       "from-indigo-950 to-zinc-900",
-  "Tires & Wheels":   "from-slate-800 to-zinc-900",
-  Performance:        "from-rose-950 to-zinc-900",
-  "Towing & Hauling": "from-stone-800 to-zinc-900",
-  "Climate Control":  "from-cyan-950 to-zinc-900",
-  Drivetrain:         "from-purple-950 to-zinc-900",
-  "Filters & Maintenance": "from-lime-950 to-zinc-900",
-};
 
 /** Subtle per-slot variation so a 4-image gallery built from one icon family doesn't look like 4 copies of the same tile. */
 const VARIANT_TRANSFORMS = ["rotate-0 scale-100", "rotate-6 scale-95", "-rotate-6 scale-95", "rotate-3 scale-90"];
@@ -37,14 +19,14 @@ const VARIANT_TRANSFORMS = ["rotate-0 scale-100", "rotate-6 scale-95", "-rotate-
  * avoids ever showing an unrelated stock/lifestyle image.
  */
 export default function PartIcon({
-  category,
   iconName,
   className = "",
   iconClassName = "h-10 w-10",
   variant,
   zoom = false,
 }: {
-  category: string;
+  /** Kept for call-site compatibility; the light design uses one neutral tile for every category. */
+  category?: string;
   iconName: string;
   className?: string;
   iconClassName?: string;
@@ -54,15 +36,14 @@ export default function PartIcon({
   zoom?: boolean;
 }) {
   const Icon = ICONS[iconName] ?? Settings;
-  const gradient = GRADIENTS[category] ?? "from-zinc-800 to-zinc-900";
   const transform = variant !== undefined ? VARIANT_TRANSFORMS[variant % VARIANT_TRANSFORMS.length] : "";
 
   return (
     <div
-      className={`group/icon flex items-center justify-center overflow-hidden bg-gradient-to-br ${gradient} ${className}`}
+      className={`group/icon flex items-center justify-center overflow-hidden bg-gradient-to-br from-zinc-50 to-zinc-200 ring-1 ring-inset ring-zinc-200 ${className}`}
     >
       <Icon
-        className={`${iconClassName} text-zinc-500 transition-transform duration-300 ${transform} ${
+        className={`${iconClassName} text-brand-600 transition-transform duration-300 ${transform} ${
           zoom ? "group-hover/icon:scale-125" : ""
         }`}
         strokeWidth={1.5}

@@ -1,72 +1,37 @@
-"use client";
-
-import { useState } from "react";
-import PartIcon from "@/components/part-icon";
+import PartImage from "@/components/part-image";
 
 interface ProductGalleryProps {
-  /** Product.images — each entry is either a real URL ("http..."/"/...") or a placeholder token. This component is the only place that decides how a token renders, so swapping placeholder tokens for real URLs later requires no other code changes. */
+  /** Product.images — a real image URL ("/..." or "http...") or a placeholder token. */
   images: string[];
   category: string;
+  partType: string;
   iconName: string;
   alt: string;
 }
 
-function isRealImageUrl(token: string): boolean {
-  return token.startsWith("http") || token.startsWith("/");
-}
-
-export default function ProductGallery({ images, category, iconName, alt }: ProductGalleryProps) {
-  const [active, setActive] = useState(0);
-  const safeImages = images.length > 0 ? images : ["placeholder-1"];
-  const activeToken = safeImages[active] ?? safeImages[0];
-
+/**
+ * Product page image. Shows the genuine representative photo for the part type (labelled as such),
+ * or the branded fallback when no accurate photo exists. One image only — we don't pad the gallery
+ * with repeated or unrelated pictures.
+ */
+export default function ProductGallery({ images, category, partType, iconName, alt }: ProductGalleryProps) {
   return (
-    <div className="space-y-3">
-      {/* Main image — zooms on hover */}
-      <div className="relative rounded-2xl overflow-hidden border border-zinc-800 aspect-[4/3] cursor-zoom-in">
-        {isRealImageUrl(activeToken) ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={activeToken} alt={alt} loading="lazy" className="w-full h-full object-cover" />
-        ) : (
-          <PartIcon
-            category={category}
-            iconName={iconName}
-            className="w-full h-full"
-            iconClassName="h-24 w-24"
-            variant={active}
-            zoom
-          />
-        )}
+    <div className="space-y-2 lg:sticky lg:top-36 lg:self-start">
+      <div className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-zinc-200 shadow-[0_12px_34px_rgba(15,23,42,0.10)]">
+        <PartImage
+          src={images[0]}
+          alt={alt}
+          category={category}
+          partType={partType}
+          iconName={iconName}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          priority
+          large
+        />
       </div>
-
-      {/* Thumbnails */}
-      {safeImages.length > 1 && (
-        <div className="grid grid-cols-4 gap-2">
-          {safeImages.map((token, i) => (
-            <button
-              key={`${token}-${i}`}
-              onClick={() => setActive(i)}
-              aria-label={`Show image ${i + 1}`}
-              className={`relative rounded-lg overflow-hidden border-2 aspect-square transition-colors ${
-                i === active ? "border-red-500" : "border-zinc-800 hover:border-zinc-600"
-              }`}
-            >
-              {isRealImageUrl(token) ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={token} alt={`${alt} thumbnail ${i + 1}`} loading="lazy" className="w-full h-full object-cover" />
-              ) : (
-                <PartIcon
-                  category={category}
-                  iconName={iconName}
-                  className="w-full h-full"
-                  iconClassName="h-7 w-7"
-                  variant={i}
-                />
-              )}
-            </button>
-          ))}
-        </div>
-      )}
+      <p className="text-xs text-zinc-500">
+        Photo shows the type of part. The exact brand, part number and fitment for your vehicle are confirmed in your quotation.
+      </p>
     </div>
   );
 }

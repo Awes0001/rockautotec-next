@@ -1,20 +1,15 @@
 User-agent: *
 Allow: /
 
-# Disallow private / user-specific routes
-Disallow: /admin/
+# Private and non-content routes
+Disallow: /admin
+Disallow: /quote/
+Disallow: /api/
+Disallow: /orders
 Disallow: /cart
 Disallow: /checkout
-Disallow: /orders
+Disallow: /login
 Disallow: /profile
-Disallow: /api/
-
-# Allow search engines to crawl all product and category pages
-Allow: /parts
-Allow: /search
-Allow: /category/
-Allow: /make/
-Allow: /brand/
-Allow: /part/
+Disallow: /search
 
 Sitemap: https://www.rockautotec.com/sitemap.xml

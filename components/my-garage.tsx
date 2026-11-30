@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { Car, ChevronDown, X, Check, AlertTriangle, Plus, Pencil, Clock } from "lucide-react";
-import { doesPartFit } from "@/data/fitment";
+import { Car, ChevronDown, X, Check, Plus, Pencil, Clock } from "lucide-react";
 import VehicleSearch, { type VehicleSelection } from "@/components/vehicle-search";
 
 // ─── Storage ─────────────────────────────────────────────────────────────────
@@ -208,7 +207,7 @@ export function GarageDropdown() {
     <div ref={ref} className="relative hidden lg:flex">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+        className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 transition-colors"
       >
         <Car className="h-4 w-4" />
         <span>{activeVehicle ? vehicleLabel(activeVehicle) : "My Garage"}</span>
@@ -216,9 +215,9 @@ export function GarageDropdown() {
       </button>
 
       {open && (
-        <div className="absolute top-full right-0 mt-1 w-72 rounded-xl border border-zinc-700 bg-zinc-900 shadow-2xl shadow-black/60 z-50 overflow-hidden">
-          <div className="px-4 py-3 border-b border-zinc-800">
-            <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">My Garage</p>
+        <div className="absolute top-full right-0 mt-1 w-72 rounded-xl border border-zinc-200 bg-zinc-50 shadow-2xl shadow-zinc-900/10 z-50 overflow-hidden">
+          <div className="px-4 py-3 border-b border-zinc-200">
+            <p className="text-xs font-bold text-zinc-600 uppercase tracking-widest">My Garage</p>
           </div>
 
           {sorted.length === 0 ? (
@@ -233,16 +232,16 @@ export function GarageDropdown() {
                   >
                     <span
                       className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                        activeVehicle?.id === v.id ? "border-red-500 bg-red-600" : "border-zinc-600"
+                        activeVehicle?.id === v.id ? "border-brand-600 bg-brand-600" : "border-zinc-300"
                       }`}
                     >
-                      {activeVehicle?.id === v.id && <Check className="h-2.5 w-2.5 text-white" />}
+                      {activeVehicle?.id === v.id && <Check className="h-2.5 w-2.5 text-zinc-900" />}
                     </span>
-                    <span className="text-sm text-zinc-200 truncate">{vehicleLabel(v)}</span>
+                    <span className="text-sm text-zinc-800 truncate">{vehicleLabel(v)}</span>
                   </button>
                   <button
                     onClick={() => removeVehicle(v.id)}
-                    className="shrink-0 text-zinc-500 hover:text-red-400 transition-colors"
+                    className="shrink-0 text-zinc-500 hover:text-brand-600 transition-colors"
                     aria-label="Remove vehicle"
                   >
                     <X className="h-3.5 w-3.5" />
@@ -255,58 +254,13 @@ export function GarageDropdown() {
           <Link
             href="/fitment"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-1.5 px-4 py-3 border-t border-zinc-800 text-xs font-semibold text-red-400 hover:text-red-300 hover:bg-zinc-800/50 transition-colors"
+            className="flex items-center gap-1.5 px-4 py-3 border-t border-zinc-200 text-xs font-semibold text-brand-600 hover:text-brand-600 hover:bg-zinc-100 transition-colors"
           >
             <Plus className="h-3.5 w-3.5" />
             Add a Vehicle
           </Link>
         </div>
       )}
-    </div>
-  );
-}
-
-// ─── GarageBanner (product page) ───────────────────────────────────────────────
-
-export function GarageBanner({ sku }: { sku: string }) {
-  const { activeVehicle } = useGarage();
-
-  if (!activeVehicle) {
-    return (
-      <Link
-        href="/fitment"
-        className="flex items-center gap-2.5 rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-3 text-sm text-zinc-300 hover:border-red-600 hover:text-white transition-colors"
-      >
-        <Car className="h-4 w-4 text-red-500 shrink-0" />
-        Add your vehicle to check fitment
-      </Link>
-    );
-  }
-
-  const year = parseInt(activeVehicle.year, 10);
-  const fits = doesPartFit(sku, year, activeVehicle.make, activeVehicle.model);
-  const vehicleLabelText = vehicleLabel(activeVehicle);
-
-  if (fits) {
-    return (
-      <div className="flex items-center gap-2.5 rounded-lg border border-emerald-800/50 bg-emerald-950/30 px-4 py-3 text-sm">
-        <Check className="h-4 w-4 text-emerald-400 shrink-0" />
-        <span className="text-emerald-300">
-          Fits your <strong className="text-white">{vehicleLabelText}</strong>
-        </span>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex items-center gap-2.5 rounded-lg border border-amber-800/50 bg-amber-950/30 px-4 py-3 text-sm">
-      <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0" />
-      <span className="text-amber-300">
-        Fitment not confirmed for your <strong className="text-white">{vehicleLabelText}</strong> —{" "}
-        <Link href="/fitment" className="underline underline-offset-2 hover:text-amber-200">
-          verify before ordering
-        </Link>
-      </span>
     </div>
   );
 }
@@ -335,16 +289,16 @@ export function GarageManager() {
   }
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8">
+    <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 sm:p-8">
       <div className="flex items-center justify-between mb-5">
         <div>
-          <h2 className="text-lg font-bold text-white">My Garage</h2>
-          <p className="text-sm text-zinc-400 mt-0.5">Save multiple vehicles for instant fitment checks across the site.</p>
+          <h2 className="text-lg font-bold text-zinc-900">My Garage</h2>
+          <p className="text-sm text-zinc-600 mt-0.5">Save multiple vehicles for instant fitment checks across the site.</p>
         </div>
         {!showForm && (
           <button
             onClick={() => setShowForm(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-sm font-semibold px-4 py-2 transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2 transition-colors shrink-0"
           >
             <Plus className="h-4 w-4" />
             Add Vehicle
@@ -353,11 +307,11 @@ export function GarageManager() {
       </div>
 
       {showForm && (
-        <div className="mb-6 rounded-xl border border-zinc-700 bg-zinc-800/60 p-4">
+        <div className="mb-6 rounded-xl border border-zinc-200 bg-zinc-100 p-4">
           <VehicleSearch onSearch={handleSave} variant="compact" />
           <button
             onClick={() => setShowForm(false)}
-            className="mt-3 text-xs text-zinc-500 hover:text-white transition-colors"
+            className="mt-3 text-xs text-zinc-500 hover:text-zinc-900 transition-colors"
           >
             Cancel
           </button>
@@ -376,8 +330,8 @@ export function GarageManager() {
                 onClick={() => setActiveVehicle(v.id)}
                 className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   activeVehicle?.id === v.id
-                    ? "border-red-600 bg-red-950/30 text-red-400"
-                    : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-600"
+                    ? "border-brand-600 bg-brand-50 text-brand-600"
+                    : "border-zinc-200 bg-zinc-100 text-zinc-300 hover:border-zinc-300"
                 }`}
               >
                 {vehicleLabel(v)}
@@ -398,7 +352,7 @@ export function GarageManager() {
               <li
                 key={v.id}
                 className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors ${
-                  isActive ? "border-red-600 bg-red-950/20" : "border-zinc-800 bg-zinc-950"
+                  isActive ? "border-brand-600 bg-brand-50" : "border-zinc-200 bg-white"
                 }`}
               >
                 <button
@@ -408,10 +362,10 @@ export function GarageManager() {
                 >
                   <span
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                      isActive ? "border-red-500 bg-red-600" : "border-zinc-600"
+                      isActive ? "border-brand-600 bg-brand-600" : "border-zinc-300"
                     }`}
                   >
-                    {isActive && <Check className="h-3 w-3 text-white" />}
+                    {isActive && <Check className="h-3 w-3 text-zinc-900" />}
                   </span>
                   <div className="min-w-0 flex-1">
                     {isRenaming ? (
@@ -423,11 +377,11 @@ export function GarageManager() {
                         onKeyDown={(e) => { if (e.key === "Enter") commitRename(); if (e.key === "Escape") setRenamingId(null); }}
                         onBlur={commitRename}
                         placeholder="Vehicle nickname"
-                        className="w-full rounded border border-zinc-600 bg-zinc-800 px-2 py-1 text-sm text-white focus:outline-none focus:border-red-500"
+                        className="w-full rounded border border-zinc-300 bg-zinc-100 px-2 py-1 text-sm text-zinc-900 focus:outline-none focus:border-brand-600"
                       />
                     ) : (
                       <>
-                        <p className="text-sm font-semibold text-white truncate">{vehicleLabel(v)}</p>
+                        <p className="text-sm font-semibold text-zinc-900 truncate">{vehicleLabel(v)}</p>
                         <p className="text-xs text-zinc-500">
                           {[v.engine, v.driveType, v.bodyStyle].filter(Boolean).join(" · ") || "Engine not specified"}
                         </p>
@@ -437,12 +391,12 @@ export function GarageManager() {
                 </button>
                 <div className="flex items-center gap-3 shrink-0">
                   {isActive && !isRenaming && (
-                    <span className="text-[10px] font-bold text-red-400 uppercase tracking-wider">Active</span>
+                    <span className="text-[10px] font-bold text-brand-600 uppercase tracking-wider">Active</span>
                   )}
                   {!isRenaming && (
                     <button
                       onClick={() => startRename(v)}
-                      className="text-zinc-500 hover:text-white transition-colors"
+                      className="text-zinc-500 hover:text-zinc-900 transition-colors"
                       aria-label="Rename vehicle"
                     >
                       <Pencil className="h-3.5 w-3.5" />
@@ -450,7 +404,7 @@ export function GarageManager() {
                   )}
                   <button
                     onClick={() => removeVehicle(v.id)}
-                    className="text-zinc-500 hover:text-red-400 transition-colors"
+                    className="text-zinc-500 hover:text-brand-600 transition-colors"
                     aria-label="Remove vehicle"
                   >
                     <X className="h-4 w-4" />

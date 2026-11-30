@@ -1,292 +1,176 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  RotateCcw, CheckCircle, XCircle, Clock, Package,
-  AlertCircle, ArrowRight, Truck, CreditCard, Phone,
-} from "lucide-react";
+import PolicyPage from "@/components/policy-page";
+import { BUSINESS } from "@/lib/business";
+import { POLICY } from "@/lib/policy";
 
-const STEPS = [
-  {
-    step: "01",
-    title: "Initiate Your Return",
-    desc: "Log in to your account and go to Order History. Select the item(s) you'd like to return and choose a reason. Alternatively, contact our support team at 1-844-408-3004.",
-  },
-  {
-    step: "02",
-    title: "Receive a Return Authorization",
-    desc: "Within 1 business hour we'll email you a Return Merchandise Authorization (RMA) number and a prepaid return shipping label for qualifying returns.",
-  },
-  {
-    step: "03",
-    title: "Ship the Item Back",
-    desc: "Pack the item securely in its original packaging. Attach the prepaid label, drop it at any UPS location, and keep the receipt as proof of return.",
-  },
-  {
-    step: "04",
-    title: "Refund Processed",
-    desc: "Once we receive and inspect the returned item (typically 2 business days), your refund is issued to the original payment method within 3–5 business days.",
-  },
-];
+export const metadata: Metadata = {
+  title: "Return & Replacement Policy",
+  description:
+    "RockAutoTec return and replacement rules: Return Merchandise Authorization (RMA), deadlines, condition requirements, wrong-part, transit-damage, defective-part and change-of-mind procedures, and exclusions.",
+  alternates: { canonical: "/returns" },
+};
 
-const ELIGIBLE = [
-  "New, uninstalled parts in original manufacturer packaging",
-  "Parts returned within 30 days of the delivery date",
-  "Items that have not been modified, cut, or tampered with",
-  "Parts with all original hardware, instructions, and accessories included",
-  "Electrical parts that have not been powered on or installed",
-];
-
-const NOT_ELIGIBLE = [
-  "Installed or used parts (any sign of installation voids return eligibility)",
-  "Parts returned after 30 days of the delivery date",
-  "Special-order or custom-built parts marked 'Non-Returnable' at time of purchase",
-  "Hazardous materials (fluids, batteries, aerosols) that have been opened",
-  "Parts with missing packaging, hardware, or documentation",
-  "Closeout or final-sale items marked as non-returnable",
-];
-
-const REFUND_TIMELINE = [
-  { method: "Credit Card",     time: "3–5 Business Days" },
-  { method: "Debit Card",      time: "3–5 Business Days" },
-  { method: "PayPal",          time: "1–3 Business Days" },
-  { method: "Apple Pay",       time: "3–5 Business Days" },
-  { method: "Store Credit",    time: "Immediate"         },
-  { method: "Check (rare)",    time: "7–10 Business Days"},
-];
-
-const FAQS = [
-  {
-    q: "Do I have to pay for return shipping?",
-    a: "No — for parts returned due to a fitment error on our part, we cover return shipping 100%. For returns due to a change of mind or ordering error, a $9.99 restocking/shipping fee is deducted from the refund.",
-  },
-  {
-    q: "What if I installed the part and it's defective?",
-    a: "Defective parts are covered under warranty (see our warranty policy). Contact us with photos and a description of the defect. We'll arrange a replacement or refund without requiring you to return the installed part in most cases.",
-  },
-  {
-    q: "Can I exchange instead of return?",
-    a: "Yes. Request an exchange when initiating your return. If the replacement is a different price, we'll charge or refund the difference. Exchanges ship as soon as the return is processed.",
-  },
-  {
-    q: "What if I ordered the wrong part?",
-    a: "If you ordered the wrong part due to an error in our fitment data, we cover return shipping and priority-ship the correct part at no extra charge. If the error was yours, standard return terms apply.",
-  },
-  {
-    q: "How do I return a large or freight item?",
-    a: "Contact our support team directly for oversized returns. We'll coordinate LTL freight pickup from your location. Freight returns may take 5–10 business days to arrive at our warehouse.",
-  },
+const SECTIONS = [
+  { id: "summary", label: "Summary" },
+  { id: "rma", label: "RMA required" },
+  { id: "wrong-part", label: "Wrong part sent" },
+  { id: "damaged", label: "Damaged in transit" },
+  { id: "defective", label: "Defective part" },
+  { id: "fitment", label: "Does not fit" },
+  { id: "change-of-mind", label: "Change of mind" },
+  { id: "condition", label: "Condition requirements" },
+  { id: "exclusions", label: "Non-returnable & restricted parts" },
+  { id: "restocking", label: "Restocking fees" },
+  { id: "cores", label: "Core charges" },
+  { id: "outcome", label: "Replacement, repair or refund" },
+  { id: "rights", label: "Your legal rights" },
 ];
 
 export default function ReturnsPage() {
   return (
-    <div className="min-h-screen bg-zinc-950 text-white">
+    <PolicyPage
+      title="Return & Replacement Policy"
+      intro="Strict, clear rules so every return is handled quickly and fairly. Every return needs an RMA number from us before anything is sent back."
+      sections={SECTIONS}
+    >
+      <h2 id="summary">Summary</h2>
+      <table className="mt-4 w-full border-collapse text-left text-sm">
+        <thead>
+          <tr className="border-b border-zinc-300">
+            <th className="py-2 pr-3">Situation</th>
+            <th className="py-2 pr-3">Report within</th>
+            <th className="py-2 pr-3">Return shipping</th>
+            <th className="py-2">Restocking fee</th>
+          </tr>
+        </thead>
+        <tbody className="text-zinc-700">
+          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Wrong part sent by us</td><td className="py-2 pr-3">{POLICY.reportIssueDays} days of delivery</td><td className="py-2 pr-3">Paid by us</td><td className="py-2">None</td></tr>
+          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Damaged in transit</td><td className="py-2 pr-3">{POLICY.reportIssueDays} days of delivery</td><td className="py-2 pr-3">Paid by us</td><td className="py-2">None</td></tr>
+          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Defective part</td><td className="py-2 pr-3">Within the warranty period</td><td className="py-2 pr-3">Paid by us once confirmed</td><td className="py-2">None</td></tr>
+          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Does not fit — our fitment error</td><td className="py-2 pr-3">{POLICY.reportIssueDays} days of delivery</td><td className="py-2 pr-3">Paid by us</td><td className="py-2">None</td></tr>
+          <tr><td className="py-2 pr-3">Change of mind / ordered incorrectly</td><td className="py-2 pr-3">{POLICY.returnWindowDays} days of delivery</td><td className="py-2 pr-3">Paid by customer</td><td className="py-2">Up to {POLICY.maxRestockingFeePercent}%, if stated in your quote</td></tr>
+        </tbody>
+      </table>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-zinc-900 border-b border-zinc-800">
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at 70% 40%, #dc2626 0%, transparent 65%)" }}
-        />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-          <div className="max-w-2xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-red-600/10 px-4 py-1.5 text-sm text-red-400">
-              <RotateCcw className="h-3.5 w-3.5" />
-              30-Day Return Window
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-              Return <span className="text-red-500">Policy</span>
-            </h1>
-            <p className="mt-4 text-zinc-400 leading-relaxed">
-              We stand behind every part we sell. If you&apos;re not satisfied for any reason,
-              our 30-day hassle-free return policy has you covered.
-            </p>
-            <p className="mt-3 text-xs text-zinc-500">Last updated: January 15, 2026</p>
-          </div>
-        </div>
-      </section>
+      <h2 id="rma">Return Merchandise Authorization (RMA) required</h2>
+      <ol>
+        <li>Contact us at {BUSINESS.phoneDisplay} or {BUSINESS.email} with your order number, the part, the reason for the return and photos where relevant.</li>
+        <li>We review the request and, if it is eligible, issue an <strong>RMA number</strong> with written return instructions — including the return address, which may be a supplier location rather than our office.</li>
+        <li>Ship the part back within <strong>{POLICY.rmaShipBackDays} days</strong> of receiving the RMA, using a trackable service, with the RMA number clearly marked on the package. Where we pay for return shipping, we will send you a prepaid label.</li>
+        <li>When the part arrives, it is inspected. We tell you the outcome and, where a refund is due, issue it under our <Link href="/refunds">Refund Policy</Link>.</li>
+      </ol>
+      <p>
+        Parts sent back without an RMA, to an address other than the one we provide, or after the RMA has expired cannot
+        be processed by our suppliers and may be refused or returned to you. If that happens we will contact you and help
+        put it right where we can.
+      </p>
 
-      {/* Summary badges */}
-      <section className="bg-zinc-800 border-b border-zinc-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {[
-              { icon: Clock,    stat: "30 Days",   sub: "Return window"              },
-              { icon: Truck,    stat: "Free",       sub: "Return shipping (fitment)"  },
-              { icon: Package,  stat: "2 Days",     sub: "Inspection turnaround"      },
-              { icon: CreditCard, stat: "3–5 Days", sub: "Refund to card"            },
-            ].map(({ icon: Icon, stat, sub }) => (
-              <div key={sub} className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-red-600/15 text-red-500">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-base font-bold text-white">{stat}</div>
-                  <div className="text-xs text-zinc-400">{sub}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <h2 id="wrong-part">Wrong part sent</h2>
+      <p>
+        If the part you received does not match the part number or description on your quotation, report it within{" "}
+        {POLICY.reportIssueDays} days of delivery with photos of the part and its labels. Do not install it. Once confirmed,
+        we ship the correct part (if available) and send a prepaid return label, or issue a full refund including original
+        shipping — your choice.
+      </p>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+      <h2 id="damaged">Damaged in transit</h2>
+      <p>
+        Report damage within {POLICY.reportIssueDays} days of delivery with photos of the part, the outer box, the packing
+        material and the shipping label. Keep all packaging until the claim is complete, as the carrier may inspect it. We
+        will arrange a replacement or a full refund; you do not need to wait for the carrier claim to be settled. See also
+        our <Link href="/shipping">Shipping Policy</Link>.
+      </p>
 
-        {/* Return process */}
-        <section>
-          <h2 className="text-xl font-bold text-white mb-8 flex items-center gap-2">
-            <RotateCcw className="h-5 w-5 text-red-500" /> How to Return a Part
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {STEPS.map(({ step, title, desc }) => (
-              <div key={step} className="rounded-xl border border-zinc-800 bg-zinc-900 p-6 flex gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-red-600/40 bg-red-600/10 text-red-500 text-sm font-bold">
-                  {step}
-                </div>
-                <div>
-                  <h3 className="font-semibold text-white mb-1.5">{title}</h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">
-                    {desc.split("1-844-408-3004")[0]}
-                    {desc.includes("1-844-408-3004") && (
-                      <a
-                        href="tel:+18444083004"
-                        className="text-red-400 hover:text-red-300 transition-colors"
-                      >
-                        1-844-408-3004
-                      </a>
-                    )}
-                    {desc.split("1-844-408-3004").slice(1).join("1-844-408-3004")}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 text-center">
-            <Link
-              href="/orders"
-              className="inline-flex items-center gap-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-semibold px-6 py-3 text-sm transition-colors"
-            >
-              Start a Return <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </section>
+      <h2 id="defective">Defective part</h2>
+      <p>
+        A part that fails because of a defect in materials or workmanship is handled under our{" "}
+        <Link href="/warranty">Warranty Policy</Link>. Some manufacturers require diagnostic information (for example a
+        scan-tool report or a technician&apos;s statement) before approving a claim; we will tell you what is needed. When a
+        defect is confirmed we provide a replacement, repair or refund as described below, and refund your reasonable return
+        shipping cost.
+      </p>
 
-        {/* What's eligible */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div className="rounded-xl border border-emerald-800/40 bg-emerald-900/10 p-6">
-            <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-              <CheckCircle className="h-5 w-5 text-emerald-500" /> Eligible for Return
-            </h2>
-            <ul className="space-y-2.5">
-              {ELIGIBLE.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                  <CheckCircle className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-xl border border-red-800/40 bg-red-900/10 p-6">
-            <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-              <XCircle className="h-5 w-5 text-red-500" /> Not Eligible for Return
-            </h2>
-            <ul className="space-y-2.5">
-              {NOT_ELIGIBLE.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                  <XCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+      <h2 id="fitment">Part does not fit</h2>
+      <ul>
+        <li>
+          <strong>Our fitment error:</strong> if we quoted a part for the vehicle details and VIN you provided and it does not
+          fit that vehicle, the return is handled at no cost to you under our <Link href="/fitment#guarantee">Fitment Guarantee</Link> —
+          provided the part has not been installed or modified.
+        </li>
+        <li>
+          <strong>Incorrect or incomplete information supplied:</strong> if the part does not fit because the vehicle details
+          given to us were inaccurate or incomplete, or the vehicle has been modified, the return is treated as a change-of-mind
+          return.
+        </li>
+      </ul>
 
-        {/* Refund timeline */}
-        <section>
-          <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-            <CreditCard className="h-5 w-5 text-red-500" /> Refund Timeline
-          </h2>
-          <div className="rounded-xl border border-zinc-800 overflow-hidden">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="bg-zinc-800 border-b border-zinc-700">
-                  <th className="text-left px-5 py-3.5 font-semibold text-zinc-300">Payment Method</th>
-                  <th className="text-left px-5 py-3.5 font-semibold text-zinc-300">Refund Time After Inspection</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-zinc-800">
-                {REFUND_TIMELINE.map(({ method, time }) => (
-                  <tr key={method} className="bg-zinc-900 hover:bg-zinc-800 transition-colors">
-                    <td className="px-5 py-3.5 font-medium text-white">{method}</td>
-                    <td className="px-5 py-3.5 text-zinc-400">{time}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="border-t border-zinc-800 bg-zinc-900 px-5 py-3">
-              <p className="text-xs text-zinc-500">
-                Inspection is completed within 2 business days of receiving the return. Refund timing after inspection depends on your financial institution.
-              </p>
-            </div>
-          </div>
-        </section>
+      <h2 id="change-of-mind">Change of mind or ordered incorrectly</h2>
+      <p>
+        You may request an RMA for a part you no longer need, or ordered incorrectly, within{" "}
+        <strong>{POLICY.returnWindowDays} days of delivery</strong>, provided the part is eligible (see exclusions) and meets
+        the condition requirements. Return shipping is paid by you and a restocking fee may apply if it was disclosed in your
+        quotation. Original shipping charges are not refundable for change-of-mind returns.
+      </p>
 
-        {/* Warranty note */}
-        <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
-          <div className="flex gap-4">
-            <AlertCircle className="h-6 w-6 text-yellow-500 shrink-0 mt-0.5" />
-            <div>
-              <h2 className="text-lg font-bold text-white mb-2">Warranty Claims vs. Returns</h2>
-              <p className="text-sm text-zinc-400 leading-relaxed mb-3">
-                Defective parts that fail after proper installation are handled as <strong className="text-white">warranty claims</strong>,
-                not standard returns. Most parts carry a manufacturer warranty of 1–2 years. Contact us with your
-                order number, proof of installation, and a description or photos of the defect. Warranty replacements
-                typically ship within 1–2 business days at no charge.
-              </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300 transition-colors"
-              >
-                File a Warranty Claim <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
+      <h2 id="condition">Condition requirements</h2>
+      <p>To be accepted, a returned part must be:</p>
+      <ul>
+        <li>Unused and uninstalled — no fluid, grease, tool marks, scratches or signs of fitting.</li>
+        <li>In the original, undamaged manufacturer packaging with all labels, seals, hardware, instructions and accessories.</li>
+        <li>Packed securely inside a separate shipping box (do not write on or tape labels directly onto the manufacturer&apos;s box).</li>
+      </ul>
+      <p>
+        If a returned part fails inspection — for example because it has been installed, damaged after delivery, modified or is
+        incomplete — we will contact you with photos and the reason before deciding the outcome. Depending on the circumstances,
+        we may return the part to you at your cost, or offer a partial refund that reflects the condition.
+      </p>
 
-        {/* FAQ */}
-        <section>
-          <h2 className="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
-          <div className="space-y-4">
-            {FAQS.map(({ q, a }) => (
-              <div key={q} className="rounded-xl border border-zinc-800 bg-zinc-900 p-5">
-                <h3 className="text-sm font-semibold text-white mb-2">{q}</h3>
-                <p className="text-sm text-zinc-400 leading-relaxed">{a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+      <h2 id="exclusions">Non-returnable and restricted parts</h2>
+      <p>Unless the part is wrong, damaged in transit or defective, the following cannot be returned for change of mind:</p>
+      <ul>
+        <li>Parts that have been installed, used, modified, painted, cut or wired.</li>
+        <li>Electrical and electronic components once the sealed packaging has been opened (for example sensors, modules, ECUs and switches).</li>
+        <li>Special-order, dealer-only, made-to-order, programmed or VIN-coded parts.</li>
+        <li>Engines, transmissions, and other major assemblies once delivered, unless your quotation states otherwise.</li>
+        <li>Fluids, chemicals, gaskets, seals and hardware kits once opened.</li>
+        <li>Oversized or freight items, where return freight and restocking are quoted individually before an RMA is issued.</li>
+      </ul>
+      <p>
+        Where a part has return restrictions, we will state them in your quotation before you accept it. These exclusions do not
+        limit returns for parts that are wrong, damaged in transit or defective.
+      </p>
 
-        {/* Contact footer */}
-        <section className="rounded-xl border border-zinc-700 bg-zinc-900 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <h3 className="font-semibold text-white mb-1">Still have questions about returns?</h3>
-            <p className="text-sm text-zinc-400">Our team is available Monday–Saturday and will resolve your issue on the first contact.</p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <a
-              href="tel:+18444083004"
-              className="inline-flex items-center gap-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-semibold px-5 py-2.5 text-sm transition-colors"
-            >
-              <Phone className="h-4 w-4" /> 1-844-408-3004
-            </a>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 hover:border-zinc-500 text-zinc-300 hover:text-white font-semibold px-5 py-2.5 text-sm transition-colors"
-            >
-              Email Support
-            </Link>
-          </div>
-        </section>
+      <h2 id="restocking">Restocking fees</h2>
+      <p>
+        A restocking fee applies only to change-of-mind returns, only where it was disclosed in your quotation before you
+        accepted it, and never more than {POLICY.maxRestockingFeePercent}% of the part price. No restocking fee applies to wrong,
+        damaged-in-transit or defective parts, or where the return results from our fitment error. Restocking fees are not
+        charged where prohibited by law.
+      </p>
 
-      </div>
-    </div>
+      <h2 id="cores">Core charges</h2>
+      <p>
+        Some remanufactured parts carry a refundable core charge, shown separately in your quotation. To receive the core
+        refund, return the old part under a core RMA within the period stated in your quotation, drained of fluids and in
+        rebuildable condition, in the packaging the new part arrived in.
+      </p>
+
+      <h2 id="outcome">Replacement, repair or refund</h2>
+      <ul>
+        <li><strong>Wrong part, damaged in transit or our fitment error:</strong> the correct or undamaged part where available, otherwise a full refund including original shipping — your choice.</li>
+        <li><strong>Defective part:</strong> replacement or repair under the applicable warranty; a refund if replacement or repair is not available or not successful.</li>
+        <li><strong>Change of mind:</strong> a refund of the part price, less any disclosed restocking fee; original and return shipping are not refunded.</li>
+      </ul>
+      <p>Refund timing and methods are explained in our <Link href="/refunds">Refund Policy</Link>.</p>
+
+      <h2 id="rights">Your legal rights</h2>
+      <p>
+        This policy does not limit any rights you have under federal or state consumer protection law, including implied
+        warranties where they cannot lawfully be excluded. If any part of this policy conflicts with the law that applies to
+        you, the law prevails. If you are not satisfied with how a return was handled, see the escalation steps on our{" "}
+        <Link href="/contact#escalation">Contact page</Link>.
+      </p>
+    </PolicyPage>
   );
 }

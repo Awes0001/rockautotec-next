@@ -1,20 +1,15 @@
 import type { MetadataRoute } from "next";
-import { CATEGORIES, CATEGORY_SLUGS as CATALOG_CATEGORY_SLUGS, BRAND_SLUGS } from "@/lib/catalog";
+import { ALL_PRODUCTS, CATEGORIES, CATEGORY_SLUGS as CATALOG_CATEGORY_SLUGS, BRAND_SLUGS } from "@/lib/catalog";
 import { MAKE_SLUGS } from "@/lib/makes";
+import { BUSINESS } from "@/lib/business";
 
-const BASE_URL = "https://www.rockautotec.com";
+const BASE_URL = BUSINESS.siteUrl;
 
 const CATEGORY_SLUGS = CATEGORIES.map((cat) => CATALOG_CATEGORY_SLUGS[cat]);
 
 const STATIC_PAGES: MetadataRoute.Sitemap = [
   { url: BASE_URL,              changeFrequency: "daily",   priority: 1.0 },
   { url: `${BASE_URL}/parts`,   changeFrequency: "weekly",  priority: 0.9 },
-  { url: `${BASE_URL}/search`,  changeFrequency: "weekly",  priority: 0.8 },
-  { url: `${BASE_URL}/cart`,    changeFrequency: "monthly", priority: 0.4 },
-  { url: `${BASE_URL}/checkout`,changeFrequency: "monthly", priority: 0.4 },
-  { url: `${BASE_URL}/login`,   changeFrequency: "monthly", priority: 0.3 },
-  { url: `${BASE_URL}/orders`,  changeFrequency: "monthly", priority: 0.3 },
-  { url: `${BASE_URL}/profile`, changeFrequency: "monthly", priority: 0.3 },
   // Business pages
   { url: `${BASE_URL}/about`,    changeFrequency: "monthly", priority: 0.6 },
   { url: `${BASE_URL}/contact`,  changeFrequency: "monthly", priority: 0.6 },
@@ -23,9 +18,13 @@ const STATIC_PAGES: MetadataRoute.Sitemap = [
   // Policy pages
   { url: `${BASE_URL}/shipping`, changeFrequency: "monthly", priority: 0.5 },
   { url: `${BASE_URL}/returns`,  changeFrequency: "monthly", priority: 0.5 },
+  { url: `${BASE_URL}/refunds`,  changeFrequency: "monthly", priority: 0.5 },
+  { url: `${BASE_URL}/sms-terms`, changeFrequency: "monthly", priority: 0.4 },
   { url: `${BASE_URL}/warranty`, changeFrequency: "monthly", priority: 0.5 },
   { url: `${BASE_URL}/privacy`,  changeFrequency: "yearly",  priority: 0.3 },
   { url: `${BASE_URL}/terms`,    changeFrequency: "yearly",  priority: 0.3 },
+  { url: `${BASE_URL}/reviews`,  changeFrequency: "weekly",  priority: 0.5 },
+  { url: `${BASE_URL}/credits`,  changeFrequency: "yearly",  priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -47,5 +46,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...STATIC_PAGES, ...categoryPages, ...makePages, ...brandPages];
+  const partPages: MetadataRoute.Sitemap = ALL_PRODUCTS.map((p) => ({
+    url: `${BASE_URL}/part/${p.id}`,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+
+  return [...STATIC_PAGES, ...categoryPages, ...makePages, ...brandPages, ...partPages];
 }

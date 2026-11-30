@@ -1,128 +1,102 @@
-import Link from "next/link"
+"use client";
 
-const footerLinks = {
-  shop: [
-    { name: "All Parts", href: "#" },
-    { name: "Deals & Offers", href: "#" },
-    { name: "New Arrivals", href: "#" },
-    { name: "Best Sellers", href: "#" },
-    { name: "Clearance", href: "#" },
-  ],
-  support: [
-    { name: "Help Center", href: "#" },
-    { name: "Track Order", href: "#" },
-    { name: "Returns", href: "#" },
-    { name: "Shipping Info", href: "#" },
-    { name: "Contact Us", href: "#" },
-  ],
-  company: [
-    { name: "About Us", href: "#" },
-    { name: "Careers", href: "#" },
-    { name: "Press", href: "#" },
-    { name: "Partners", href: "#" },
-    { name: "Blog", href: "#" },
-  ],
-}
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Mail, Phone, ShieldCheck } from "lucide-react";
+import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog";
+import { BUSINESS } from "@/lib/business";
+import { quoteHref } from "@/lib/quote";
+import Logo from "@/components/logo";
 
-export function Footer() {
+const HELP_LINKS: [string, string][] = [
+  ["Request a Quote", quoteHref({ name: "" })],
+  ["Order Status", "/orders"],
+  ["Fitment Help", "/fitment"],
+  ["Fleet & Commercial", "/fleet"],
+  ["Contact Us", "/contact"],
+  ["About RockAutoTec", "/about"],
+  ["Customer Reviews", "/reviews"],
+];
+
+const POLICY_LINKS: [string, string][] = [
+  ["Shipping Policy", "/shipping"],
+  ["Return & Replacement Policy", "/returns"],
+  ["Refund Policy", "/refunds"],
+  ["Warranty Policy", "/warranty"],
+  ["Fitment Guarantee", "/fitment#guarantee"],
+  ["Privacy Policy", "/privacy"],
+  ["Terms & Conditions", "/terms"],
+  ["SMS Terms", "/sms-terms"],
+  ["Contact & Escalation", "/contact#escalation"],
+  ["Photo Credits", "/credits"],
+];
+
+export default function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) return null;
+
   return (
-    <footer className="border-t border-border bg-card">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary">
-                <span className="text-lg font-bold text-primary-foreground">R</span>
-              </div>
-              <span className="text-xl font-bold tracking-tight text-foreground">
-                RockAutoTec
-              </span>
-            </Link>
-            <p className="mt-4 text-sm text-muted-foreground">
-              Your trusted source for quality auto parts. Over 1 million parts in stock for every make and model.
-            </p>
-            <div className="mt-6 flex gap-4">
-              <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                <span className="sr-only">Facebook</span>
-                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path fillRule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clipRule="evenodd" />
-                </svg>
-              </Link>
-              <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                <span className="sr-only">Twitter</span>
-                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
-                </svg>
-              </Link>
-              <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                <span className="sr-only">YouTube</span>
-                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path fillRule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clipRule="evenodd" />
-                </svg>
-              </Link>
-            </div>
-          </div>
-
-          {/* Links */}
-          <div>
-            <h3 className="text-sm font-semibold text-foreground">Shop</h3>
-            <ul className="mt-4 space-y-3">
-              {footerLinks.shop.map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold text-foreground">Support</h3>
-            <ul className="mt-4 space-y-3">
-              {footerLinks.support.map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold text-foreground">Company</h3>
-            <ul className="mt-4 space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <footer className="border-t border-zinc-200 bg-white text-zinc-600">
+      <div className="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Logo />
+          <p className="mt-4 max-w-sm text-sm leading-relaxed">
+            {BUSINESS.legalName} sources OEM and aftermarket auto parts for mechanics, repair shops, fleets and
+            vehicle owners across the United States. Every order is quoted individually after fitment is checked.
+          </p>
+          <ul className="mt-5 space-y-2 text-sm">
+            <li>
+              <a href={BUSINESS.phoneTel} className="flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide text-brand-700 hover:text-brand-600">
+                <Phone className="h-4 w-4" /> Call support · {BUSINESS.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${BUSINESS.email}`} className="flex items-center gap-2 hover:text-zinc-900">
+                <Mail className="h-4 w-4 text-brand-600" /> {BUSINESS.email}
+              </a>
+            </li>
+          </ul>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
-          <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} RockAutoTec. All rights reserved.
+        <nav aria-label="Parts categories" className="lg:col-span-3">
+          <h2 className="font-display text-sm font-bold uppercase tracking-widest text-zinc-900">Parts Categories</h2>
+          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+            {CATEGORIES.map((c) => (
+              <li key={c}>
+                <Link href={`/category/${CATEGORY_SLUGS[c]}`} className="hover:text-brand-700">{c}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Customer help" className="lg:col-span-2">
+          <h2 className="font-display text-sm font-bold uppercase tracking-widest text-zinc-900">Customer Help</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            {HELP_LINKS.map(([label, href]) => (
+              <li key={label}><Link href={href} className="hover:text-brand-700">{label}</Link></li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Policies" className="lg:col-span-3">
+          <h2 className="font-display text-sm font-bold uppercase tracking-widest text-zinc-900">Policies</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            {POLICY_LINKS.map(([label, href]) => (
+              <li key={label}><Link href={href} className="hover:text-brand-700">{label}</Link></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      <div className="border-t border-zinc-200 bg-surface">
+        <div className="container-site flex flex-col gap-3 py-5 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {BUSINESS.legalName}. All rights reserved.</p>
+          <p className="flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-brand-600" />
+            We never request card numbers by web form, email or text. Payments are processed by our payment provider.
           </p>
-          <div className="flex gap-6">
-            <Link href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-              Terms of Service
-            </Link>
-            <Link href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-              Accessibility
-            </Link>
-          </div>
         </div>
       </div>
     </footer>
-  )
+  );
 }

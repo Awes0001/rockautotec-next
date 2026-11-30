@@ -3,3 +3,7 @@ node_modules
 .next
 next-env.d.ts
 *.tsbuildinfo
+
+# Local snapshots and backups (kept on disk, never committed)
+.checkpoints/
+*.backup-*

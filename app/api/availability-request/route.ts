@@ -1,4 +1,12 @@
 import { NextResponse } from "next/server";
+import { isDatabaseConfigured } from "@/lib/server/db";
+import { createCustomerRequest, smsEmailLine } from "@/lib/server/requests";
+import { NOTIFY, sendEmail } from "@/lib/server/email";
+import { rateLimit } from "@/lib/server/rate-limit";
+import { requestMeta } from "@/lib/server/request";
+import { isHoneypotFilled, rejectUntrustedPost } from "@/lib/server/public-guard";
+import { toE164 } from "@/lib/sms-consent";
+import type { WebOptInResult } from "@/lib/server/customers";
 
 type AvailabilityRequest = {
   firstName: string;
@@ -34,11 +42,20 @@ function isAvailabilityRequest(value: unknown): value is AvailabilityRequest {
 }
 
 export async function POST(request: Request) {
+  // Only our own pages may call this API, and only with JSON.
+  const rejected = rejectUntrustedPost(request);
+  if (rejected) return rejected;
+
   let payload: unknown;
   try {
     payload = await request.json();
   } catch {
     return NextResponse.json({ error: "Please submit a valid request." }, { status: 400 });
+  }
+
+  // Automated submission: answer like a success, but store and send nothing.
+  if (typeof payload === "object" && payload !== null && !Array.isArray(payload) && isHoneypotFilled(payload as Record<string, unknown>)) {
+    return NextResponse.json({ success: true, reference: null });
   }
 
   if (!isAvailabilityRequest(payload)) {
@@ -59,6 +76,10 @@ export async function POST(request: Request) {
     vin: payload.vin.trim().toUpperCase(),
     part: payload.part.trim(),
   };
+
+  // SMS consent is optional and only counts when the box was actually ticked.
+  const raw = payload as Record<string, unknown>;
+  const smsConsent = raw.smsConsent === "yes";
 
   const fieldLimits: [keyof AvailabilityRequest, number][] = [
     ["firstName", 80],
@@ -92,8 +113,47 @@ export async function POST(request: Request) {
     );
   }
 
+  if (smsConsent && !toE164(data.phone)) {
+    return NextResponse.json(
+      { error: "Text message updates need a valid 10-digit US mobile number. Uncheck the SMS box or correct the number." },
+      { status: 400 }
+    );
+  }
+
+  const meta = await requestMeta();
+
+  // Store the request (customer, vehicle, consent) when the database is available.
+  // The email below is still sent if storage fails so no lead is lost.
+  let reference: string | null = null;
+  let sms: WebOptInResult | "none" = "none";
+  if (isDatabaseConfigured()) {
+    try {
+      if (!(await rateLimit(`request:${meta.ip}`, 10, 60 * 60))) {
+        return NextResponse.json(
+          { error: "Too many requests from this connection. Please call 1-844-408-3004." },
+          { status: 429 }
+        );
+      }
+      ({ reference, sms } = await createCustomerRequest(
+        {
+          firstName: data.firstName,
+          lastName: data.lastName,
+          email: data.email,
+          phone: data.phone,
+          vehicle: { year: data.year, make: data.make, model: data.model, vin: data.vin },
+          partRequested: data.part,
+          source: "web:availability-form",
+          smsConsent,
+        },
+        meta
+      ));
+    } catch (err) {
+      console.error("Availability request could not be stored:", err instanceof Error ? err.message : err);
+    }
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  if (!apiKey && !reference) {
     console.error("Availability request email is unavailable: RESEND_API_KEY is not configured.");
     return NextResponse.json(
       { error: "Requests are temporarily unavailable. Please call 1-844-408-3004." },
@@ -103,6 +163,7 @@ export async function POST(request: Request) {
 
   const text = [
     "Part availability request",
+    reference ? `Reference: ${reference}` : "Reference: (not stored — database unavailable)",
     "",
     `Name: ${data.firstName} ${data.lastName}`,
     `Email: ${data.email}`,
@@ -110,39 +171,23 @@ export async function POST(request: Request) {
     `Vehicle: ${data.year} ${data.make} ${data.model}`,
     `VIN: ${data.vin || "Not provided"}`,
     `Requested part: ${data.part}`,
+    "",
+    smsEmailLine(smsConsent, sms, meta.ip),
   ].join("\n");
 
-  let response: Response;
-  try {
-    response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: "RockAutoTec Availability <orders@rockautotec.com>",
-        to: ["support@rockautotec.com"],
-        reply_to: data.email,
-        subject: "Part availability request",
-        text,
-      }),
-    });
-  } catch {
-    console.error("Availability request email delivery failed.");
+  const email = await sendEmail({
+    to: [NOTIFY.sales],
+    replyTo: data.email,
+    subject: reference ? `Part availability request ${reference}` : "Part availability request",
+    text,
+  });
+
+  if (!email.sent && !reference) {
     return NextResponse.json(
       { error: "We couldn't send your request. Please try again or call 1-844-408-3004." },
       { status: 502 }
     );
   }
 
-  if (!response.ok) {
-    console.error("Availability request email provider returned HTTP", response.status);
-    return NextResponse.json(
-      { error: "We couldn't send your request. Please try again or call 1-844-408-3004." },
-      { status: 502 }
-    );
-  }
-
-  return NextResponse.json({ success: true });
+  return NextResponse.json({ success: true, reference });
 }

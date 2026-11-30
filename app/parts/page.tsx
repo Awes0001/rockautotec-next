@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, getProductsByCategory, ALL_PRODUCTS } from "@/lib/catalog";
-import PartIcon from "@/components/part-icon";
+import { CATEGORY_IMAGES } from "@/lib/category-images";
+import PageHero from "@/components/page-hero";
+import PartImage from "@/components/part-image";
+
+export const metadata: Metadata = {
+  title: "All Parts Categories",
+  description: `Browse ${CATEGORIES.length} parts categories RockAutoTec sources — brakes, suspension, engine, cooling, electrical and more. Fitment, price and availability are confirmed in your quote.`,
+  alternates: { canonical: "/parts" },
+};
 
 interface Props {
   searchParams: Promise<{ year?: string; make?: string; model?: string }>;
@@ -10,95 +19,63 @@ interface Props {
 export default async function PartsPage({ searchParams }: Props) {
   const { year, make, model } = await searchParams;
   const hasVehicle = Boolean(year && make && model);
+  const vehicleQs = hasVehicle ? `?${new URLSearchParams({ year: year!, make: make!, model: model! })}` : "";
 
   return (
-    <div className="min-h-screen bg-zinc-950">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-
-        {/* ── Header ────────────────────────────────────────────────────── */}
-        <div className="mb-8">
-          {hasVehicle ? (
-            <>
-              <p className="text-sm text-zinc-500 mb-1.5">Parts for your vehicle</p>
-              <h1 className="text-2xl sm:text-3xl font-bold text-white">
-                {year} {make} {model}
-              </h1>
-              <p className="text-zinc-400 text-sm mt-1.5">
-                Select a category below to find compatible parts
-              </p>
-            </>
-          ) : (
-            <>
-              <h1 className="text-2xl sm:text-3xl font-bold text-white">
-                Shop All Categories
-              </h1>
-              <p className="text-zinc-400 text-sm mt-1.5">
-                Browse our full catalog of {ALL_PRODUCTS.length.toLocaleString()}+ quality auto parts
-              </p>
-            </>
-          )}
-        </div>
-
-        {/* ── Search shortcut ───────────────────────────────────────────── */}
-        <Link
-          href="/search"
-          className="flex items-center gap-3 rounded-xl border border-zinc-700 bg-zinc-900 hover:border-zinc-600 px-4 py-3.5 mb-8 transition-colors group"
-        >
-          <Search className="h-4 w-4 text-zinc-500 group-hover:text-red-400 transition-colors shrink-0" />
-          <span className="text-sm text-zinc-500 group-hover:text-zinc-300 transition-colors">
-            Search for a specific part, brand, SKU, or OEM number…
-          </span>
-          <span className="ml-auto text-xs text-zinc-600 shrink-0">Search →</span>
+    <>
+      <PageHero
+        title={hasVehicle ? `Parts for your ${year} ${make} ${model}` : "All parts categories"}
+        eyebrow="Catalog"
+        description={
+          hasVehicle
+            ? "Choose a category. A specialist confirms which parts fit your vehicle, with price and availability, in your quotation."
+            : `${ALL_PRODUCTS.length.toLocaleString()} sourcing listings across ${CATEGORIES.length} categories. Fitment, price and availability are confirmed for your vehicle in your quotation.`
+        }
+        crumbs={[{ label: "All categories" }]}
+      >
+        <Link href="/search" className="mt-6 flex max-w-xl items-center gap-3 rounded-lg border border-zinc-300 bg-white px-4 py-3 text-sm text-zinc-500 shadow-sm hover:border-zinc-500">
+          <Search className="h-4 w-4 text-brand-600" /> Search by part name, part number or brand…
+          <span className="ml-auto text-xs font-bold uppercase tracking-wide text-brand-700">Search</span>
         </Link>
+      </PageHero>
 
-        {/* ── Category grid ─────────────────────────────────────────────── */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+      <section className="container-site py-10">
+        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {CATEGORIES.map((name) => {
-            const slug = CATEGORY_SLUGS[name];
-            const params = hasVehicle
-              ? `?year=${year}&make=${make}&model=${model}`
-              : "";
-            const href = `/category/${slug}${params}`;
             const count = getProductsByCategory(name).length;
-
+            const types = new Set(getProductsByCategory(name).map((p) => p.partType)).size;
             return (
-              <Link
-                key={name}
-                href={href}
-                className="group relative rounded-xl border border-zinc-800 bg-zinc-900 overflow-hidden hover:border-red-600/50 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-red-950/30"
-              >
-                <PartIcon
-                  category={name}
-                  iconName={CATEGORY_ICON_NAMES[name]}
-                  className="h-24 sm:h-28"
-                  iconClassName="h-9 w-9 group-hover:scale-110 transition-transform duration-200"
-                />
-
-                {/* Label */}
-                <div className="p-3 pr-7">
-                  <p className="text-xs sm:text-sm font-semibold text-white group-hover:text-red-400 transition-colors leading-tight">
-                    {name}
-                  </p>
-                  <p className="text-[11px] text-zinc-500 mt-0.5">{count} parts</p>
-                </div>
-
-                <ChevronRight className="absolute right-2.5 bottom-3.5 h-3.5 w-3.5 text-zinc-700 group-hover:text-red-500 transition-colors" />
-              </Link>
+              <li key={name}>
+                <Link href={`/category/${CATEGORY_SLUGS[name]}${vehicleQs}`} className="panel group flex h-full flex-col overflow-hidden hover:shadow-[0_12px_34px_rgba(15,23,42,0.12)]">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <PartImage
+                      src={CATEGORY_IMAGES[name]}
+                      alt={`${name} parts`}
+                      category={name}
+                      partType={name}
+                      iconName={CATEGORY_ICON_NAMES[name]}
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                      showLabel={false}
+                    />
+                  </div>
+                  <div className="flex flex-1 items-end justify-between gap-2 p-4">
+                    <div>
+                      <p className="font-display text-lg font-bold uppercase leading-tight text-zinc-900 group-hover:text-brand-700">{name}</p>
+                      <p className="mt-0.5 text-xs text-zinc-500">{types} part types · {count} listings</p>
+                    </div>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-brand-600 transition-transform group-hover:translate-x-0.5" />
+                  </div>
+                </Link>
+              </li>
             );
           })}
-        </div>
-
+        </ul>
         {hasVehicle && (
-          <div className="mt-8 pt-6 border-t border-zinc-800">
-            <Link
-              href="/"
-              className="text-sm text-zinc-400 hover:text-white transition-colors"
-            >
-              ← Change Vehicle
-            </Link>
-          </div>
+          <p className="mt-8 text-sm">
+            <Link href="/#find-parts" className="font-semibold text-brand-700 underline">Change vehicle</Link>
+          </p>
         )}
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

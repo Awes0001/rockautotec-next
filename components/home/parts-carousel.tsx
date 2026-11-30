@@ -1,0 +1,62 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import SnapCarousel from "@/components/home/snap-carousel";
+import { CATEGORY_SLUGS, type Category } from "@/lib/catalog";
+import { PART_TYPE_PHOTOS } from "@/lib/part-images";
+import { interleaveBy } from "@/lib/interleave";
+
+/**
+ * Parts showcase — every part type that has an accurate, licensed photo (one photo per part type,
+ * never reused). Part types without one are not shown here; they keep the branded placeholder in the
+ * catalog until supplier images arrive. Categories are interleaved so the slider shows variety.
+ */
+const PARTS = interleaveBy(
+  Object.entries(PART_TYPE_PHOTOS)
+    .filter((e): e is [string, string] => e[1] !== null)
+    .map(([key, src]) => {
+      const [category, partType] = key.split(" > ") as [Category, string];
+      return { category, partType, src };
+    }),
+  (p) => p.category,
+);
+
+export default function PartsCarousel() {
+  return (
+    <SnapCarousel
+      id="parts-showcase"
+      eyebrow={`${PARTS.length} part types · genuine photos`}
+      title={<>Parts we <span className="text-brand-600">source</span></>}
+      ariaLabel={`${PARTS.length} part types`}
+      itemClassName="w-[46%] sm:w-[31%] md:w-[24%] lg:w-[19%] xl:w-[16%]"
+      intervalMs={3400}
+      className="bg-white pb-10 pt-2 sm:pb-12"
+    >
+      {PARTS.map((p, i) => (
+        <Link
+          key={`${p.category}-${p.partType}`}
+          href={`/category/${CATEGORY_SLUGS[p.category]}?type=${encodeURIComponent(p.partType)}`}
+          className="group block h-full overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(15,23,42,0.14)]"
+        >
+          <div className="relative aspect-square overflow-hidden bg-zinc-100">
+            <Image
+              src={p.src}
+              alt={`${p.partType} — representative photo`}
+              fill
+              loading={i < 10 ? "eager" : "lazy"}
+              sizes="(min-width: 1280px) 16vw, (min-width: 1024px) 19vw, (min-width: 768px) 24vw, (min-width: 640px) 31vw, 46vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+          <div className="flex h-[58px] items-center justify-between gap-2 px-3">
+            <span className="min-w-0">
+              <span className="block truncate font-display text-[15px] font-bold uppercase leading-tight text-zinc-900">{p.partType}</span>
+              <span className="block truncate text-[11px] text-zinc-500">{p.category}</span>
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0 text-brand-600 transition-transform group-hover:translate-x-0.5" />
+          </div>
+        </Link>
+      ))}
+    </SnapCarousel>
+  );
+}
