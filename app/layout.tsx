@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 };
 
 const DESCRIPTION =
-  "RockAutoTec sources OEM and aftermarket auto parts for mechanics, repair shops, fleets and vehicle owners across the US. Every part is VIN-checked and quoted individually — call 1-844-408-3004 or request a quote.";
+  "RockAutoTec sources OEM and aftermarket auto parts for mechanics, repair shops, fleets and vehicle owners across the US. Fitment is checked against your VIN or vehicle details and every order is quoted individually.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS.siteUrl),
@@ -61,23 +61,39 @@ export const metadata: Metadata = {
   },
 };
 
+// Organization, not AutoPartsStore: AutoPartsStore is a LocalBusiness (a physical store with a public
+// address and opening hours). RockAutoTec is a remote sourcing business with no public storefront, so
+// only facts shown on the site are stated here: name, legal name, website, phone and email.
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "AutoPartsStore",
-  name: BUSINESS.name,
-  legalName: BUSINESS.legalName,
-  url: BUSINESS.siteUrl,
-  telephone: BUSINESS.phoneE164,
-  email: BUSINESS.email,
-  areaServed: "US",
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: BUSINESS.phoneE164,
-    email: BUSINESS.email,
-    contactType: "sales",
-    areaServed: "US",
-    availableLanguage: "English",
-  },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${BUSINESS.siteUrl}/#organization`,
+      name: BUSINESS.name,
+      legalName: BUSINESS.legalName,
+      url: BUSINESS.siteUrl,
+      telephone: BUSINESS.phoneE164,
+      email: BUSINESS.email,
+      areaServed: { "@type": "Country", name: "United States" },
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: BUSINESS.phoneE164,
+        email: BUSINESS.email,
+        contactType: "sales",
+        areaServed: "US",
+        availableLanguage: "English",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${BUSINESS.siteUrl}/#website`,
+      name: BUSINESS.name,
+      url: BUSINESS.siteUrl,
+      inLanguage: "en-US",
+      publisher: { "@id": `${BUSINESS.siteUrl}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

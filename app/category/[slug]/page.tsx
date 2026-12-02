@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowRight, FileText, Phone } from "lucide-react";
 import { BRANDS, CATEGORY_ICON_NAMES, SLUG_TO_CATEGORY, CATEGORY_SLUGS, getProductsByCategory } from "@/lib/catalog";
 import { CATEGORY_IMAGES } from "@/lib/category-images";
@@ -14,6 +14,9 @@ import { partTypeImage, photosFirst, uniqueImages } from "@/lib/part-images";
 import PartImage from "@/components/part-image";
 import BrandMark from "@/components/brand-mark";
 import ProductQuoteCta from "@/components/product-quote-cta";
+import { CATEGORY_GUIDES, CATEGORY_SEO } from "@/lib/category-content";
+import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
+import { landingForPartType, partTypeHref } from "@/lib/part-type-content";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -27,11 +30,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = SLUG_TO_CATEGORY[(await params).slug];
   if (!category) return { title: "Category not found", robots: { index: false } };
-  const types = Array.from(new Set(getProductsByCategory(category).map((p) => p.partType)));
+  const seo = CATEGORY_SEO[category];
+  const url = `/category/${CATEGORY_SLUGS[category]}`;
+  // Filtered views (?type=, ?brand=, ?page=, vehicle params) all canonicalize to the clean category URL.
   return {
-    title: `${category} Parts — OEM & Aftermarket`,
-    description: `Source ${category.toLowerCase()} parts including ${types.slice(0, 4).join(", ").toLowerCase()} and more. Fitment checked for your vehicle and quoted individually by RockAutoTec.`,
-    alternates: { canonical: `/category/${CATEGORY_SLUGS[category]}` },
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: url },
+    openGraph: { title: `${seo.title} | RockAutoTec`, description: seo.description, url },
   };
 }
 
@@ -41,6 +47,15 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   if (!category) notFound();
   const { type, brand, year = "", make = "", model = "", page: pageParam } = await searchParams;
   const vehicle = year && make && model ? { year, make, model } : undefined;
+
+  // Part types with their own landing page: the ?type= view moves there permanently (308).
+  // Brand and vehicle parameters are kept; ?page= is dropped (the landing page isn't paginated).
+  const landing = landingForPartType(category, type);
+  if (landing) permanentRedirect(partTypeHref(landing, { brand, year, make, model }));
+  const typeHref = (t: string) => {
+    const target = landingForPartType(category, t);
+    return target ? partTypeHref(target, vehicle) : filterHref({ type: t });
+  };
 
   const all = getProductsByCategory(category);
   const types = Array.from(new Set(all.map((p) => p.partType)));
@@ -67,8 +82,15 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       active ? "border-navy-900 bg-navy-900 text-white" : "border-zinc-300 bg-white text-zinc-700 hover:border-navy-900"
     }`;
 
+  const guide = CATEGORY_GUIDES[category];
+  const breadcrumbs = breadcrumbJsonLd([
+    ["All categories", "/parts"],
+    [category, `/category/${slug}`],
+  ]);
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbs) }} />
       <PageHero
         title={`${category} parts`}
         eyebrow={vehicle ? `For your ${year} ${make} ${model}` : "Parts category"}
@@ -92,7 +114,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             <span className="mr-1 text-xs font-bold uppercase tracking-wider text-zinc-500">Part type</span>
             <Link href={filterHref({ type: undefined })} className={chip(!type)}>All</Link>
             {types.map((t) => (
-              <Link key={t} href={filterHref({ type: t })} className={chip(type === t)}>{t}</Link>
+              <Link key={t} href={typeHref(t)} className={chip(type === t)}>{t}</Link>
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -113,7 +135,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
                 const listings = all.filter((p) => p.partType === t);
                 return (
                   <li key={t}>
-                    <Link href={filterHref({ type: t })} className="panel group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-[0_12px_34px_rgba(15,23,42,0.12)]">
+                    <Link href={typeHref(t)} className="panel group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-[0_12px_34px_rgba(15,23,42,0.12)]">
                       <div className="relative aspect-[4/3] overflow-hidden">
                         <PartImage
                           src={partTypeImage(category, t) ?? undefined}
@@ -196,6 +218,40 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           </div>
         )}
       </section>
+
+      {guide && (
+        <section className="border-t border-zinc-200 bg-surface py-12" aria-labelledby="category-guide">
+          <div className="container-site grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)]">
+            <div>
+              <h2 id="category-guide" className="h-display text-3xl text-zinc-900">{guide.heading}</h2>
+              <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-zinc-700">
+                {guide.intro.map((p) => <p key={p}>{p}</p>)}
+                <p>
+                  Not sure what your vehicle has? See our <Link href="/fitment" className="font-semibold text-brand-700 underline">fitment help</Link> page
+                  for where to find your VIN, or read how <Link href="/fleet" className="font-semibold text-brand-700 underline">repair shops and fleets</Link> use
+                  RockAutoTec.
+                </p>
+              </div>
+            </div>
+            <aside className="panel p-5">
+              <h3 className="font-display text-xl font-bold uppercase text-zinc-900">What to send for an accurate quote</h3>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-zinc-700">
+                {guide.quoteDetails.map((d) => <li key={d}>{d}</li>)}
+              </ul>
+              <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-zinc-500">Related categories</h3>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {guide.related.map((c) => (
+                  <li key={c}>
+                    <Link href={`/category/${CATEGORY_SLUGS[c]}`} className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-navy-900">
+                      {c} parts
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
+        </section>
+      )}
     </>
   );
 }

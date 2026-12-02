@@ -10,6 +10,7 @@ import BrandMark from "@/components/brand-mark";
 import Pagination, { PAGE_SIZE, pageFrom } from "@/components/pagination";
 import { interleaveBy } from "@/lib/interleave";
 import { photosFirst, uniqueImages } from "@/lib/part-images";
+import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
 
 type Props = { params: Promise<{ brand: string }>; searchParams: Promise<{ category?: string; page?: string }> };
 
@@ -23,8 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!name) return { title: "Brand not found", robots: { index: false } };
   return {
     title: `${name} Auto Parts`,
-    description: `Source ${name} auto parts through RockAutoTec. Fitment checked for your vehicle and quoted individually — call 1-844-408-3004 or request a quote.`,
+    description: `Request ${name} auto parts through RockAutoTec, an independent parts sourcing company. Fitment, price and availability are confirmed for your vehicle in an individual quote.`,
+    // ?category= and ?page= views canonicalize to the main brand page.
     alternates: { canonical: `/brand/${slug}` },
+    // Brand pages list every catalog part type under every brand, and many of those brand ×
+    // part-type combinations are not supplier-confirmed. Until the owner confirms which brands are
+    // sourced for which parts, keep these pages out of Google's index (still crawlable and usable)
+    // and out of the sitemap. See docs/seo/indexing-strategy.md.
+    robots: { index: false, follow: true },
   };
 }
 
@@ -47,8 +54,11 @@ export default async function BrandPage({ params, searchParams }: Props) {
     return `/brand/${slug}${q ? `?${q}` : ""}`;
   };
 
+  const breadcrumbs = breadcrumbJsonLd([[`${name} parts`, `/brand/${slug}`]]);
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbs) }} />
       <PageHero
         title={`${name} parts`}
         eyebrow="Brand"

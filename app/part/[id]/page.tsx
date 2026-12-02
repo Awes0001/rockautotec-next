@@ -9,6 +9,8 @@ import ProductGallery from "@/components/product-gallery";
 import ListingCard from "@/components/listing-card";
 import BrandMark from "@/components/brand-mark";
 import { photosFirst } from "@/lib/part-images";
+import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
+import { landingForPartType, partTypeHref } from "@/lib/part-type-content";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -28,6 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: `/part/${product.id}` },
     openGraph: { title: product.name, description, url: `/part/${product.id}` },
+    // Sourcing listings are generated from part-type templates × brands, so the ~1,600 pages differ
+    // only by brand name and carry no price, stock, part number or fitment. They stay fully usable
+    // and crawlable (follow) but are kept out of Google's index; the category pages are the
+    // indexable landing pages for each part type. See docs/seo/indexing-strategy.md.
+    robots: { index: false, follow: true },
   };
 }
 
@@ -46,26 +53,31 @@ export default async function PartPage({ params, searchParams }: Props) {
       .filter((p) => (seen.has(p.partType) ? false : (seen.add(p.partType), true))),
   ).slice(0, 4);
   const categorySlug = CATEGORY_SLUGS[product.category];
+  // Listings whose part type has an indexable landing page link up to it (breadcrumb + "See all").
+  const landing = landingForPartType(product.category, product.partType);
+  const landingHref = landing ? partTypeHref(landing, vehicle) : undefined;
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: BUSINESS.siteUrl },
-      { "@type": "ListItem", position: 2, name: product.category, item: `${BUSINESS.siteUrl}/category/${categorySlug}` },
-      { "@type": "ListItem", position: 3, name: product.name, item: `${BUSINESS.siteUrl}/part/${product.id}` },
-    ],
-  };
+  const breadcrumbs = breadcrumbJsonLd([
+    [product.category, `/category/${categorySlug}`],
+    ...(landing ? [[landing.h1, partTypeHref(landing)] as [string, string]] : []),
+    [product.name, `/part/${product.id}`],
+  ]);
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbs) }} />
       <div className="border-b border-zinc-200 bg-surface">
         <nav aria-label="Breadcrumb" className="container-site flex flex-wrap items-center gap-1 py-3 text-xs text-zinc-500">
           <Link href="/" className="hover:text-zinc-900">Home</Link>
           <ChevronRight className="h-3 w-3" />
           <Link href={`/category/${categorySlug}`} className="hover:text-zinc-900">{product.category}</Link>
           <ChevronRight className="h-3 w-3" />
+          {landing && landingHref && (
+            <>
+              <Link href={landingHref} className="hover:text-zinc-900">{landing.h1}</Link>
+              <ChevronRight className="h-3 w-3" />
+            </>
+          )}
           <span className="text-zinc-800" aria-current="page">{product.name}</span>
         </nav>
       </div>
@@ -110,6 +122,11 @@ export default async function PartPage({ params, searchParams }: Props) {
                 <Phone className="h-4 w-4" /> {BUSINESS.phoneDisplay}
               </a>
             </div>
+            {landing && landingHref && (
+              <Link href={landingHref} className="mt-3 inline-block text-sm font-semibold text-brand-700 underline">
+                See all {landing.linkLabel} and what to send for an accurate quote
+              </Link>
+            )}
           </div>
 
           <ul className="mt-6 space-y-3 text-sm text-zinc-700">

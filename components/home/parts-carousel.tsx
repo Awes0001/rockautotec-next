@@ -5,6 +5,7 @@ import SnapCarousel from "@/components/home/snap-carousel";
 import { CATEGORY_SLUGS, type Category } from "@/lib/catalog";
 import { PART_TYPE_PHOTOS } from "@/lib/part-images";
 import { interleaveBy } from "@/lib/interleave";
+import { landingForPartType, partTypeHref } from "@/lib/part-type-content";
 
 /**
  * Parts showcase — every part type that has an accurate, licensed photo (one photo per part type,
@@ -16,7 +17,12 @@ const PARTS = interleaveBy(
     .filter((e): e is [string, string] => e[1] !== null)
     .map(([key, src]) => {
       const [category, partType] = key.split(" > ") as [Category, string];
-      return { category, partType, src };
+      // Part types with an indexable landing page link straight to it; others use the category filter.
+      const landing = landingForPartType(category, partType);
+      const href = landing
+        ? partTypeHref(landing)
+        : `/category/${CATEGORY_SLUGS[category]}?type=${encodeURIComponent(partType)}`;
+      return { category, partType, src, href };
     }),
   (p) => p.category,
 );
@@ -35,7 +41,7 @@ export default function PartsCarousel() {
       {PARTS.map((p, i) => (
         <Link
           key={`${p.category}-${p.partType}`}
-          href={`/category/${CATEGORY_SLUGS[p.category]}?type=${encodeURIComponent(p.partType)}`}
+          href={p.href}
           className="group block h-full overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(15,23,42,0.14)]"
         >
           <div className="relative aspect-square overflow-hidden bg-zinc-100">
