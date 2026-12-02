@@ -1,6 +1,7 @@
 import "server-only";
 import { BUSINESS } from "@/lib/business";
 import { escapeHtml } from "@/lib/validation";
+import { deliverEmail, type EmailResult } from "@/lib/email-delivery";
 
 export interface EmailMessage {
   to: string[];
@@ -11,7 +12,7 @@ export interface EmailMessage {
   html?: string;
 }
 
-export type EmailResult = { sent: true } | { sent: false; reason: string };
+export type { EmailResult };
 
 // An empty EMAIL_FROM (e.g. a blank variable in the hosting dashboard) falls back to the default sender.
 const FROM = process.env.EMAIL_FROM?.trim() || "RockAutoTec <orders@rockautotec.com>";
@@ -23,35 +24,13 @@ export const NOTIFY = {
   shipping: process.env.NOTIFY_SHIPPING_EMAIL || BUSINESS.email,
 };
 
-/** Sends through Resend. Never throws: callers decide whether a failed email matters. */
+/**
+ * Sends through Resend — only from the Vercel Production deployment. Local development, automated
+ * tests and Preview deployments log "Email suppressed" instead (see lib/email-delivery.ts).
+ * Never throws: callers decide whether a failed email matters.
+ */
 export async function sendEmail(message: EmailMessage): Promise<EmailResult> {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.warn(`Email not sent (RESEND_API_KEY missing): ${message.subject}`);
-    return { sent: false, reason: "not_configured" };
-  }
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: FROM,
-        to: message.to,
-        subject: message.subject,
-        text: message.text,
-        ...(message.html ? { html: message.html } : {}),
-        ...(message.replyTo ? { reply_to: message.replyTo } : {}),
-      }),
-    });
-    if (!res.ok) {
-      console.error("Email provider returned HTTP", res.status, "for", message.subject);
-      return { sent: false, reason: `http_${res.status}` };
-    }
-    return { sent: true };
-  } catch {
-    console.error("Email delivery failed for", message.subject);
-    return { sent: false, reason: "network" };
-  }
+  return deliverEmail({ ...message, from: FROM });
 }
 
 /** Minimal branded HTML wrapper. All dynamic values must already be escaped by the caller via `escapeHtml`. */
