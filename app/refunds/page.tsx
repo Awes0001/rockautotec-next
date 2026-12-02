@@ -40,10 +40,11 @@ export default function RefundsPage() {
 
       <h2 id="amount">Refund amounts</h2>
       <ul>
-        <li><strong>Our error</strong> (wrong part, damaged in transit, fitment error, order cancelled by us, lost package): the full amount paid for the affected item(s), including original shipping and tax.</li>
+        <li><strong>Our error</strong> (wrong part, damaged in transit, order cancelled by us, lost package): the full amount paid for the affected item(s), including original shipping and tax.</li>
+        <li><strong>Our fitment error:</strong> handled by sending the correct replacement part under our <Link href="/fitment#guarantee">Fitment Guarantee</Link>. If the correct replacement part can&apos;t be sourced, we give you a full refund for that part.</li>
         <li><strong>Cancellation by you before shipment:</strong> the full amount paid.</li>
         <li><strong>Change-of-mind return:</strong> the part price and applicable tax, less any restocking fee disclosed in your quotation. Original and return shipping are not refunded.</li>
-        <li><strong>Core charges:</strong> refunded separately when the core is returned and accepted.</li>
+        <li><strong>Core charges:</strong> refunded separately, only after the returned core is accepted by the supplier, under the core terms stated in your quotation.</li>
       </ul>
 
       <h2 id="timing">Timing</h2>

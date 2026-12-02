@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowRight, FileText, Phone } from "lucide-react";
-import { BRANDS, CATEGORY_ICON_NAMES, SLUG_TO_CATEGORY, CATEGORY_SLUGS, getProductsByCategory } from "@/lib/catalog";
+import { BRANDS, CATEGORY_ICON_NAMES, SLUG_TO_CATEGORY, CATEGORY_SLUGS, getProductsByCategory, getPartTypesByCategory } from "@/lib/catalog";
 import { CATEGORY_IMAGES } from "@/lib/category-images";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
@@ -57,8 +57,11 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     return target ? partTypeHref(target, vehicle) : filterHref({ type: t });
   };
 
+  // Visible listings are supplier-confirmed brand × part-type combinations only (lib/verified-listings.ts);
+  // part types come from the catalog templates so the category stays browsable without brands.
   const all = getProductsByCategory(category);
-  const types = Array.from(new Set(all.map((p) => p.partType)));
+  const types = getPartTypesByCategory(category);
+  const listedBrands = BRANDS.filter((b) => all.some((p) => p.brand === b));
   const filtered = all.filter((p) => (!type || p.partType === type) && (!brand || p.brand === brand));
   // Without a part-type filter, mix part types (those with a genuine photo first) so each page
   // shows a variety of parts. Each photo appears at most once per page.
@@ -94,7 +97,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       <PageHero
         title={`${category} parts`}
         eyebrow={vehicle ? `For your ${year} ${make} ${model}` : "Parts category"}
-        description={`${types.length} part types from ${new Set(all.map((p) => p.brand)).size} brands. Tell us your vehicle and we confirm the correct part, availability and price in a personal quote.`}
+        description={`${types.length} part types. Tell us your vehicle and we confirm the correct part, brand options, availability and price in a personal quote.`}
         image={CATEGORY_IMAGES[category]}
         crumbs={[{ label: "All categories", href: "/parts" }, { label: category }]}
       >
@@ -117,19 +120,21 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               <Link key={t} href={typeHref(t)} className={chip(type === t)}>{t}</Link>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-xs font-bold uppercase tracking-wider text-zinc-500">Brand</span>
-            <Link href={filterHref({ brand: undefined })} className={chip(!brand)}>All</Link>
-            {BRANDS.map((b) => (
-              <Link key={b} href={filterHref({ brand: b })} className={chip(brand === b)}>{b}</Link>
-            ))}
-          </div>
+          {listedBrands.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-xs font-bold uppercase tracking-wider text-zinc-500">Brand</span>
+              <Link href={filterHref({ brand: undefined })} className={chip(!brand)}>All</Link>
+              {listedBrands.map((b) => (
+                <Link key={b} href={filterHref({ brand: b })} className={chip(brand === b)}>{b}</Link>
+              ))}
+            </div>
+          )}
         </div>
 
         {!type && !brand ? (
           /* Default view: one photo card per part type — every photo appears once, no blank repeats. */
           <>
-            <p className="mt-6 text-sm text-zinc-600">{types.length} part types · {all.length} listings — choose a part type to see the brands we can source.</p>
+            <p className="mt-6 text-sm text-zinc-600">{types.length} part types — choose a part type. Brand options, price and availability are confirmed in your quote.</p>
             <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
               {types.map((t) => {
                 const listings = all.filter((p) => p.partType === t);
@@ -149,7 +154,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
                       <div className="flex flex-1 items-center justify-between gap-2 p-3 sm:p-4">
                         <div>
                           <p className="font-display text-base font-bold uppercase leading-tight text-zinc-900 group-hover:text-brand-700 sm:text-lg">{t}</p>
-                          <p className="mt-0.5 text-xs text-zinc-500">{listings.length} brand listings</p>
+                          <p className="mt-0.5 text-xs text-zinc-500">{listings.length > 0 ? `${listings.length} brand listings` : "Brand options confirmed in your quote"}</p>
                         </div>
                         <ArrowRight className="h-4 w-4 shrink-0 text-brand-600 transition-transform group-hover:translate-x-0.5" />
                       </div>
@@ -177,6 +182,16 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               <p className="mt-2 text-xs text-zinc-500">Photo shows the type of part. The exact brand, part number and fitment are confirmed in your quotation.</p>
             </div>
             <div>
+              {filtered.length === 0 ? (
+                <div className="panel p-6">
+                  <p className="font-semibold text-zinc-900">Brand options are confirmed in your quote.</p>
+                  <p className="mt-1 text-sm text-zinc-600">
+                    Tell us your vehicle and any brand preference, and a specialist confirms which {type.toLowerCase()} our suppliers can provide.
+                  </p>
+                  <Link href={quoteHref({ name: type, year, make, model })} className="btn-red mt-4">Request a quote</Link>
+                </div>
+              ) : (
+              <>
               <p className="text-sm text-zinc-600" aria-live="polite">{filtered.length} {type.toLowerCase()} listings</p>
               <ul className="mt-3 divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-white">
                 {filtered.map((p) => (
@@ -193,6 +208,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
                   </li>
                 ))}
               </ul>
+              </>
+              )}
             </div>
           </div>
         ) : null}
@@ -208,7 +225,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           </div>
         ) : null}
         {brand && !type && parts.length > 0 && <Pagination page={page} total={parts.length} hrefFor={(n) => filterHref({ page: n })} />}
-        {parts.length === 0 && (
+        {brand && !type && parts.length === 0 && (
           <div className="card mt-4 p-8 text-center">
             <p className="font-semibold text-zinc-900">No listings match those filters.</p>
             <p className="mt-1 text-sm text-zinc-600">We can still source it — send us a quote request.</p>

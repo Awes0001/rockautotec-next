@@ -11,11 +11,11 @@ Last reviewed: December 2, 2026. Canonical host: `https://www.rockautotec.com` (
 | Category `/category/[slug]` (16) | Yes | Yes | Main landing pages for part searches such as "brake parts". Six have a fitment guide (brakes, suspension, engine, cooling, electrical, drivetrain/transmission). |
 | Part-type landing pages `/category/[slug]/[type]` (12) | Yes | Yes | Landing pages for part-type searches such as "brake pads" or "front pad". Content lives in `lib/part-type-content.ts`. See "Part-type landing pages" below. |
 | Vehicle make `/make/[make]` (26) | Yes | Yes | Landing pages for "Ford parts" style searches, with model and category links. |
-| Brand `/brand/[brand]` (10) | **No** (`noindex, follow`) | No | Each brand page lists every catalog part type under that brand, and many of those brand × part-type combinations are not supplier-confirmed (for example "Gates Brake Pad Set"). Kept usable for visitors but out of the index until the owner confirms which brands are sourced for which parts; then restrict the catalog and re-index. |
+| Brand `/brand/[brand]` (10) | **No** (`noindex, follow`) | No | No brand × part-type combination is supplier-confirmed yet, so brand pages show no listings (only "Brand options are confirmed in your quote"). Kept out of the index until supplier-confirmed data exists; then add it to `lib/verified-listings.ts` and re-index. |
 | Business pages `/fleet`, `/fitment`, `/about`, `/contact`, `/reviews` | Yes | Yes | Genuine information about how the service works. |
 | Policy pages (shipping, returns, refunds, warranty, SMS terms, privacy, terms) | Yes | Yes | Needed for trust and for merchant and SMS reviews. |
 | `/credits` | Yes | No | Image attributions. Fine to index, but not a search landing page. |
-| Sourcing listings `/part/[id]` (~1,610) | **No** (`noindex, follow`) | No | See below. |
+| Sourcing listings `/part/[id]` (~1,610) | **No** (`noindex, follow`; unverified ones redirect) | No | See below. Every listing is currently unverified, so each URL temporarily (307) redirects to its part-type landing page or category part-type view. |
 | Filtered or paginated views (`?type=`, `?brand=`, `?category=`, `?page=`, vehicle params) | Canonical points to the clean URL | No | Avoids duplicate URLs for the same content. `?type=` for the 12 landing-page part types 308-redirects to the landing page instead. |
 | `/search` | No (`noindex, follow`, and disallowed in robots.txt) | No | Internal search results. |
 | `/admin/*`, `/quote/*`, `/orders`, `/cart`, `/checkout`, `/login`, `/profile`, `/api/*` | No (noindex metadata or `X-Robots-Tag`, and disallowed in robots.txt) | No | Private or transactional pages. |
@@ -25,7 +25,7 @@ Last reviewed: December 2, 2026. Canonical host: `https://www.rockautotec.com` (
 The catalog in `lib/catalog.ts` is generated from 161 part-type templates multiplied by 10 brands, which gives about 1,610 pages. On any two listings of the same part type, only the brand name, listing reference and manufacturer line differ. None of them has a price, stock level, part number or vehicle fitment, by design. Google treats large sets of near-identical template pages as thin or doorway content, and that can drag down how the whole site is assessed.
 
 The listings therefore:
-- stay live and work exactly as before: they're linked from category and brand pages and the quote buttons work;
+- are hidden while their brand × part-type combination is not supplier-confirmed (`lib/verified-listings.ts`, currently empty): they're not shown on category, brand or search pages, and their URLs temporarily (307) redirect to the part type. A verified listing is shown and works as before;
 - are `noindex, follow`, so Google still follows their links to categories, brands and policies;
 - were removed from the sitemap. Previously they made up 1,610 of the sitemap's 1,677 URLs; the sitemap now has 68: 14 business and policy pages, 16 categories, 26 vehicle makes and 12 part-type landing pages.
 
@@ -60,8 +60,8 @@ Twelve indexable pages answer part-type searches that the noindexed listings use
 - **Redirects:** `/category/[slug]?type=<part type>` 308-redirects to the landing page (case-insensitive), keeping `brand`, `year`, `make` and `model` and dropping `page`. Other part types keep the filter view. Slugs are permanent; renaming one later needs another redirect.
 - **Links:** category part-type cards and chips, the homepage parts carousel, and the breadcrumb and "See all …" link on the matching listing pages all point to the landing pages. Each landing page links to its category, `/fitment` and two or three related landing pages.
 - **Sitemap:** 68 URLs in total, including these 12 (brand pages are excluded, see the table above).
-- **Before publishing:** the copy should be reviewed by someone with hands-on repair experience.
-- **Owner to confirm:** the alternator and starter pages say "ask us whether a core return applies". Confirm this matches how core returns will be handled.
+- **Pending mechanic review:** all 12 pages have `reviewStatus: "pending-mechanic-review"`. Nothing on the site claims the content is technically verified; change the status only after someone with hands-on repair experience has signed it off.
+- **Core returns:** the alternator and starter pages say the core charge, return deadline, return shipping and condition are stated in each quote, and the charge is refunded only after the supplier accepts the core.
 
 ### Structured data
 
@@ -85,12 +85,12 @@ The whole public site (`app/`, `components/`, `lib/`) was searched for in-stock,
 | My Garage (`components/my-garage.tsx`) | "Save multiple vehicles for instant fitment checks across the site." | "Save your vehicles on this device so their details are handy when you request a quote." | The saved vehicle is stored only in the browser and isn't used anywhere else on the site. No fitment check happens. |
 | My Garage, empty state | "Add one to get fitment confirmation on every part page." | "Add one to keep its year, make, model and engine to hand. A specialist confirms fitment in your quote." | Same reason. |
 
-**Needs an owner decision (not changed):**
+**Owner decisions applied (December 2026):**
 
-1. **Brand × part-type combinations in the catalog.** Every part type is listed under all 10 brands, which produces listings such as "NGK Brake Pad Set", "Monroe Alternator" or "Motorcraft" parts for non-Ford vehicles. Several of these brands don't make those products. Each page includes a disclaimer, but the listing title itself is an unsupported claim. **Proposed fix:** restrict each brand to the product lines it actually makes, or that you actually source from it. This needs your supplier list, so it hasn't been changed. Until then the listing pages and the brand pages are noindex, which limits search exposure but not on-site visibility.
-2. **"Fitment Guarantee"** (`/fitment#guarantee`, linked from the footer, returns and terms). It's a defined policy with terms, but `docs/owner-confirmations.md` lists guarantee wording among the claims needing confirmation. Confirm that the stated process (prepaid return label, no restocking fee for a wrong-fit part when the details supplied were correct) is how you'll actually handle it.
-3. **"Genuine OEM parts" card on the homepage** (`components/home/oem-aftermarket.tsx`). The supporting text is accurate ("quote the OEM part where our suppliers can provide it"), but the heading could read as an inventory claim. Possible alternative: **"OEM parts on request"**.
-4. **Policy timings** (1–3 business-day processing, 2–7 day transit, and so on). These are already listed as unconfirmed in `docs/owner-confirmations.md`.
+1. **Brand × part-type combinations.** All unverified combinations are hidden (none are supplier-confirmed yet). Brand pages stay noindex. Add confirmed combinations to `lib/verified-listings.ts` only from supplier data.
+2. **Fitment Guarantee.** Our fitment error: correct replacement part plus prepaid return label, no restocking fee; if the replacement can't be sourced, a refund for the part only. Reported within 7 calendar days after delivery. Customer's own wrong details or wrong order: standard return policy and any applicable restocking fee.
+3. **OEM wording.** Homepage heading changed to "OEM parts on request".
+4. **Shipping timings.** No general processing or transit estimate is published (no supplier dispatch records support one); each quotation states its own timeline. YunExpress removed from the carrier list. Customer reporting deadlines are in calendar days.
 
 ## Other findings
 

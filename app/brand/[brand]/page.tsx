@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: `Request ${name} auto parts through RockAutoTec, an independent parts sourcing company. Fitment, price and availability are confirmed for your vehicle in an individual quote.`,
     // ?category= and ?page= views canonicalize to the main brand page.
     alternates: { canonical: `/brand/${slug}` },
-    // Brand pages list every catalog part type under every brand, and many of those brand ×
-    // part-type combinations are not supplier-confirmed. Until the owner confirms which brands are
+    // Brand × part-type combinations are not supplier-confirmed yet (no listings are shown until
+    // they are, see lib/verified-listings.ts). Until the owner confirms which brands are
     // sourced for which parts, keep these pages out of Google's index (still crawlable and usable)
     // and out of the sitemap. See docs/seo/indexing-strategy.md.
     robots: { index: false, follow: true },
@@ -62,7 +62,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
       <PageHero
         title={`${name} parts`}
         eyebrow="Brand"
-        description={`${all.length} ${name} listings across ${categories.length} categories. ${name} is a trademark of ${MANUFACTURER_NAMES[name]}; RockAutoTec is an independent sourcing company and is not affiliated with the manufacturer.`}
+        description={`${all.length > 0 ? `${all.length} supplier-confirmed ${name} listings across ${categories.length} categories. ` : `Which ${name} parts we can source is confirmed in your quote. `}${name} is a trademark of ${MANUFACTURER_NAMES[name]}; RockAutoTec is an independent sourcing company and is not affiliated with the manufacturer.`}
         crumbs={[{ label: "Brands" }, { label: name }]}
       >
         <div className="mt-5"><BrandMark name={name} size="lg" /></div>
@@ -71,6 +71,17 @@ export default async function BrandPage({ params, searchParams }: Props) {
         </Link>
       </PageHero>
       <section className="container-site py-10">
+        {/* Only supplier-confirmed listings are shown (lib/verified-listings.ts). */}
+        {all.length === 0 ? (
+          <div className="panel p-6">
+            <p className="font-semibold text-zinc-900">Brand options are confirmed in your quote.</p>
+            <p className="mt-1 text-sm text-zinc-600">
+              Tell us your vehicle and the part you need, and a specialist confirms whether a {name} option is available from our suppliers.
+            </p>
+            <Link href={quoteHref({ name: `${name} part` })} className="btn-red mt-4">Request a quote</Link>
+          </div>
+        ) : (
+        <>
         <div className="flex flex-wrap gap-2">
           {[undefined, ...categories].map((c) => (
             <Link
@@ -88,6 +99,8 @@ export default async function BrandPage({ params, searchParams }: Props) {
           {pageParts.map((p) => <ListingCard key={p.id} part={p} />)}
         </div>
         <Pagination page={page} total={parts.length} hrefFor={hrefFor} />
+        </>
+        )}
       </section>
     </>
   );

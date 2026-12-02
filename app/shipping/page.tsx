@@ -42,16 +42,17 @@ export default function ShippingPage() {
 
       <h2 id="processing">Processing time</h2>
       <p>
-        Processing starts only after your payment has been verified and your order is confirmed by email. Most orders
-        are handed to the carrier within <strong>{POLICY.processingDays}</strong>. Special-order, dealer-only,
-        oversized and made-to-order parts can take longer; when that applies, the expected processing time is stated
-        in your quotation before you accept it. Business days are Monday to Friday, excluding US federal holidays.
+        Processing starts only after your payment has been verified and your order is confirmed by email. Dispatch
+        times depend on the part and the supplier that holds it, so <strong>your quotation states the expected
+        processing time for your order</strong> before you accept it. Special-order, dealer-only, oversized and
+        made-to-order parts usually take longer. Business days are Monday to Friday, excluding US federal holidays.
       </p>
 
       <h2 id="transit">Carriers &amp; transit time</h2>
       <p>
-        Orders ship with carriers such as {POLICY.carriers.join(", ")} or freight carriers for large items. Once dispatched,
-        typical ground transit within the contiguous United States is <strong>{POLICY.transitEstimate}</strong>.
+        Orders ship with carriers such as {POLICY.carriers.join(", ")} or freight carriers for large items. Transit time
+        depends on the shipping origin, destination and service, so <strong>your quotation states the estimated
+        delivery timeline</strong> for your order.
       </p>
       <p>
         <strong>Delivery dates are estimates, not guarantees.</strong> After a package leaves the supplier, the
@@ -100,8 +101,8 @@ export default function ShippingPage() {
       <h2 id="damaged">Damaged, missing or wrong items</h2>
       <p>
         Please inspect your delivery promptly. If the box is visibly damaged, note it with the driver where possible
-        and keep all packaging. Report damaged, missing or incorrect items within <strong>{POLICY.reportIssueDays} days
-        of delivery</strong> with photos of the part, labels and packaging. We will arrange a replacement or refund at no
+        and keep all packaging. Report damaged, missing or incorrect items within <strong>{POLICY.reportIssueDays} calendar days
+        after delivery</strong> with photos of the part, labels and packaging. We will arrange a replacement or refund at no
         cost to you for items damaged in transit or sent in error. Full procedures are in our{" "}
         <Link href="/returns">Return &amp; Replacement Policy</Link>. Reporting later does not remove any rights you have
         by law, but prompt reports make carrier and supplier claims possible.

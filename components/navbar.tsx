@@ -7,9 +7,10 @@ import {
   Search, Phone, Menu, X, ChevronDown, ChevronRight,
   Package, Building2, Car, Tag, Mail, Home, LayoutGrid, Info, Wrench,
 } from "lucide-react";
-import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, BRANDS, brandSlug } from "@/lib/catalog";
+import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, BRANDS, brandSlug, type Category } from "@/lib/catalog";
 import { MAKES } from "@/lib/makes";
-import { searchProducts } from "@/lib/search";
+import { searchPartTypes, searchProducts } from "@/lib/search";
+import { landingForPartType, partTypeHref } from "@/lib/part-type-content";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
 import PartIcon from "@/components/part-icon";
@@ -55,7 +56,29 @@ export default function Navbar() {
   // sits (it is lower while the homepage review bar above it is still on screen).
   const [drawerTop, setDrawerTop] = useState<number | null>(null);
 
-  const suggestions = searchQ.trim().length >= 2 ? searchProducts(searchQ).slice(0, 6).map((r) => r.product) : [];
+  // Supplier-confirmed listings first (none until verified), then brand-free part types.
+  const suggestions: { key: string; href: string; title: string; subtitle: string; category: Category }[] =
+    searchQ.trim().length >= 2
+      ? [
+          ...searchProducts(searchQ).map(({ product: p }) => ({
+            key: `p-${p.id}`,
+            href: `/part/${p.id}`,
+            title: p.name,
+            subtitle: `${p.brand} · ${p.partType}`,
+            category: p.category,
+          })),
+          ...searchPartTypes(searchQ).map(({ category, partType }) => {
+            const landing = landingForPartType(category, partType);
+            return {
+              key: `t-${category}-${partType}`,
+              href: landing ? partTypeHref(landing) : `/category/${CATEGORY_SLUGS[category]}?type=${encodeURIComponent(partType)}`,
+              title: partType,
+              subtitle: `${category} · brand options confirmed in your quote`,
+              category,
+            };
+          }),
+        ].slice(0, 6)
+      : [];
 
   const openPanel = useCallback((p: MegaPanel) => {
     if (megaTimer.current) clearTimeout(megaTimer.current);
@@ -152,20 +175,20 @@ export default function Navbar() {
     <div className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-md border border-zinc-200 bg-white shadow-xl">
       {suggestions.length > 0 ? (
         <>
-          {suggestions.map((part) => (
+          {suggestions.map((s) => (
             <Link
-              key={part.id}
-              href={`/part/${part.id}`}
+              key={s.key}
+              href={s.href}
               onClick={() => {
                 setSearchOpen(false);
                 setSearchQ("");
               }}
               className="flex items-center gap-3 px-4 py-2.5 hover:bg-zinc-50"
             >
-              <PartIcon category={part.category} iconName={CATEGORY_ICON_NAMES[part.category]} className="h-8 w-8 shrink-0 rounded" iconClassName="h-4 w-4" />
+              <PartIcon category={s.category} iconName={CATEGORY_ICON_NAMES[s.category]} className="h-8 w-8 shrink-0 rounded" iconClassName="h-4 w-4" />
               <span className="min-w-0">
-                <span className="block truncate text-sm font-medium text-zinc-900">{part.name}</span>
-                <span className="block text-xs text-zinc-500">{part.brand} · {part.partType}</span>
+                <span className="block truncate text-sm font-medium text-zinc-900">{s.title}</span>
+                <span className="block text-xs text-zinc-500">{s.subtitle}</span>
               </span>
             </Link>
           ))}

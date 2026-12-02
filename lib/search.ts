@@ -5,7 +5,37 @@
  * handled by the quote request flow instead.
  */
 
-import { ALL_PRODUCTS, type Product } from "./catalog";
+import { CATEGORIES, LISTED_PRODUCTS, getPartTypesByCategory, type Category, type Product } from "./catalog";
+
+export interface PartTypeResult {
+  category: Category;
+  partType: string;
+  score: number;
+}
+
+/**
+ * Brand-independent search over part types ("brake pads", "alternator", "cooling").
+ * Used while brand listings are hidden pending supplier confirmation.
+ */
+export function searchPartTypes(query: string): PartTypeResult[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const singular = (s: string) => s.replace(/s$/, "");
+  const words = q.split(/\s+/).filter(Boolean);
+  const results: PartTypeResult[] = [];
+  for (const category of CATEGORIES) {
+    const cat = category.toLowerCase();
+    for (const partType of getPartTypesByCategory(category)) {
+      const type = partType.toLowerCase();
+      let score = 0;
+      if (type === q || singular(type) === singular(q)) score = 100;
+      else if (type.includes(q)) score = 80;
+      else if (words.every((w) => `${type} ${cat}`.includes(singular(w)))) score = 60;
+      if (score > 0) results.push({ category, partType, score });
+    }
+  }
+  return results.sort((a, b) => b.score - a.score || a.partType.localeCompare(b.partType));
+}
 
 export interface SearchResult {
   product: Product;
@@ -20,7 +50,8 @@ export function searchProducts(query: string): SearchResult[] {
   const words = q.split(/\s+/).filter(Boolean);
 
   const results: SearchResult[] = [];
-  for (const product of ALL_PRODUCTS) {
+  // Only supplier-confirmed listings are searchable (see lib/verified-listings.ts).
+  for (const product of LISTED_PRODUCTS) {
     const sku = product.sku.toLowerCase();
     const name = product.name.toLowerCase();
     const brand = product.brand.toLowerCase();

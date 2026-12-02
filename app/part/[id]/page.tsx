@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ChevronRight, ClipboardCheck, FileText, Phone, ScanLine, ShieldCheck, Truck } from "lucide-react";
-import { CATEGORY_ICON_NAMES, CATEGORY_SLUGS, brandSlug, getProductById, getProductsByCategory } from "@/lib/catalog";
+import { CATEGORY_ICON_NAMES, CATEGORY_SLUGS, brandSlug, getProductById, getProductsByCategory, isListingVerified, type Product } from "@/lib/catalog";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
 import ProductGallery from "@/components/product-gallery";
@@ -19,6 +19,19 @@ type Props = {
 
 function findProduct(id: string) {
   return /^\d+$/.test(id) ? getProductById(Number(id)) : undefined;
+}
+
+/**
+ * Where an unverified listing's URL goes: its part-type landing page, or the category's part-type
+ * view. Vehicle parameters are kept. This is a temporary (307) redirect so the listing can return
+ * once its brand × part-type combination is supplier-confirmed (lib/verified-listings.ts).
+ */
+function partTypeDestination(product: Product, vehicle: { year?: string; make?: string; model?: string }): string {
+  const landing = landingForPartType(product.category, product.partType);
+  if (landing) return partTypeHref(landing, vehicle);
+  const qs = new URLSearchParams({ type: product.partType });
+  for (const [k, v] of Object.entries(vehicle)) if (v) qs.set(k, v);
+  return `/category/${CATEGORY_SLUGS[product.category]}?${qs}`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -42,6 +55,7 @@ export default async function PartPage({ params, searchParams }: Props) {
   const product = findProduct((await params).id);
   if (!product) notFound();
   const { year = "", make = "", model = "" } = await searchParams;
+  if (!isListingVerified(product)) redirect(partTypeDestination(product, { year, make, model }));
   const vehicle = year && make && model ? { year, make, model } : undefined;
   // Related: other part types in the same category (one each — so no photo repeats), same brand
   // first where available, part types with a genuine photo before those without.

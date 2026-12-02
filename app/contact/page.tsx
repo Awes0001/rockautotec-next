@@ -32,7 +32,7 @@ const FAQS = [
   { q: "How do I get a price?", a: "Call us or send a quote request with the part and your vehicle details (VIN recommended). A specialist confirms fitment and availability and sends you an itemized quotation." },
   { q: "How do I pay?", a: "After you accept your quotation, our team contacts you to take payment through our payment provider. We never ask for card numbers by email, text or web form." },
   { q: "How do I track my order?", a: "Use the Order Status page with your order number and email. We also email tracking details when your order ships." },
-  { q: "What is your return window?", a: `Change-of-mind returns need an RMA within ${POLICY.returnWindowDays} days of delivery; wrong or damaged parts should be reported within ${POLICY.reportIssueDays} days. Full details, including non-returnable parts and any disclosed restocking fee, are in our Return & Replacement Policy.` },
+  { q: "What is your return window?", a: `Change-of-mind returns need an RMA within ${POLICY.returnWindowDays} days of delivery; wrong or damaged parts should be reported within ${POLICY.reportIssueDays} calendar days after delivery. Full details, including non-returnable parts and any disclosed restocking fee, are in our Return & Replacement Policy.` },
 ];
 
 export default function ContactPage() {

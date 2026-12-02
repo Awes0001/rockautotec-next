@@ -11,6 +11,8 @@ import type { Category } from "./catalog";
  *   type. While it is empty, the page shows "Brand options are confirmed in your quote." and no
  *   brand listings.
  * - Slugs are permanent: ?type= views on category pages 308-redirect to them.
+ * - All 12 pages are PENDING MECHANIC REVIEW (`reviewStatus`). Do not claim the content is
+ *   technically verified anywhere until a reviewer has signed it off.
  *
  * Pure module (no "@/" imports) so the unit tests can load it directly.
  */
@@ -43,6 +45,11 @@ export interface PartTypePage {
   related: string[];
   /** Owner-confirmed brands only. Empty until confirmed. */
   confirmedBrands: string[];
+  /**
+   * Technical review status of the copy. Internal only — never shown as a claim on the page.
+   * Change to "mechanic-reviewed" only after someone with hands-on repair experience has checked it.
+   */
+  reviewStatus: "pending-mechanic-review" | "mechanic-reviewed";
 }
 
 export const PART_TYPE_PAGES: PartTypePage[] = [
@@ -87,6 +94,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     linkLabel: "brake pads",
     related: ["brake-rotors", "brake-calipers"],
     confirmedBrands: [],
+    reviewStatus: "pending-mechanic-review",
   },
   {
     slug: "brake-rotors",
@@ -128,6 +136,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     linkLabel: "brake rotors",
     related: ["brake-pads", "brake-calipers", "wheel-bearings"],
     confirmedBrands: [],
+    reviewStatus: "pending-mechanic-review",
   },
   {
     slug: "brake-calipers",
@@ -169,6 +178,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     linkLabel: "brake calipers",
     related: ["brake-pads", "brake-rotors"],
     confirmedBrands: [],
+    reviewStatus: "pending-mechanic-review",
   },
   {
     slug: "shocks",
@@ -210,6 +220,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     linkLabel: "shock absorbers",
     related: ["struts", "control-arms"],
     confirmedBrands: [],
+    reviewStatus: "pending-mechanic-review",
   },
   {
     slug: "struts",
@@ -252,6 +263,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     linkLabel: "struts",
     related: ["shocks", "control-arms", "ball-joints"],
     confirmedBrands: [],
+    reviewStatus: "pending-mechanic-review",
   },
   {
     slug: "control-arms",
@@ -293,6 +305,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     linkLabel: "control arms",
     related: ["ball-joints", "struts", "shocks"],
     confirmedBrands: [],
+    reviewStatus: "pending-mechanic-review",
   },
   {
     slug: "ball-joints",
@@ -334,6 +347,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     linkLabel: "ball joints",
     related: ["control-arms", "struts", "wheel-bearings"],
     confirmedBrands: [],
+    reviewStatus: "pending-mechanic-review",
   },
   {
     slug: "wheel-bearings",
@@ -375,6 +389,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     linkLabel: "wheel bearings and hubs",
     related: ["ball-joints", "brake-rotors"],
     confirmedBrands: [],
+    reviewStatus: "pending-mechanic-review",
   },
   {
     slug: "alternators",
@@ -397,7 +412,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
       {
         heading: "Remanufactured units",
         paragraphs: [
-          "A remanufactured alternator is a used unit that has been taken apart, cleaned, and rebuilt with new wear parts — typically bearings and brushes, and often the voltage regulator — then tested. Suppliers often ask for the old unit back (a core return). Ask us whether a core return applies when you request a quote.",
+          "A remanufactured alternator is a used unit that has been taken apart, cleaned, and rebuilt with new wear parts — typically bearings and brushes, and often the voltage regulator — then tested. Many remanufactured alternators carry a refundable core charge. If one applies, your quote states the charge, the deadline for returning your old alternator, who pays to ship it back and the condition it must be in. The core charge is refunded only after the supplier accepts the returned unit.",
         ],
       },
       {
@@ -416,6 +431,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     linkLabel: "alternators",
     related: ["starters", "thermostats"],
     confirmedBrands: [],
+    reviewStatus: "pending-mechanic-review",
   },
   {
     slug: "starters",
@@ -443,7 +459,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
       {
         heading: "Remanufactured starters",
         paragraphs: [
-          "Remanufactured starters are rebuilt from used units with new wear parts such as brushes, bushings and solenoid contacts, then tested. Suppliers often ask for the old starter back as a core return; ask us whether one applies when you request a quote.",
+          "Remanufactured starters are rebuilt from used units with new wear parts such as brushes, bushings and solenoid contacts, then tested. A refundable core charge often applies to these starters. When it does, the quote sets out the charge, how long you have to send the old starter back, who covers return shipping and what condition it needs to be in. We refund the core charge only once the supplier has accepted the old starter.",
         ],
       },
       {
@@ -462,6 +478,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     linkLabel: "starter motors",
     related: ["alternators"],
     confirmedBrands: [],
+    reviewStatus: "pending-mechanic-review",
   },
   {
     slug: "radiators",
@@ -503,6 +520,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     linkLabel: "radiators",
     related: ["thermostats"],
     confirmedBrands: [],
+    reviewStatus: "pending-mechanic-review",
   },
   {
     slug: "thermostats",
@@ -544,6 +562,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     linkLabel: "thermostats",
     related: ["radiators", "alternators"],
     confirmedBrands: [],
+    reviewStatus: "pending-mechanic-review",
   },
 ];
 

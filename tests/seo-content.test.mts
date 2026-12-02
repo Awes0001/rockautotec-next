@@ -104,3 +104,23 @@ test("part-type pages: no unverified brand listings and no invented facts", () =
     assert.doesNotMatch(text, banned, `${p.slug}: contains a price, stock, shipping, guarantee, mileage or part-number claim`);
   }
 });
+
+test("part-type pages: all pending mechanic review, with no claim of technical verification", () => {
+  const claim = /\b(mechanic[- ]reviewed|reviewed by|verified by|ase[- ]certified|certified mechanic|expert[- ]reviewed|technically verified)\b/i;
+  for (const p of PART_TYPE_PAGES) {
+    assert.equal(p.reviewStatus, "pending-mechanic-review", `${p.slug}: must stay pending until a reviewer signs off`);
+    const text = [p.title, p.description, p.lede, ...p.sections.flatMap((s) => [s.heading, ...s.paragraphs]), ...p.quoteDetails].join(" ");
+    assert.doesNotMatch(text, claim, `${p.slug}: claims a technical review`);
+  }
+});
+
+test("part-type pages: core returns are quote-specific, refunded only after supplier acceptance", () => {
+  for (const slug of ["alternators", "starters"]) {
+    const page = PART_TYPE_PAGES.find((p) => p.slug === slug)!;
+    const text = page.sections.flatMap((s) => s.paragraphs).join(" ");
+    assert.match(text, /core charge/i, `${slug}: mentions the core charge`);
+    assert.match(text, /quote/i, `${slug}: core terms come from the quote`);
+    assert.match(text, /only (after|once) the supplier/i, `${slug}: refund only after supplier acceptance`);
+    assert.doesNotMatch(text, /\b\d+[- ]days?\b|prepaid/i, `${slug}: no universal core deadline or prepaid label`);
+  }
+});
