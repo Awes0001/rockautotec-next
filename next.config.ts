@@ -31,8 +31,23 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    // Serve one canonical host so search engines don't index duplicate copies of every page.
+    // Old pages from the previous site that Google still requests (Search Console "Not found").
+    // Exact paths only, listed before the host rule so apex and www both reach the page in one hop.
+    const legacyPages: [string, string][] = [
+      ["/index.html", "/"],
+      ["/aboutus.html", "/about"],
+      ["/terms&conditions.html", "/terms"],
+      ["/terms%26conditions.html", "/terms"], // same page with the "&" percent-encoded
+      ["/privacypolicy.html", "/privacy"],
+      ["/shippingpolicy.html", "/shipping"],
+    ];
     return [
+      ...legacyPages.map(([source, destination]) => ({
+        source,
+        destination: `https://www.rockautotec.com${destination}`,
+        permanent: true,
+      })),
+      // Serve one canonical host so search engines don't index duplicate copies of every page.
       {
         source: "/:path*",
         has: [{ type: "host", value: "rockautotec.com" }],
