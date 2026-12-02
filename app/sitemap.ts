@@ -1,56 +1,52 @@
 import type { MetadataRoute } from "next";
-import { ALL_PRODUCTS, CATEGORIES, CATEGORY_SLUGS as CATALOG_CATEGORY_SLUGS, BRAND_SLUGS } from "@/lib/catalog";
+import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog";
 import { MAKE_SLUGS } from "@/lib/makes";
-import { BUSINESS } from "@/lib/business";
+import { absoluteUrl } from "@/lib/seo";
+import { PART_TYPE_PAGES, partTypeHref } from "@/lib/part-type-content";
 
-const BASE_URL = BUSINESS.siteUrl;
-
-const CATEGORY_SLUGS = CATEGORIES.map((cat) => CATALOG_CATEGORY_SLUGS[cat]);
-
-const STATIC_PAGES: MetadataRoute.Sitemap = [
-  { url: BASE_URL,              changeFrequency: "daily",   priority: 1.0 },
-  { url: `${BASE_URL}/parts`,   changeFrequency: "weekly",  priority: 0.9 },
-  // Business pages
-  { url: `${BASE_URL}/about`,    changeFrequency: "monthly", priority: 0.6 },
-  { url: `${BASE_URL}/contact`,  changeFrequency: "monthly", priority: 0.6 },
-  { url: `${BASE_URL}/fleet`,    changeFrequency: "monthly", priority: 0.7 },
-  { url: `${BASE_URL}/fitment`,  changeFrequency: "monthly", priority: 0.7 },
-  // Policy pages
-  { url: `${BASE_URL}/shipping`, changeFrequency: "monthly", priority: 0.5 },
-  { url: `${BASE_URL}/returns`,  changeFrequency: "monthly", priority: 0.5 },
-  { url: `${BASE_URL}/refunds`,  changeFrequency: "monthly", priority: 0.5 },
-  { url: `${BASE_URL}/sms-terms`, changeFrequency: "monthly", priority: 0.4 },
-  { url: `${BASE_URL}/warranty`, changeFrequency: "monthly", priority: 0.5 },
-  { url: `${BASE_URL}/privacy`,  changeFrequency: "yearly",  priority: 0.3 },
-  { url: `${BASE_URL}/terms`,    changeFrequency: "yearly",  priority: 0.3 },
-  { url: `${BASE_URL}/reviews`,  changeFrequency: "weekly",  priority: 0.5 },
-  { url: `${BASE_URL}/credits`,  changeFrequency: "yearly",  priority: 0.2 },
+/**
+ * Sitemap of the pages we want Google to index — see docs/seo/indexing-strategy.md.
+ *
+ * Included: home, catalog hub, category and vehicle make landing pages, the 12 part-type landing
+ * pages (lib/part-type-content.ts), and the business and policy pages customers rely on.
+ *
+ * Deliberately excluded:
+ * - /brand/[brand] pages, which are `noindex, follow` until the owner confirms which brands are
+ *   sourced for which part types (they currently list every part type under every brand).
+ * - /part/[id] sourcing listings (~1,600 template pages that differ only by brand name). They are
+ *   `noindex, follow`, still linked from category and brand pages, and fully usable by visitors.
+ * - Filtered/paginated views (?type=, ?brand=, ?page=, vehicle params) — they canonicalize to the clean URL;
+ *   ?type= views for the 12 landing-page part types 308-redirect to the landing page.
+ * - /credits (image attributions; indexable, but not a search landing page).
+ * - Private and transactional routes (/admin, /quote, /orders, /cart, /checkout, /login, /search),
+ *   which are noindex and/or disallowed in robots.txt.
+ *
+ * Google ignores <priority> and <changefreq>, and <lastmod> is omitted because the pages don't
+ * track a reliable modification date (a wrong lastmod is worse than none).
+ */
+const STATIC_PATHS = [
+  "/",
+  "/parts",
+  "/fleet",
+  "/fitment",
+  "/about",
+  "/contact",
+  "/reviews",
+  "/shipping",
+  "/returns",
+  "/refunds",
+  "/warranty",
+  "/sms-terms",
+  "/privacy",
+  "/terms",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const categoryPages: MetadataRoute.Sitemap = CATEGORY_SLUGS.map((slug) => ({
-    url: `${BASE_URL}/category/${slug}`,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
-
-  const makePages: MetadataRoute.Sitemap = MAKE_SLUGS.map((slug) => ({
-    url: `${BASE_URL}/make/${slug}`,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
-  const brandPages: MetadataRoute.Sitemap = BRAND_SLUGS.map((slug) => ({
-    url: `${BASE_URL}/brand/${slug}`,
-    changeFrequency: "weekly",
-    priority: 0.75,
-  }));
-
-  const partPages: MetadataRoute.Sitemap = ALL_PRODUCTS.map((p) => ({
-    url: `${BASE_URL}/part/${p.id}`,
-    changeFrequency: "monthly",
-    priority: 0.5,
-  }));
-
-  return [...STATIC_PAGES, ...categoryPages, ...makePages, ...brandPages, ...partPages];
+  const paths = [
+    ...STATIC_PATHS,
+    ...CATEGORIES.map((cat) => `/category/${CATEGORY_SLUGS[cat]}`),
+    ...MAKE_SLUGS.map((slug) => `/make/${slug}`),
+    ...PART_TYPE_PAGES.map((page) => partTypeHref(page)),
+  ];
+  return paths.map((path) => ({ url: absoluteUrl(path) }));
 }

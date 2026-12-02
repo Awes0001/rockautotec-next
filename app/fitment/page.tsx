@@ -3,6 +3,7 @@ import Link from "next/link";
 import PolicyPage from "@/components/policy-page";
 import { GarageManager } from "@/components/my-garage";
 import { BUSINESS } from "@/lib/business";
+import { POLICY } from "@/lib/policy";
 import { quoteHref } from "@/lib/quote";
 
 export const metadata: Metadata = {
@@ -31,8 +32,9 @@ export default function FitmentPage() {
       <p>
         Many parts vary within the same model year by trim, engine, drivetrain, production date or factory options.
         Before quoting, a RockAutoTec specialist checks the part against the vehicle details you give us — ideally
-        your 17-character VIN — using manufacturer and supplier fitment data. The vehicle we confirmed is shown on your
-        quotation so you can check it before accepting.
+        your 17-character VIN. The vehicle (and VIN, if provided) we quoted for is shown on your quotation so you can
+        check it before accepting. If we need your VIN to confirm fitment, the quotation asks for it and can&apos;t be
+        accepted without it.
       </p>
       <p>
         Have your VIN ready and call <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a>, or{" "}
@@ -55,12 +57,13 @@ export default function FitmentPage() {
 
       <h2 id="guarantee">Fitment Guarantee</h2>
       <p>
-        If a part does not fit the vehicle shown on your quotation, and that vehicle information was accurate, we will
-        — at your choice — send the correct part or give you a full refund, including original shipping. We provide a
-        prepaid return label, and no restocking fee applies. To use the guarantee:
+        If a part does not fit the vehicle shown on your quotation, and that vehicle information was accurate, that is
+        our fitment error: we send you the correct replacement part and a prepaid return label for the part that
+        doesn&apos;t fit. If the correct replacement part can&apos;t be sourced, we give you a full refund for that part
+        instead. No restocking fee applies. To use the guarantee:
       </p>
       <ul>
-        <li>Contact us within 30 days of delivery, before installing the part, with your order number and a description or photos of the fitment problem.</li>
+        <li>Contact us within {POLICY.fitmentReportDays} calendar days after delivery, before installing the part, with your order number and a description or photos of the fitment problem.</li>
         <li>The part must be uninstalled (a careful test fit is fine), undamaged and in its original packaging.</li>
         <li>Follow the return instructions and Return Authorization we provide.</li>
       </ul>
@@ -69,11 +72,12 @@ export default function FitmentPage() {
       <ul>
         <li>Fitment problems caused by inaccurate or incomplete vehicle information or VIN supplied to us.</li>
         <li>Vehicles with aftermarket modifications, engine or body swaps, or non-factory components that affect fitment, unless disclosed to us before quoting.</li>
-        <li>A specific part number you asked us to supply after we advised it might not fit.</li>
+        <li>A wrong part ordered by you, including a specific part number you asked us to supply after we advised it might not fit.</li>
         <li>Parts that have been installed, modified or damaged.</li>
       </ul>
       <p>
-        These returns are handled under our standard <Link href="/returns">Return &amp; Replacement Policy</Link>. Nothing in
+        These returns are handled under our standard <Link href="/returns">Return &amp; Replacement Policy</Link>, including
+        any applicable restocking fee. Nothing in
         this guarantee limits rights you have under applicable consumer protection law.
       </p>
     </PolicyPage>

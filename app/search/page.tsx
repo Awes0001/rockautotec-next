@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, FileText, Phone, Search } from "lucide-react";
 import { CATEGORIES, CATEGORY_ICON_NAMES, CATEGORY_SLUGS } from "@/lib/catalog";
-import { searchProducts } from "@/lib/search";
+import { searchPartTypes, searchProducts } from "@/lib/search";
+import { landingForPartType, partTypeHref } from "@/lib/part-type-content";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
 import PageHero from "@/components/page-hero";
@@ -28,6 +29,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const vehicle = year && make && model ? { year, make, model } : undefined;
   const vehicleLabel = vehicle ? `${year} ${make} ${model}${engine ? ` ${engine}` : ""}` : "";
   const results = query ? searchProducts(query) : [];
+  const typeResults = query ? searchPartTypes(query) : [];
   const vehicleQs = vehicle ? `?${new URLSearchParams(vehicle).toString()}` : "";
 
   /** Quote link carrying the selected vehicle (and decoded VIN, when present). */
@@ -80,10 +82,31 @@ export default async function SearchPage({ searchParams }: Props) {
         {query && (
           <>
             <p className="text-sm text-zinc-600" aria-live="polite">
-              {results.length === 0
-                ? "No catalog listings matched."
-                : `${results.length} listing${results.length === 1 ? "" : "s"}${results.length > MAX_RESULTS ? ` — showing the top ${MAX_RESULTS}` : ""}`}
+              {results.length === 0 && typeResults.length === 0
+                ? "No catalog part types matched."
+                : `${typeResults.length} part type${typeResults.length === 1 ? "" : "s"}${results.length ? ` · ${results.length} listing${results.length === 1 ? "" : "s"}` : ""}`}
             </p>
+            {typeResults.length > 0 && (
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {typeResults.slice(0, MAX_RESULTS).map(({ category, partType }) => {
+                  const landing = landingForPartType(category, partType);
+                  const href = landing
+                    ? partTypeHref(landing, vehicle)
+                    : `/category/${CATEGORY_SLUGS[category]}?${new URLSearchParams({ type: partType, ...(vehicle ?? {}) })}`;
+                  return (
+                    <li key={`${category}-${partType}`}>
+                      <Link href={href} className="card flex items-center gap-3 p-3 hover:border-brand-600">
+                        <PartIcon category={category} iconName={CATEGORY_ICON_NAMES[category]} className="h-10 w-10 shrink-0 rounded" iconClassName="h-5 w-5" />
+                        <span className="min-w-0">
+                          <span className="block text-sm font-bold text-zinc-900">{partType}</span>
+                          <span className="block text-xs text-zinc-500">{category} · brand options confirmed in your quote</span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
             {results.length > 0 && (
               <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {uniqueImages(results.slice(0, MAX_RESULTS).map(({ product }) => product)).map((product) => (
@@ -93,7 +116,7 @@ export default async function SearchPage({ searchParams }: Props) {
             )}
             <div className="card mt-8 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="font-bold text-zinc-900">{results.length === 0 ? "We can still source it." : "Not seeing the exact part?"}</p>
+                <p className="font-bold text-zinc-900">{results.length === 0 && typeResults.length === 0 ? "We can still source it." : "Not seeing the exact part?"}</p>
                 <p className="mt-1 text-sm text-zinc-600">
                   Our catalog lists common part types. Send the part name or OEM number and a specialist will find it for you.
                 </p>

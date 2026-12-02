@@ -17,9 +17,9 @@ Policy numbers live in `lib/policy.ts`; changing a value there updates every pol
 
 | Setting | Value | Page(s) |
 | --- | --- | --- |
-| Processing / dispatch time | 1–3 business days | Shipping |
-| Typical transit (contiguous US) | 2–7 business days | Shipping |
-| Report wrong/damaged/missing parts within | 7 days of delivery | Shipping, Returns |
+| Processing / dispatch time | Not published — stated per quotation (no supplier dispatch records yet) | Shipping |
+| Typical transit (contiguous US) | Not published — stated per quotation | Shipping |
+| Report wrong/damaged/missing parts within | 7 calendar days after delivery | Shipping, Returns, Contact |
 | Change-of-mind return window | 30 days of delivery | Returns, Contact FAQ |
 | Ship authorized return back within | 14 days of RMA | Returns |
 | Maximum restocking fee (only if disclosed in the quote) | 20% | Returns, Refunds |

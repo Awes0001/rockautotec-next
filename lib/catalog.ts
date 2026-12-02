@@ -1,4 +1,5 @@
 import { partTypeImage } from "./part-images";
+import { isVerifiedBrandPartType } from "./verified-listings";
 /**
  * lib/catalog.ts
  * Single source of truth for the RockAutoTec parts catalog.
@@ -368,15 +369,43 @@ function generateProducts(): Product[] {
 
 export const ALL_PRODUCTS: Product[] = generateProducts();
 
+// ─── Verified listings ──────────────────────────────────────────────────────────
+
+/** True when this brand × part-type combination is supplier-confirmed (lib/verified-listings.ts). */
+export function isListingVerified(p: Pick<Product, "brand" | "partType">): boolean {
+  return isVerifiedBrandPartType(p.brand, p.partType);
+}
+
+/**
+ * Listings visitors may see: supplier-confirmed brand × part-type combinations only. Every public
+ * listing view (category, brand, search, navbar suggestions, landing pages) reads from this.
+ * ALL_PRODUCTS still holds every generated listing so existing /part/[id] URLs can be resolved
+ * and redirected to their part type.
+ */
+export const LISTED_PRODUCTS: Product[] = ALL_PRODUCTS.filter(isListingVerified);
+
+/** Part types per category (brand-independent), in template order. */
+export const PART_TYPES_BY_CATEGORY: Record<string, string[]> = {};
+for (const p of ALL_PRODUCTS) {
+  const list = (PART_TYPES_BY_CATEGORY[p.category] ??= []);
+  if (!list.includes(p.partType)) list.push(p.partType);
+}
+
+export function getPartTypesByCategory(category: string): string[] {
+  return PART_TYPES_BY_CATEGORY[category] ?? [];
+}
+
 // ─── Derived lookups ────────────────────────────────────────────────────────────
 
+/** Visible (verified) listings per category. */
 export const PRODUCTS_BY_CATEGORY: Record<string, Product[]> = {};
-for (const p of ALL_PRODUCTS) {
+for (const p of LISTED_PRODUCTS) {
   (PRODUCTS_BY_CATEGORY[p.category] ??= []).push(p);
 }
 
+/** Visible (verified) listings per brand slug. */
 export const PRODUCTS_BY_BRAND: Record<string, Product[]> = {};
-for (const p of ALL_PRODUCTS) {
+for (const p of LISTED_PRODUCTS) {
   const slug = brandSlug(p.brand);
   (PRODUCTS_BY_BRAND[slug] ??= []).push(p);
 }
@@ -385,6 +414,7 @@ export const ALL_SUBCATEGORIES: string[] = Array.from(
   new Set(ALL_PRODUCTS.map((p) => p.partType))
 ).sort();
 
+/** Any generated listing, verified or not (used to resolve and redirect old /part/[id] URLs). */
 export function getProductById(id: number): Product | undefined {
   return ALL_PRODUCTS.find((p) => p.id === id);
 }
@@ -399,7 +429,7 @@ export function getProductsByBrand(brandSlugValue: string): Product[] {
 
 /** Same part type from other brands first, then other part types in the same category. */
 export function getRelatedProducts(product: Product, count = 4): Product[] {
-  return ALL_PRODUCTS
+  return LISTED_PRODUCTS
     .filter((p) => p.id !== product.id && p.category === product.category)
     .map((p) => ({ p, score: (p.partType === product.partType ? 4 : 0) + (p.brand === product.brand ? 2 : 0) }))
     .sort((a, b) => b.score - a.score || a.p.id - b.p.id)

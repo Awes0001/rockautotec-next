@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Car, ChevronRight, ArrowLeft, Search } from "lucide-react";
 import { MAKES_BY_SLUG, MAKE_SLUGS } from "@/lib/makes";
 import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog";
+import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
 
 // ── Category quick-links ──────────────────────────────────────────────────────
 
@@ -35,8 +36,14 @@ export default async function MakePage({ params }: Props) {
   const makeName = makeData.name;
   const encodedMake = encodeURIComponent(makeName);
 
+  const breadcrumbs = breadcrumbJsonLd([
+    ["Makes", "/parts"],
+    [makeName, `/make/${makeSlug}`],
+  ]);
+
   return (
     <div className="min-h-screen bg-white text-zinc-900">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbs) }} />
 
       {/* ── Hero ───────────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-zinc-50 border-b border-zinc-200">
@@ -57,7 +64,7 @@ export default async function MakePage({ params }: Props) {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-xs text-zinc-500 mb-6">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-zinc-500 mb-6">
             <Link href="/" className="hover:text-brand-600 transition-colors">Home</Link>
             <ChevronRight className="h-3 w-3" />
             <Link href="/parts" className="hover:text-brand-600 transition-colors">Makes</Link>

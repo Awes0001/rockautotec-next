@@ -293,7 +293,7 @@ export function GarageManager() {
       <div className="flex items-center justify-between mb-5">
         <div>
           <h2 className="text-lg font-bold text-zinc-900">My Garage</h2>
-          <p className="text-sm text-zinc-600 mt-0.5">Save multiple vehicles for instant fitment checks across the site.</p>
+          <p className="text-sm text-zinc-600 mt-0.5">Save your vehicles on this device so their details are handy when you request a quote.</p>
         </div>
         {!showForm && (
           <button
@@ -342,7 +342,7 @@ export function GarageManager() {
       )}
 
       {vehicles.length === 0 ? (
-        <p className="text-sm text-zinc-500">No saved vehicles yet. Add one to get fitment confirmation on every part page.</p>
+        <p className="text-sm text-zinc-500">No saved vehicles yet. Add one to keep its year, make, model and engine to hand. A specialist confirms fitment in your quote.</p>
       ) : (
         <ul className="space-y-2.5">
           {vehicles.map((v) => {

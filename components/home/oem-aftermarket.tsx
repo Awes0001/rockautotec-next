@@ -21,7 +21,7 @@ export default function OemAftermarket() {
             </div>
             <div className="p-5 sm:p-6">
               <BadgeCheck className="h-7 w-7 text-brand-600" />
-              <h3 className="mt-2 font-display text-2xl font-extrabold uppercase leading-none text-zinc-900">Genuine OEM parts</h3>
+              <h3 className="mt-2 font-display text-2xl font-extrabold uppercase leading-none text-zinc-900">OEM parts on request</h3>
               <p className="mt-2 text-sm text-zinc-600">
                 Have a factory part number? Send it with your VIN. We check the number against your vehicle and quote the OEM
                 part where our suppliers can provide it.

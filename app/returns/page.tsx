@@ -45,10 +45,10 @@ export default function ReturnsPage() {
           </tr>
         </thead>
         <tbody className="text-zinc-700">
-          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Wrong part sent by us</td><td className="py-2 pr-3">{POLICY.reportIssueDays} days of delivery</td><td className="py-2 pr-3">Paid by us</td><td className="py-2">None</td></tr>
-          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Damaged in transit</td><td className="py-2 pr-3">{POLICY.reportIssueDays} days of delivery</td><td className="py-2 pr-3">Paid by us</td><td className="py-2">None</td></tr>
+          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Wrong part sent by us</td><td className="py-2 pr-3">{POLICY.reportIssueDays} calendar days after delivery</td><td className="py-2 pr-3">Paid by us</td><td className="py-2">None</td></tr>
+          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Damaged in transit</td><td className="py-2 pr-3">{POLICY.reportIssueDays} calendar days after delivery</td><td className="py-2 pr-3">Paid by us</td><td className="py-2">None</td></tr>
           <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Defective part</td><td className="py-2 pr-3">Within the warranty period</td><td className="py-2 pr-3">Paid by us once confirmed</td><td className="py-2">None</td></tr>
-          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Does not fit — our fitment error</td><td className="py-2 pr-3">{POLICY.reportIssueDays} days of delivery</td><td className="py-2 pr-3">Paid by us</td><td className="py-2">None</td></tr>
+          <tr className="border-b border-zinc-200"><td className="py-2 pr-3">Does not fit — our fitment error</td><td className="py-2 pr-3">{POLICY.fitmentReportDays} calendar days after delivery</td><td className="py-2 pr-3">Paid by us</td><td className="py-2">None</td></tr>
           <tr><td className="py-2 pr-3">Change of mind / ordered incorrectly</td><td className="py-2 pr-3">{POLICY.returnWindowDays} days of delivery</td><td className="py-2 pr-3">Paid by customer</td><td className="py-2">Up to {POLICY.maxRestockingFeePercent}%, if stated in your quote</td></tr>
         </tbody>
       </table>
@@ -69,14 +69,14 @@ export default function ReturnsPage() {
       <h2 id="wrong-part">Wrong part sent</h2>
       <p>
         If the part you received does not match the part number or description on your quotation, report it within{" "}
-        {POLICY.reportIssueDays} days of delivery with photos of the part and its labels. Do not install it. Once confirmed,
+        {POLICY.reportIssueDays} calendar days after delivery with photos of the part and its labels. Do not install it. Once confirmed,
         we ship the correct part (if available) and send a prepaid return label, or issue a full refund including original
         shipping — your choice.
       </p>
 
       <h2 id="damaged">Damaged in transit</h2>
       <p>
-        Report damage within {POLICY.reportIssueDays} days of delivery with photos of the part, the outer box, the packing
+        Report damage within {POLICY.reportIssueDays} calendar days after delivery with photos of the part, the outer box, the packing
         material and the shipping label. Keep all packaging until the claim is complete, as the carrier may inspect it. We
         will arrange a replacement or a full refund; you do not need to wait for the carrier claim to be settled. See also
         our <Link href="/shipping">Shipping Policy</Link>.
@@ -95,13 +95,15 @@ export default function ReturnsPage() {
       <ul>
         <li>
           <strong>Our fitment error:</strong> if we quoted a part for the vehicle details and VIN you provided and it does not
-          fit that vehicle, the return is handled at no cost to you under our <Link href="/fitment#guarantee">Fitment Guarantee</Link> —
-          provided the part has not been installed or modified.
+          fit that vehicle, we send the correct replacement part and a prepaid return label under our{" "}
+          <Link href="/fitment#guarantee">Fitment Guarantee</Link> (or, if the correct replacement part can&apos;t be
+          sourced, a full refund for that part), and no restocking fee applies — provided you report it
+          within {POLICY.fitmentReportDays} calendar days after delivery and the part has not been installed or modified.
         </li>
         <li>
           <strong>Incorrect or incomplete information supplied:</strong> if the part does not fit because the vehicle details
-          given to us were inaccurate or incomplete, or the vehicle has been modified, the return is treated as a change-of-mind
-          return.
+          given to us were inaccurate or incomplete, the vehicle has been modified, or you ordered the wrong part, the
+          standard change-of-mind return policy applies, including any applicable restocking fee.
         </li>
       </ul>
 
@@ -151,14 +153,16 @@ export default function ReturnsPage() {
 
       <h2 id="cores">Core charges</h2>
       <p>
-        Some remanufactured parts carry a refundable core charge, shown separately in your quotation. To receive the core
-        refund, return the old part under a core RMA within the period stated in your quotation, drained of fluids and in
-        rebuildable condition, in the packaging the new part arrived in.
+        Some remanufactured parts carry a refundable core charge, shown separately in your quotation. Your quotation also
+        states the deadline for returning the old part (the core), who pays the return shipping and the condition the core
+        must be in. The core charge is refunded only after the supplier accepts the returned core; if the core is not
+        returned by the deadline, or the supplier does not accept it, the core charge is not refunded.
       </p>
 
       <h2 id="outcome">Replacement, repair or refund</h2>
       <ul>
-        <li><strong>Wrong part, damaged in transit or our fitment error:</strong> the correct or undamaged part where available, otherwise a full refund including original shipping — your choice.</li>
+        <li><strong>Wrong part or damaged in transit:</strong> the correct or undamaged part where available, otherwise a full refund including original shipping — your choice.</li>
+        <li><strong>Our fitment error:</strong> the correct replacement part, with a prepaid return label and no restocking fee; if the correct replacement part can&apos;t be sourced, a full refund for that part (see the <Link href="/fitment#guarantee">Fitment Guarantee</Link>).</li>
         <li><strong>Defective part:</strong> replacement or repair under the applicable warranty; a refund if replacement or repair is not available or not successful.</li>
         <li><strong>Change of mind:</strong> a refund of the part price, less any disclosed restocking fee; original and return shipping are not refunded.</li>
       </ul>

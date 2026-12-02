@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
-import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, getProductsByCategory, ALL_PRODUCTS } from "@/lib/catalog";
+import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, PART_TYPES_BY_CATEGORY, getPartTypesByCategory } from "@/lib/catalog";
 import { CATEGORY_IMAGES } from "@/lib/category-images";
 import PageHero from "@/components/page-hero";
 import PartImage from "@/components/part-image";
@@ -29,7 +29,7 @@ export default async function PartsPage({ searchParams }: Props) {
         description={
           hasVehicle
             ? "Choose a category. A specialist confirms which parts fit your vehicle, with price and availability, in your quotation."
-            : `${ALL_PRODUCTS.length.toLocaleString()} sourcing listings across ${CATEGORIES.length} categories. Fitment, price and availability are confirmed for your vehicle in your quotation.`
+            : `${Object.values(PART_TYPES_BY_CATEGORY).reduce((n, t) => n + t.length, 0)} part types across ${CATEGORIES.length} categories. Fitment, brand options, price and availability are confirmed for your vehicle in your quotation.`
         }
         crumbs={[{ label: "All categories" }]}
       >
@@ -42,8 +42,7 @@ export default async function PartsPage({ searchParams }: Props) {
       <section className="container-site py-10">
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {CATEGORIES.map((name) => {
-            const count = getProductsByCategory(name).length;
-            const types = new Set(getProductsByCategory(name).map((p) => p.partType)).size;
+            const types = getPartTypesByCategory(name).length;
             return (
               <li key={name}>
                 <Link href={`/category/${CATEGORY_SLUGS[name]}${vehicleQs}`} className="panel group flex h-full flex-col overflow-hidden hover:shadow-[0_12px_34px_rgba(15,23,42,0.12)]">
@@ -61,7 +60,7 @@ export default async function PartsPage({ searchParams }: Props) {
                   <div className="flex flex-1 items-end justify-between gap-2 p-4">
                     <div>
                       <p className="font-display text-lg font-bold uppercase leading-tight text-zinc-900 group-hover:text-brand-700">{name}</p>
-                      <p className="mt-0.5 text-xs text-zinc-500">{types} part types · {count} listings</p>
+                      <p className="mt-0.5 text-xs text-zinc-500">{types} part types</p>
                     </div>
                     <ArrowRight className="h-4 w-4 shrink-0 text-brand-600 transition-transform group-hover:translate-x-0.5" />
                   </div>

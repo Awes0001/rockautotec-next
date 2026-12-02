@@ -1,0 +1,52 @@
+# Organic content plan
+
+**Goal:** a small number of genuinely useful pages that answer the questions real US buyers ask before ordering parts: mechanics, repair shops, fleet managers and vehicle owners. This plan does not involve mass-generated articles.
+
+## Ground rules for every page
+
+- Write only general, checkable automotive knowledge, or facts about how RockAutoTec actually works (a sourcing desk; fitment, price and availability confirmed in an individual quote; no own warehouse).
+- Never state prices, stock, delivery times, OEM or interchange numbers, ratings, company history or guarantees unless the owner has confirmed them in writing (see `docs/owner-confirmations.md`).
+- Every page needs a clear next step (request a quote, or call) and links to the matching category pages.
+- Have someone with hands-on parts or repair experience review the page before publishing. Note the reviewer internally.
+- Publish one page, then measure its impressions and clicks in Search Console over 4–8 weeks before writing the next in the same area.
+
+## Already published on this branch
+
+Each of these category pages now has a fitment guide ("Getting the right … parts" plus "What to send for an accurate quote"). The guides are in `lib/category-content.ts`.
+
+| Topic | Page |
+| --- | --- |
+| Brake parts | `/category/brakes` |
+| Suspension parts | `/category/suspension` |
+| Engine parts | `/category/engine` |
+| Cooling system parts | `/category/cooling` |
+| Electrical parts | `/category/electrical` |
+| Transmission and drivetrain | `/category/drivetrain`. The catalog has no separate transmission category, so the guide explains that transmission parts are requested with the VIN and transmission code. |
+
+There are also 12 part-type landing pages with their own copy, in `lib/part-type-content.ts`: brake pads, brake rotors, brake calipers, shocks, struts, control arms, ball joints, wheel bearings, alternators, starters, radiators and thermostats. See `indexing-strategy.md`. Add more part types only when there's genuine content for them, and keep each one at 250 words or more of copy written for that page.
+
+## Next pages, in priority order
+
+| # | Working title | Target searches (examples) | Format | What makes it genuinely useful | Owner input needed |
+| --- | --- | --- | --- | --- | --- |
+| 1 | OEM vs aftermarket parts: how to choose | "oem vs aftermarket parts", "are aftermarket brake pads ok" | Guide at `/guides/oem-vs-aftermarket` | Definitions (OEM, OE-supplier/OES, aftermarket, remanufactured); when each makes sense (warranty and lease work, safety systems, older vehicles, fleets); how insurance and warranty can affect the choice; how RockAutoTec quotes both options. | Whether quotes routinely offer both options. |
+| 2 | How VIN-based fitment checking works | "how to find parts by vin", "what does vin tell you about parts" | Expand the existing `/fitment` page rather than adding a new one | What the VIN does and doesn't identify (for example, the 8th character is often the engine on US vehicles; options and production-date splits may need a build sheet); where to find the VIN; when photos or the old part number are needed. | None. This is general knowledge plus the existing process. |
+| 3 | Parts sourcing for repair shops and fleets | "fleet parts supplier", "parts sourcing for repair shops" | Expand `/fleet` | How a shop or fleet sends multi-vehicle requests; what information speeds up a quote; how quotes, payment and tracking work. | Volume terms, accounts and invoicing are **only** if they're real. Don't publish account or net-terms claims unless they exist. |
+| 4 | Brake job parts checklist | "what parts do i need for a brake job" | Guide linked from `/category/brakes` | Pads, rotors (replace or resurface), hardware kits, fluid; front versus rear; signs that calipers or hoses also need replacing. | Mechanic review. |
+| 5 | Timing belt / chain replacement: what's in a kit | "timing chain kit what's included" | Guide linked from `/category/engine` | Interference versus non-interference engines; why tensioners, guides and water pumps are often replaced together. | Mechanic review. |
+| 6 | Diagnosing an overheating engine: parts to check | "car overheating which part" | Guide linked from `/category/cooling` | Thermostat, radiator, fan, water pump, hoses and coolant type, each with the symptoms that point to it. Recommend diagnosis first. | Mechanic review. |
+| 7 | Alternator vs battery vs starter: which part failed? | "alternator or battery", "car won't start clicking" | Guide linked from `/category/electrical` | Symptom-based checks a shop or owner can do, plus what details to send for a quote (amperage, group size, start-stop). | Mechanic review. |
+
+**Recommendation:** publish pages 1 and 2 first. They match the business model directly (OEM and aftermarket sourcing, VIN-checked fitment) and support every category page. Expand `/fleet` (page 3) once account terms are decided.
+
+## What not to do
+
+- Don't create pages for every combination of make, model and part type, such as "Ford F-150 brake pads". Without real fitment data they'd be thin doorway pages.
+- Don't publish "best brake pads 2027"-style roundups that would need product testing we haven't done.
+- Don't add FAQ structured data to pages unless the questions and answers are visible on the page. Google currently shows FAQ rich results only for government and health sites anyway.
+
+## Technical notes for new guides
+
+- Add a route under `app/guides/[slug]/page.tsx` with its own `title`, `description` and canonical, plus a `BreadcrumbList` built with `breadcrumbJsonLd()` from `lib/seo.ts`.
+- Add each published guide to `STATIC_PATHS` in `app/sitemap.ts`.
+- `Article` schema is fine on guides if the author or reviewer and the publish date are shown on the page.
