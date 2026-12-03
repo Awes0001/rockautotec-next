@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { GA4_ID } from "@/lib/analytics-events";
 
 /**
  * Google Analytics + Google Ads tags for public pages. Not loaded on private
@@ -14,7 +15,7 @@ export default function Analytics() {
   if (pathname.startsWith("/quote/") || pathname.startsWith("/admin")) return null;
   return (
     <>
-      <GoogleAnalytics gaId="G-QMTF5JVRYW" />
+      <GoogleAnalytics gaId={GA4_ID} />
       <Script src="https://www.googletagmanager.com/gtag/js?id=AW-18132637023" strategy="afterInteractive" />
       <Script id="google-ads-tag" strategy="afterInteractive">
         {`

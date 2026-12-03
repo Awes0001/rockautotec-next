@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import Analytics from "@/components/analytics";
 import "./globals.css";
@@ -8,6 +9,7 @@ import Footer from "@/components/footer";
 import MobileCallBar from "@/components/mobile-call-bar";
 import FloatingCall from "@/components/floating-call";
 import CallTracker from "@/components/call-tracker";
+import EngagementTracker from "@/components/engagement-tracker";
 import AttributionTracker from "@/components/attribution-tracker";
 import { BUSINESS } from "@/lib/business";
 
@@ -48,13 +50,13 @@ export const metadata: Metadata = {
     siteName: "RockAutoTec",
     title: "RockAutoTec — OEM & Aftermarket Auto Parts Sourcing",
     description: DESCRIPTION,
-    images: [{ url: "/images/hero-performance-garage.webp", width: 1600, height: 1067, alt: "Performance car in a workshop garage" }],
+    images: [DEFAULT_SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "RockAutoTec — OEM & Aftermarket Auto Parts Sourcing",
     description: DESCRIPTION,
-    images: ["/images/hero-performance-garage.webp"],
+    images: [DEFAULT_SHARE_IMAGE.url],
   },
   robots: {
     index: true,
@@ -111,6 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ReviewTrustBar />
         <Navbar />
         <CallTracker />
+        <EngagementTracker />
         <AttributionTracker />
         <main id="main-content">
           {children}

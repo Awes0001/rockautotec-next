@@ -9,6 +9,7 @@ import HoneypotField from "@/components/honeypot-field";
 import { NEXT_STEPS } from "@/lib/home-content";
 import { clearStoredVisit, readStoredVisit } from "@/components/attribution-tracker";
 import { shouldClearAfterSubmit } from "@/lib/attribution";
+import { trackLead } from "@/lib/analytics-events";
 
 const PHONE_NUMBER = BUSINESS_PHONE_DISPLAY;
 
@@ -85,6 +86,9 @@ function AvailabilityRequestForm() {
       // The server has stored the request (with its attribution); the browser copy is no longer needed.
       // Only a confirmed success clears it, so a failed attempt can be retried with the same attribution.
       if (shouldClearAfterSubmit(response.ok, result)) clearStoredVisit();
+
+      // GA4 lead event: only whether the form arrived prefilled from a make, part or vehicle link. No form data.
+      trackLead("quote_request", { prefilled: Boolean(partName || sku || make || model) });
 
       setSuccess(true);
       setMessage(
