@@ -9,7 +9,7 @@ import {
   partTypePageFor,
 } from "../lib/part-type-content.ts";
 
-import { CATEGORY_SEO } from "../lib/category-content.ts";
+import { CATEGORY_GUIDES, CATEGORY_SEO } from "../lib/category-content.ts";
 
 // lib/catalog.ts uses extensionless imports that Node's test runner can't resolve, so read the
 // catalog's category slugs and part-type templates from its source instead of importing it.
@@ -153,5 +153,96 @@ test("category pages: no invented stock, price, shipping or guarantee claims", (
   const banned = /\$\s?\d|\bin stock\b|same[- ]day|free shipping|guarantee|fast shipping|lowest price|best price|warehouse/i;
   for (const [category, seo] of Object.entries(CATEGORY_SEO)) {
     assert.doesNotMatch([seo.title, seo.h1, seo.description].join(" "), banned, `${category}: unsupported claim`);
+  }
+});
+
+// ── Category guides ─────────────────────────────────────────────────────────────
+
+/** Part types per category, in template order, parsed from the catalog source. */
+const TYPES_BY_CATEGORY = new Map<string, string[]>();
+for (const key of TEMPLATE_TYPES) {
+  const [category, type] = key.split(" > ");
+  TYPES_BY_CATEGORY.set(category, [...(TYPES_BY_CATEGORY.get(category) ?? []), type]);
+}
+
+/** The 10 categories that had no guide before SEO Priority 2. */
+const PRIORITY_2_CATEGORIES = [
+  "Lighting", "Tires & Wheels", "Towing & Hauling", "Ignition", "Climate Control",
+  "Performance", "Exhaust", "Fuel System", "Body Parts", "Filters & Maintenance",
+];
+
+const guideText = (g: NonNullable<(typeof CATEGORY_GUIDES)[keyof typeof CATEGORY_GUIDES]>) =>
+  [
+    g.heading, g.summary ?? "", ...g.intro,
+    ...(g.covers ?? []).flatMap((c) => [c.label, c.text]),
+    ...(g.considerations ?? []), ...g.quoteDetails, ...(g.links ?? []).map((l) => l.label),
+  ].join(" ");
+
+test("category guides: every catalog category has one", () => {
+  assert.deepEqual(Object.keys(CATEGORY_GUIDES).sort(), Object.keys(CATEGORY_SLUGS).sort());
+});
+
+test("category guides: the 10 Priority 2 guides explain exactly the catalog's part types", () => {
+  for (const category of PRIORITY_2_CATEGORIES) {
+    const g = CATEGORY_GUIDES[category as keyof typeof CATEGORY_GUIDES];
+    assert.ok(g?.summary && g.covers && g.considerations && g.considerations.length >= 2, `${category}: summary, covers and considerations`);
+    assert.deepEqual(
+      g.covers.map((c) => c.partType).sort(),
+      [...(TYPES_BY_CATEGORY.get(category) ?? [])].sort(),
+      `${category}: covers must list each catalog part type once, and nothing else`,
+    );
+  }
+});
+
+test("category guides: at least 250 words of copy for each Priority 2 guide", () => {
+  for (const category of PRIORITY_2_CATEGORIES) {
+    const words = guideText(CATEGORY_GUIDES[category as keyof typeof CATEGORY_GUIDES]!).split(/\s+/).filter(Boolean).length;
+    assert.ok(words >= 250, `${category}: only ${words} words`);
+  }
+});
+
+test("category guides: no sentence repeated across guides or landing pages", () => {
+  const owner = new Map<string, string>();
+  for (const p of PART_TYPE_PAGES) {
+    for (const s of p.sections.flatMap((x) => x.paragraphs).flatMap(sentences)) owner.set(s, `landing:${p.slug}`);
+  }
+  for (const [category, g] of Object.entries(CATEGORY_GUIDES)) {
+    const paragraphs = [...g.intro, ...(g.covers ?? []).map((c) => c.text), ...(g.considerations ?? [])];
+    for (const s of paragraphs.flatMap(sentences)) {
+      const prev = owner.get(s);
+      assert.ok(!prev || prev === category, `"${s}" appears in ${prev} and ${category}`);
+      owner.set(s, category);
+    }
+  }
+});
+
+test("category guides: related categories and links point to real pages", () => {
+  const landingHrefs = new Set(PART_TYPE_PAGES.map((p) => partTypeHref(p)));
+  const pages: Record<string, string> = {
+    "/fitment": "../app/fitment/page.tsx",
+    "/fleet": "../app/fleet/page.tsx",
+    "/returns": "../app/returns/page.tsx",
+    "/shipping": "../app/shipping/page.tsx",
+  };
+  for (const [category, g] of Object.entries(CATEGORY_GUIDES)) {
+    for (const r of g.related) {
+      assert.ok(r in CATEGORY_SLUGS && r !== category, `${category}: bad related category "${r}"`);
+    }
+    for (const { href } of g.links ?? []) {
+      const [path, anchor] = href.split("#");
+      if (landingHrefs.has(path)) continue;
+      assert.ok(path in pages, `${category}: unknown link ${href}`);
+      if (anchor) {
+        const source = readFileSync(new URL(pages[path], import.meta.url), "utf8");
+        assert.match(source, new RegExp(`id: "${anchor}"|id="${anchor}"`), `${category}: ${href} anchor missing`);
+      }
+    }
+  }
+});
+
+test("category guides: no invented stock, price, shipping-time, guarantee or review claims", () => {
+  const banned = /\$\s?\d|\bin stock\b|same[- ]day|free shipping|guarantee|fast shipping|lowest price|best price|warehouse|\bwe stock\b|ships? (today|within)|\b\d+[- ](business )?days?\b|\b\d{2,3},?\d{3}\s?(miles|mi)\b|mechanic[- ]reviewed|certified mechanic|ase[- ]certified/i;
+  for (const [category, g] of Object.entries(CATEGORY_GUIDES)) {
+    assert.doesNotMatch(guideText(g), banned, `${category}: unsupported claim`);
   }
 });

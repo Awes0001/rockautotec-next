@@ -97,7 +97,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       <PageHero
         title={CATEGORY_SEO[category].h1}
         eyebrow={vehicle ? `For your ${year} ${make} ${model}` : "Parts category"}
-        description={`${types.length} part types. Tell us your vehicle and we confirm the correct part, brand options, availability and price in a personal quote.`}
+        description={`${guide?.summary ?? `${types.length} part types.`} Tell us your vehicle and we confirm the correct part, brand options, availability and price in a personal quote.`}
         image={CATEGORY_IMAGES[category]}
         crumbs={[{ label: "All categories", href: "/parts" }, { label: category }]}
       >
@@ -243,6 +243,29 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               <h2 id="category-guide" className="h-display text-3xl text-zinc-900">{guide.heading}</h2>
               <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-zinc-700">
                 {guide.intro.map((p) => <p key={p}>{p}</p>)}
+              </div>
+              {guide.covers && (
+                <>
+                  <h3 className="mt-8 font-display text-xl font-bold uppercase text-zinc-900">What&apos;s in this category</h3>
+                  <dl className="mt-3 grid max-w-3xl gap-x-6 gap-y-3 text-sm leading-relaxed sm:grid-cols-2">
+                    {guide.covers.map((c) => (
+                      <div key={c.partType}>
+                        <dt className="font-semibold text-zinc-900">{c.label}</dt>
+                        <dd className="text-zinc-700">{c.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              )}
+              {guide.considerations && (
+                <>
+                  <h3 className="mt-8 font-display text-xl font-bold uppercase text-zinc-900">Before you buy</h3>
+                  <ul className="mt-3 max-w-3xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-zinc-700">
+                    {guide.considerations.map((c) => <li key={c}>{c}</li>)}
+                  </ul>
+                </>
+              )}
+              <div className="mt-6 max-w-3xl text-sm leading-relaxed text-zinc-700">
                 <p>
                   Not sure what your vehicle has? See our <Link href="/fitment" className="font-semibold text-brand-700 underline">fitment help</Link> page
                   for where to find your VIN, or read how <Link href="/fleet" className="font-semibold text-brand-700 underline">repair shops and fleets</Link> use
@@ -260,11 +283,23 @@ export default async function CategoryPage({ params, searchParams }: Props) {
                 {guide.related.map((c) => (
                   <li key={c}>
                     <Link href={`/category/${CATEGORY_SLUGS[c]}`} className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-navy-900">
-                      {c} parts
+                      {CATEGORY_SEO[c].h1}
                     </Link>
                   </li>
                 ))}
               </ul>
+              {guide.links && (
+                <>
+                  <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-zinc-500">Useful pages</h3>
+                  <ul className="mt-2 space-y-1.5 text-sm">
+                    {guide.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="font-semibold text-brand-700 underline">{l.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </aside>
           </div>
         </section>
