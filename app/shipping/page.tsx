@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PolicyPage from "@/components/policy-page";
 import { BUSINESS } from "@/lib/business";
 import { HOURS_TEXT, POLICY } from "@/lib/policy";
 
 export const metadata: Metadata = {
-  title: "Shipping Policy",
-  description:
-    "How RockAutoTec ships: supplier-direct fulfillment, processing and transit estimates, carriers, tracking, delays, lost or damaged packages and how we investigate delivery problems.",
-  alternates: { canonical: "/shipping" },
+  ...pageMetadata({
+    title: "Shipping Policy",
+    description: "How RockAutoTec ships: supplier-direct fulfillment, processing and transit estimates, carriers, tracking, and delayed, lost or damaged packages.",
+    path: "/shipping",
+  }),
 };
 
 const SECTIONS = [
@@ -28,6 +30,7 @@ const SECTIONS = [
 export default function ShippingPage() {
   return (
     <PolicyPage
+      path="/shipping"
       title="Shipping Policy"
       intro="How your parts get from our supplier network to your door — what we control, what the carrier controls, and what we do when something goes wrong."
       sections={SECTIONS}

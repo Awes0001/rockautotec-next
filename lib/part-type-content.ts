@@ -60,7 +60,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Brake Pads",
     title: "Brake Pads — Front & Rear Pad Sets",
     description:
-      "Request front or rear brake pad sets matched to your vehicle's brake package. Send your VIN and RockAutoTec confirms the correct pads, price and availability in an individual quote.",
+      "Front and rear brake pad sets matched to your vehicle's brake package. Send your VIN and we confirm the correct pads, price and availability in a quote.",
     h1: "Brake pads",
     lede: "Front and rear brake pad sets, matched to the brake package your vehicle was built with.",
     sections: [
@@ -103,7 +103,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Brake Rotors",
     title: "Brake Rotors — Front & Rear Discs",
     description:
-      "Request front or rear brake rotors sized for your vehicle. Rotor diameter and design vary by trim and brake package — RockAutoTec confirms fit from your VIN or vehicle details before quoting.",
+      "Front and rear brake rotors sized for your vehicle. Rotor diameter varies by trim and brake package, so we confirm fit from your VIN before quoting.",
     h1: "Brake rotors",
     lede: "Front and rear brake discs, sized for your vehicle's brake package.",
     sections: [
@@ -187,7 +187,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Shocks",
     title: "Shock Absorbers — Front & Rear Shocks",
     description:
-      "Request front or rear shock absorbers matched to your drive type, ride height and suspension package. RockAutoTec confirms fitment and quotes each part individually.",
+      "Front and rear shock absorbers matched to your drive type, ride height and suspension package. We confirm fitment and quote each part individually.",
     h1: "Shock absorbers",
     lede: "Front and rear shocks matched to your drive type, ride height and suspension package.",
     sections: [
@@ -229,7 +229,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Struts",
     title: "Struts — Front Strut Assemblies",
     description:
-      "Request front struts matched to your vehicle. Bare struts and complete assemblies differ, and fitment depends on drive type and suspension package — RockAutoTec confirms both before quoting.",
+      "Front bare struts and complete strut assemblies. Fitment depends on drive type and suspension package, and we confirm both from your VIN before quoting.",
     h1: "Struts",
     lede: "Front struts — bare or complete assemblies — matched to your suspension.",
     sections: [
@@ -272,7 +272,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Control Arms",
     title: "Control Arms — Front Lower Control Arms",
     description:
-      "Request front lower control arms. Arms differ by side, drive type and whether the ball joint and bushings are included — RockAutoTec confirms the right one before quoting.",
+      "Front lower control arms. Arms differ by side, drive type and whether the ball joint and bushings are included, so we confirm the right one before quoting.",
     h1: "Control arms",
     lede: "Front lower control arms, with or without ball joint and bushings.",
     sections: [
@@ -398,7 +398,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Alternators",
     title: "Alternators — Remanufactured Alternators",
     description:
-      "Request remanufactured alternators matched to your vehicle's amperage rating, pulley and connector. RockAutoTec confirms the correct unit from your VIN or vehicle details before quoting.",
+      "Remanufactured alternators matched to your vehicle's amperage rating, pulley and connector. We confirm the correct unit from your VIN before quoting.",
     h1: "Alternators",
     lede: "Remanufactured alternators matched to your engine and electrical package.",
     sections: [
@@ -487,7 +487,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Radiators",
     title: "Radiators & Radiator Caps",
     description:
-      "Request radiators and radiator caps. Core size, transmission cooler and fittings vary by engine and transmission — RockAutoTec confirms the correct radiator before quoting.",
+      "Radiators and radiator caps. Core size, transmission cooler and fittings vary by engine and transmission, so we confirm the correct radiator before quoting.",
     h1: "Radiators & radiator caps",
     lede: "Radiators and radiator caps matched to your engine, transmission and options.",
     sections: [
@@ -529,7 +529,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Thermostats",
     title: "Engine Thermostats with Gasket",
     description:
-      "Request engine thermostats matched to your engine's opening temperature and housing. RockAutoTec confirms the correct thermostat from your VIN or vehicle details before quoting.",
+      "Engine thermostats matched to your engine's opening temperature and housing. We confirm the correct thermostat from your VIN or vehicle details before quoting.",
     h1: "Engine thermostats",
     lede: "Engine thermostats matched to your engine's opening temperature and housing.",
     sections: [

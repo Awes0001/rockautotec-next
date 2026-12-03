@@ -7,7 +7,7 @@ import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
 import { partTypeImage } from "@/lib/part-images";
 import { PART_TYPE_PAGES, partTypeHref, partTypePageFor } from "@/lib/part-type-content";
-import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdString, pageMetadata } from "@/lib/seo";
 import { CATEGORY_SEO } from "@/lib/category-content";
 import PageHero from "@/components/page-hero";
 import PartImage from "@/components/part-image";
@@ -35,10 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) return { title: "Page not found", robots: { index: false } };
   const url = partTypeHref(page);
   return {
-    title: page.title,
-    description: page.description,
-    alternates: { canonical: url },
-    openGraph: { title: `${page.title} | RockAutoTec`, description: page.description, url },
+    ...pageMetadata({
+      title: page.title,
+      description: page.description,
+      path: url,
+    }),
   };
 }
 

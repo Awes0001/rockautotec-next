@@ -9,6 +9,7 @@ export default function PolicyPage({
   intro,
   sections,
   updated = POLICIES_UPDATED,
+  path,
   children,
 }: {
   title: string;
@@ -16,11 +17,13 @@ export default function PolicyPage({
   sections: { id: string; label: string }[];
   /** "Last updated" date for a policy revised on its own; otherwise the shared POLICIES_UPDATED. */
   updated?: string;
+  /** This page's path, for the breadcrumb JSON-LD. */
+  path?: string;
   children: React.ReactNode;
 }) {
   return (
     <>
-      <PageHero title={title} eyebrow="Policies" description={intro} crumbs={[{ label: title }]} />
+      <PageHero title={title} eyebrow="Policies" description={intro} crumbs={[{ label: title }]} path={path} />
       <div className="container-site grid gap-10 py-12 lg:grid-cols-[240px_1fr]">
         <aside className="lg:sticky lg:top-40 lg:self-start">
           <nav aria-label="On this page" className="rounded-lg border border-zinc-200 p-4">

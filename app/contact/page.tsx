@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { FileText, Mail, Package, Phone } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
@@ -8,9 +9,11 @@ import PageHero from "@/components/page-hero";
 import ContactForm from "@/components/contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Contact RockAutoTec by phone at 1-844-408-3004, by email, or send a message about a quote, order, return or fitment question.",
-  alternates: { canonical: "/contact" },
+  ...pageMetadata({
+    title: "Contact Us",
+    description: "Contact RockAutoTec by phone at 1-844-408-3004, by email, or send a message about a quote, order, return or fitment question.",
+    path: "/contact",
+  }),
 };
 
 const SUBJECTS = [
@@ -43,6 +46,7 @@ export default function ContactPage() {
         eyebrow="We're here to help"
         description="The fastest way to a price or an answer is a phone call with a parts specialist. You can also email us or send a message below."
         crumbs={[{ label: "Contact" }]}
+        path="/contact"
       />
       <section className="container-site grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <a href={BUSINESS.phoneTel} className="card p-5 hover:border-brand-600">

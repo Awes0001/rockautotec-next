@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Building2, ClipboardList, Phone, ScanLine, Truck, Wrench } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 import PageHero from "@/components/page-hero";
 import ContactForm from "@/components/contact-form";
 
 export const metadata: Metadata = {
-  title: "Fleet & Commercial Parts Sourcing",
-  description:
-    "Parts sourcing for repair shops, dealerships and fleet operators — VIN-checked fitment, itemized quotes and one point of contact. Call 1-844-408-3004.",
-  alternates: { canonical: "/fleet" },
+  ...pageMetadata({
+    title: "Fleet & Commercial Parts Sourcing",
+    description: "Parts sourcing for repair shops, dealerships and fleet operators — VIN-checked fitment, itemized quotes and one point of contact. Call 1-844-408-3004.",
+    path: "/fleet",
+  }),
 };
 
 const BENEFITS = [
@@ -27,6 +29,7 @@ export default function FleetPage() {
         description="Repeat parts sourcing for repair shops, dealerships and fleet operators. Volume pricing and account arrangements are discussed individually based on your needs."
         image="/images/engine-chrome-v8.webp"
         crumbs={[{ label: "Fleet & Commercial" }]}
+        path="/fleet"
       >
         <a href={BUSINESS.phoneTel} className="btn-red mt-6"><Phone className="h-4 w-4" /> {BUSINESS.phoneDisplay}</a>
       </PageHero>

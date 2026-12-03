@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PolicyPage from "@/components/policy-page";
 import { BUSINESS } from "@/lib/business";
 import { POLICY } from "@/lib/policy";
 
 export const metadata: Metadata = {
-  title: "Return & Replacement Policy",
-  description:
-    "RockAutoTec return and replacement rules: Return Merchandise Authorization (RMA), deadlines, condition requirements, wrong-part, transit-damage, defective-part and change-of-mind procedures, and exclusions.",
-  alternates: { canonical: "/returns" },
+  ...pageMetadata({
+    title: "Return & Replacement Policy",
+    description: "RockAutoTec returns: how to get an RMA, deadlines, condition rules, wrong, damaged or defective parts, change-of-mind returns and exclusions.",
+    path: "/returns",
+  }),
 };
 
 const SECTIONS = [
@@ -30,6 +32,7 @@ const SECTIONS = [
 export default function ReturnsPage() {
   return (
     <PolicyPage
+      path="/returns"
       title="Return & Replacement Policy"
       intro="Strict, clear rules so every return is handled quickly and fairly. Every return needs an RMA number from us before anything is sent back."
       sections={SECTIONS}

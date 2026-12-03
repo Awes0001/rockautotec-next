@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, PART_TYPES_BY_CATEGORY, getPartTypesByCategory } from "@/lib/catalog";
@@ -8,9 +9,11 @@ import PartImage from "@/components/part-image";
 import PopularPartTypes from "@/components/popular-part-types";
 
 export const metadata: Metadata = {
-  title: "All Parts Categories",
-  description: `Browse ${CATEGORIES.length} parts categories RockAutoTec sources — brakes, suspension, engine, cooling, electrical and more. Fitment, price and availability are confirmed in your quote.`,
-  alternates: { canonical: "/parts" },
+  ...pageMetadata({
+    title: "All Parts Categories",
+    description: `Browse ${CATEGORIES.length} auto parts categories: brakes, suspension, engine, cooling, electrical and more. Fitment, price and availability are confirmed in your quote.`,
+    path: "/parts",
+  }),
 };
 
 interface Props {
@@ -33,6 +36,7 @@ export default async function PartsPage({ searchParams }: Props) {
             : `${Object.values(PART_TYPES_BY_CATEGORY).reduce((n, t) => n + t.length, 0)} part types across ${CATEGORIES.length} categories. Fitment, brand options, price and availability are confirmed for your vehicle in your quotation.`
         }
         crumbs={[{ label: "All categories" }]}
+        path="/parts"
       >
         <Link href="/search" className="mt-6 flex max-w-xl items-center gap-3 rounded-lg border border-zinc-300 bg-white px-4 py-3 text-sm text-zinc-500 shadow-sm hover:border-zinc-500">
           <Search className="h-4 w-4 text-brand-600" /> Search by part name, part number or brand…

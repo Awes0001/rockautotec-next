@@ -15,7 +15,7 @@ import PartImage from "@/components/part-image";
 import BrandMark from "@/components/brand-mark";
 import ProductQuoteCta from "@/components/product-quote-cta";
 import { CATEGORY_GUIDES, CATEGORY_SEO } from "@/lib/category-content";
-import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdString, pageMetadata } from "@/lib/seo";
 import { landingForPartType, partTypeHref } from "@/lib/part-type-content";
 
 type Props = {
@@ -34,10 +34,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `/category/${CATEGORY_SLUGS[category]}`;
   // Filtered views (?type=, ?brand=, ?page=, vehicle params) all canonicalize to the clean category URL.
   return {
-    title: seo.title,
-    description: seo.description,
-    alternates: { canonical: url },
-    openGraph: { title: `${seo.title} | RockAutoTec`, description: seo.description, url },
+    ...pageMetadata({
+      title: seo.title,
+      description: seo.description,
+      path: url,
+    }),
   };
 }
 

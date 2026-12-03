@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
 
 /**
  * Light page banner matching the homepage sourcing-desk style: grey gradient, dark condensed
@@ -12,6 +13,7 @@ export default function PageHero({
   description,
   image,
   crumbs = [],
+  path,
   children,
 }: {
   title: string;
@@ -19,10 +21,22 @@ export default function PageHero({
   description?: string;
   image?: string;
   crumbs?: { label: string; href?: string }[];
+  /** This page's path. When set, the breadcrumb trail is also output as BreadcrumbList JSON-LD. */
+  path?: string;
   children?: React.ReactNode;
 }) {
   return (
     <section className="border-b border-zinc-200 bg-gradient-to-b from-surface-2 via-surface to-white">
+      {crumbs.length > 0 && path && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLdString(
+              breadcrumbJsonLd(crumbs.map((c, i) => [c.label, i === crumbs.length - 1 ? path : (c.href ?? path)])),
+            ),
+          }}
+        />
+      )}
       <div className={`container-site grid gap-8 py-8 sm:py-12 ${image ? "lg:grid-cols-12 lg:items-center" : ""}`}>
         <div className={image ? "lg:col-span-7" : ""}>
           {crumbs.length > 0 && (
