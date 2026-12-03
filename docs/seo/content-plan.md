@@ -32,6 +32,8 @@ Each of these category pages now has a fitment guide ("Getting the right … par
 
 The tests require at least 250 words per guide, no repeated sentences across guides and landing pages, valid links and no stock, price, shipping-time or guarantee claims. Like the landing pages, these guides should be read by someone with hands-on repair experience. Nothing on the site claims they have been.
 
+**SEO Priority 3 (December 2026):** the 26 vehicle-make pages (`lib/makes.ts`) each have two paragraphs of make-specific copy, a "What to send for a quote" list and related makes. The copy states facts about each make's lineup and what decides fitment, never that parts are interchangeable or in stock. No model years are shown, because none have been verified per model. `tests/make-pages.test.mts` checks lengths, unique wording, banned claims, links and that only US-market models are listed. Add a model only after checking it in NHTSA vPIC.
+
 There are also 12 part-type landing pages with their own copy, in `lib/part-type-content.ts`: brake pads, brake rotors, brake calipers, shocks, struts, control arms, ball joints, wheel bearings, alternators, starters, radiators and thermostats. See `indexing-strategy.md`. Add more part types only when there's genuine content for them, and keep each one at 250 words or more of copy written for that page.
 
 ## Next pages, in priority order
