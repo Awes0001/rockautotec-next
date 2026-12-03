@@ -8,16 +8,19 @@ import HeroStage from "@/components/home/hero-slideshow";
 /**
  * Homepage hero — Reference 1: cinematic vehicle photography filling the hero, headline on the left
  * ("Precision performance. Real parts."), Call Now and Request Parts buttons.
+ *
+ * The small line above the tagline is the page's <h1>: it says what the business does in the words
+ * people search for. The large tagline is visual branding, so it's a paragraph.
  */
 export default function HomeHero() {
   return (
     <HeroStage slides={HERO_SLIDES} rail={HERO_RAIL}>
-      <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-500 lg:text-brand-600">{HERO.eyebrow}</p>
-      <h1 className="h-display mt-3 text-[44px] text-white sm:text-6xl lg:text-[76px] lg:text-zinc-900 xl:text-[84px]">
+      <h1 className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-500 lg:text-brand-600">{HERO.eyebrow}</h1>
+      <p className="h-display mt-3 text-[44px] text-white sm:text-6xl lg:text-[76px] lg:text-zinc-900 xl:text-[84px]">
         {HERO.titleTop}
         <br />
         <span className="text-brand-500 lg:text-brand-600">{HERO.titleAccent}</span>
-      </h1>
+      </p>
       <p className="mt-3 font-display text-lg font-bold uppercase tracking-wide text-white/90 sm:text-xl lg:text-zinc-800">{HERO.subline}</p>
       <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/75 lg:text-zinc-600">{HERO.intro}</p>
 

@@ -8,7 +8,8 @@
 // deliberately omitted until the business confirms them.
 
 export const HERO = {
-  eyebrow: "OEM & aftermarket parts sourcing",
+  /** Rendered as the homepage <h1>. */
+  eyebrow: "OEM & aftermarket auto parts, matched to your vehicle",
   titleTop: "Precision performance.",
   titleAccent: "Real parts.",
   subline: "For trucks, cars, SUVs, luxury & performance vehicles.",

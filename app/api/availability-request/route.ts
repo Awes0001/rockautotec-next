@@ -7,6 +7,7 @@ import { requestMeta } from "@/lib/server/request";
 import { isHoneypotFilled, rejectUntrustedPost } from "@/lib/server/public-guard";
 import { toE164 } from "@/lib/sms-consent";
 import type { WebOptInResult } from "@/lib/server/customers";
+import { formatAttribution, sanitizeAttribution } from "@/lib/attribution";
 
 type AvailabilityRequest = {
   firstName: string;
@@ -81,6 +82,11 @@ export async function POST(request: Request) {
   const raw = payload as Record<string, unknown>;
   const smsConsent = raw.smsConsent === "yes";
 
+  // Optional traffic source for reporting (lib/attribution.ts). Rebuilt from the untrusted body;
+  // a missing or malformed value never blocks the request.
+  const visit = sanitizeAttribution(raw.attribution);
+  const attribution = visit ? formatAttribution(visit) : undefined;
+
   const fieldLimits: [keyof AvailabilityRequest, number][] = [
     ["firstName", 80],
     ["lastName", 80],
@@ -143,6 +149,7 @@ export async function POST(request: Request) {
           vehicle: { year: data.year, make: data.make, model: data.model, vin: data.vin },
           partRequested: data.part,
           source: "web:availability-form",
+          attribution,
           smsConsent,
         },
         meta
@@ -171,6 +178,7 @@ export async function POST(request: Request) {
     `Vehicle: ${data.year} ${data.make} ${data.model}`,
     `VIN: ${data.vin || "Not provided"}`,
     `Requested part: ${data.part}`,
+    `Came from: ${attribution ?? "not recorded"}`,
     "",
     smsEmailLine(smsConsent, sms, meta.ip),
   ].join("\n");

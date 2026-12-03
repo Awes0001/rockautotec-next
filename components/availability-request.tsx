@@ -7,6 +7,8 @@ import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_TEL, quotePartValue, QUOTE_SECTI
 import SmsConsentCheckbox from "@/components/sms-consent-checkbox";
 import HoneypotField from "@/components/honeypot-field";
 import { NEXT_STEPS } from "@/lib/home-content";
+import { clearStoredVisit, readStoredVisit } from "@/components/attribution-tracker";
+import { shouldClearAfterSubmit } from "@/lib/attribution";
 
 const PHONE_NUMBER = BUSINESS_PHONE_DISPLAY;
 
@@ -55,7 +57,13 @@ function AvailabilityRequestForm() {
     const form = event.currentTarget;
     const formData = new FormData(form);
 
-    const payload = Object.fromEntries(formData.entries());
+    // How this visit reached the site (no personal data; see lib/attribution.ts). Optional: the
+    // request is accepted the same way without it.
+    const visit = readStoredVisit();
+    const payload = {
+      ...Object.fromEntries(formData.entries()),
+      ...(visit ? { attribution: visit } : {}),
+    };
 
     try {
       const response = await fetch("/api/availability-request", {
@@ -73,6 +81,10 @@ function AvailabilityRequestForm() {
           result.error || "Unable to submit your request. Please call us."
         );
       }
+
+      // The server has stored the request (with its attribution); the browser copy is no longer needed.
+      // Only a confirmed success clears it, so a failed attempt can be retried with the same attribution.
+      if (shouldClearAfterSubmit(response.ok, result)) clearStoredVisit();
 
       setSuccess(true);
       setMessage(

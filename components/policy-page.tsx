@@ -8,11 +8,14 @@ export default function PolicyPage({
   title,
   intro,
   sections,
+  updated = POLICIES_UPDATED,
   children,
 }: {
   title: string;
   intro: string;
   sections: { id: string; label: string }[];
+  /** "Last updated" date for a policy revised on its own; otherwise the shared POLICIES_UPDATED. */
+  updated?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -39,7 +42,7 @@ export default function PolicyPage({
           </div>
         </aside>
         <article className="policy max-w-3xl">
-          <p className="!mt-0 text-sm text-zinc-500">Last updated: {POLICIES_UPDATED}</p>
+          <p className="!mt-0 text-sm text-zinc-500">Last updated: {updated}</p>
           {children}
           <p className="!mt-12 border-t border-zinc-200 pt-6 text-sm text-zinc-500">
             Related policies: <Link href="/terms">Terms &amp; Conditions</Link> · <Link href="/sms-terms">SMS Terms</Link> ·{" "}
