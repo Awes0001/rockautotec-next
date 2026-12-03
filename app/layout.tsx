@@ -8,6 +8,7 @@ import Footer from "@/components/footer";
 import MobileCallBar from "@/components/mobile-call-bar";
 import FloatingCall from "@/components/floating-call";
 import CallTracker from "@/components/call-tracker";
+import AttributionTracker from "@/components/attribution-tracker";
 import { BUSINESS } from "@/lib/business";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -24,8 +25,9 @@ export const viewport: Viewport = {
   themeColor: "#e10600",
 };
 
+// Site default (homepage and any page without its own description). Kept under 160 characters.
 const DESCRIPTION =
-  "RockAutoTec sources OEM and aftermarket auto parts for mechanics, repair shops, fleets and vehicle owners across the US. Fitment is checked against your VIN or vehicle details and every order is quoted individually.";
+  "OEM and aftermarket auto parts for US cars, trucks and fleets. Send your VIN or vehicle details and we confirm fitment, price and availability in a quote.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS.siteUrl),
@@ -109,6 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ReviewTrustBar />
         <Navbar />
         <CallTracker />
+        <AttributionTracker />
         <main id="main-content">
           {children}
         </main>

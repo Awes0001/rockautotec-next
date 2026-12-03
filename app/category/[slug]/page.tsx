@@ -95,7 +95,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbs) }} />
       <PageHero
-        title={`${category} parts`}
+        title={CATEGORY_SEO[category].h1}
         eyebrow={vehicle ? `For your ${year} ${make} ${model}` : "Parts category"}
         description={`${types.length} part types. Tell us your vehicle and we confirm the correct part, brand options, availability and price in a personal quote.`}
         image={CATEGORY_IMAGES[category]}

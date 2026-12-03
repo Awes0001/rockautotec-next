@@ -5,6 +5,7 @@ import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, PART_TYPES_BY_CATEGORY
 import { CATEGORY_IMAGES } from "@/lib/category-images";
 import PageHero from "@/components/page-hero";
 import PartImage from "@/components/part-image";
+import PopularPartTypes from "@/components/popular-part-types";
 
 export const metadata: Metadata = {
   title: "All Parts Categories",
@@ -75,6 +76,12 @@ export default async function PartsPage({ searchParams }: Props) {
           </p>
         )}
       </section>
+
+      <PopularPartTypes
+        heading="Popular part types"
+        intro="Guides to the parts we're asked for most: what changes between versions, signs of wear, and what to send for an accurate quote."
+        vehicle={hasVehicle ? { year: year!, make: make!, model: model! } : undefined}
+      />
     </>
   );
 }

@@ -9,6 +9,8 @@ import {
   partTypePageFor,
 } from "../lib/part-type-content.ts";
 
+import { CATEGORY_SEO } from "../lib/category-content.ts";
+
 // lib/catalog.ts uses extensionless imports that Node's test runner can't resolve, so read the
 // catalog's category slugs and part-type templates from its source instead of importing it.
 const CATALOG = readFileSync(new URL("../lib/catalog.ts", import.meta.url), "utf8");
@@ -122,5 +124,34 @@ test("part-type pages: core returns are quote-specific, refunded only after supp
     assert.match(text, /quote/i, `${slug}: core terms come from the quote`);
     assert.match(text, /only (after|once) the supplier/i, `${slug}: refund only after supplier acceptance`);
     assert.doesNotMatch(text, /\b\d+[- ]days?\b|prepaid/i, `${slug}: no universal core deadline or prepaid label`);
+  }
+});
+
+test("category pages: titles fit, descriptions aren't truncated, H1s are unique and natural", () => {
+  const entries = Object.entries(CATEGORY_SEO);
+  assert.deepEqual(entries.map(([c]) => c).sort(), Object.keys(CATEGORY_SLUGS).sort(), "one entry per catalog category");
+  for (const [category, seo] of entries) {
+    assert.ok(seo.title.length <= 45, `${category}: title ${seo.title.length} chars (max 45 before "| RockAutoTec")`);
+    assert.ok(seo.description.length >= 120 && seo.description.length <= 160, `${category}: description ${seo.description.length} chars`);
+    assert.ok(seo.h1.length > 0 && seo.h1.length <= 40, `${category}: h1 length`);
+    assert.doesNotMatch(seo.h1, /\bparts parts\b|^brakes parts$/i, `${category}: awkward h1 "${seo.h1}"`);
+  }
+  for (const key of ["title", "description", "h1"] as const) {
+    const values = entries.map(([, s]) => s[key].toLowerCase());
+    assert.equal(new Set(values).size, values.length, `duplicate category ${key}`);
+  }
+  // Category titles and H1s must not collide with the part-type landing pages.
+  const landingTitles = new Set(PART_TYPE_PAGES.map((p) => p.title.toLowerCase()));
+  const landingH1s = new Set(PART_TYPE_PAGES.map((p) => p.h1.toLowerCase()));
+  for (const [category, seo] of entries) {
+    assert.ok(!landingTitles.has(seo.title.toLowerCase()), `${category}: title duplicates a landing page`);
+    assert.ok(!landingH1s.has(seo.h1.toLowerCase()), `${category}: h1 duplicates a landing page`);
+  }
+});
+
+test("category pages: no invented stock, price, shipping or guarantee claims", () => {
+  const banned = /\$\s?\d|\bin stock\b|same[- ]day|free shipping|guarantee|fast shipping|lowest price|best price|warehouse/i;
+  for (const [category, seo] of Object.entries(CATEGORY_SEO)) {
+    assert.doesNotMatch([seo.title, seo.h1, seo.description].join(" "), banned, `${category}: unsupported claim`);
   }
 });

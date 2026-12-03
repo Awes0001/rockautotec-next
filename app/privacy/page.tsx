@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
+// This policy has its own date (the other policy pages share POLICIES_UPDATED in lib/business.ts).
+// December 3, 2026: quote-request attribution disclosure added to "Cookies & analytics".
+const PRIVACY_POLICY_UPDATED = "December 3, 2026";
+
 const SECTIONS = [
   { id: "scope", label: "Scope" },
   { id: "collect", label: "Information we collect" },
@@ -31,6 +35,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       intro="How RockAutoTec LLC collects, uses, protects and shares your information — including your phone number and SMS consent."
       sections={SECTIONS}
+      updated={PRIVACY_POLICY_UPDATED}
     >
       <h2 id="scope">Scope</h2>
       <p>
@@ -140,6 +145,12 @@ export default function PrivacyPage() {
         and receive information such as pages viewed and clicks on our phone number. You can limit this through your
         browser settings, ad-personalization settings at Google, or the Google Analytics opt-out browser add-on. The
         &ldquo;My Garage&rdquo; feature saves vehicles you choose in your own browser&apos;s local storage only.
+      </p>
+      <p>
+        When you send a quote request, we also record how you reached our site (for example a search engine, an ad or
+        another website) and the first page you visited, so we can see which pages lead to requests. Your browser keeps
+        this in local storage until your request is sent or your next visit. If your browser sends a Global Privacy
+        Control signal, this information is not recorded.
       </p>
 
       <h2 id="security">How we protect information</h2>

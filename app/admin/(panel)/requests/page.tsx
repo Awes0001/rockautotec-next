@@ -6,6 +6,7 @@ import { toE164 } from "@/lib/sms-consent";
 import { updateRequestStatusAction } from "@/app/admin/actions";
 import ActionForm from "@/components/admin/action-form";
 import { Badge, PageTitle, RowLink, Table, Td, fmtDate } from "@/components/admin/ui";
+import { splitRequestSource } from "@/lib/attribution";
 
 export const metadata = { title: "Requests" };
 
@@ -56,7 +57,7 @@ export default async function RequestsPage({ searchParams }: Props) {
               <Td>
                 <p className="font-mono font-semibold">{r.reference}</p>
                 <p className="text-xs text-zinc-500">{fmtDate(r.created_at)}</p>
-                <p className="text-xs text-zinc-500">{r.source.replace("web:", "")}</p>
+                <RequestSource source={r.source} />
               </Td>
               <Td>
                 <RequestContact r={r} />
@@ -86,6 +87,24 @@ export default async function RequestsPage({ searchParams }: Props) {
           );
         })}
       </Table>
+    </>
+  );
+}
+
+/**
+ * The form the request came from (as before), and on its own wrapped line the traffic source when it
+ * was recorded (lib/attribution.ts). Older requests have no traffic source and show only the form.
+ */
+function RequestSource({ source }: { source: string }) {
+  const { form, attribution } = splitRequestSource(source);
+  return (
+    <>
+      <p className="text-xs text-zinc-500">{form}</p>
+      {attribution && (
+        <p className="mt-0.5 max-w-[15rem] text-[11px] leading-snug text-zinc-500 [overflow-wrap:anywhere]" title={attribution}>
+          {attribution}
+        </p>
+      )}
     </>
   );
 }

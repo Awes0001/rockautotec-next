@@ -4,6 +4,7 @@ import { audit } from "@/lib/server/audit";
 import { addVehicle, findOrCreateCustomer, recordWebSmsOptIn, type VehicleInput, type WebOptInResult } from "@/lib/server/customers";
 import { requestReference } from "@/lib/server/tokens";
 import type { RequestMeta } from "@/lib/server/request";
+import { requestSourceLabel } from "@/lib/attribution";
 
 export interface CustomerRequestInput {
   firstName: string;
@@ -16,6 +17,8 @@ export interface CustomerRequestInput {
   message?: string;
   /** Where the request came from, e.g. "web:availability-form" or "web:contact-form". */
   source: string;
+  /** Optional traffic source summary from lib/attribution.ts, e.g. "organic:google · landing /category/brakes". */
+  attribution?: string;
   smsConsent: boolean;
 }
 
@@ -41,7 +44,7 @@ export async function createCustomerRequest(input: CustomerRequestInput, meta: R
       insert into quote_requests
         (reference, customer_id, vehicle_id, part_requested, source, message, ip,
          contact_first_name, contact_last_name, contact_phone)
-      values (${reference}, ${customerId}, ${vehicleId}, ${input.partRequested}, ${input.source},
+      values (${reference}, ${customerId}, ${vehicleId}, ${input.partRequested}, ${requestSourceLabel(input.source, input.attribution)},
               ${input.message || null}, ${meta.ip},
               ${input.firstName}, ${input.lastName}, ${input.phone || null})
       returning id`;
@@ -62,7 +65,7 @@ export async function createCustomerRequest(input: CustomerRequestInput, meta: R
         action: "request.submitted",
         entityType: "quote_request",
         entityId: req.id,
-        details: { reference, source: input.source, sms },
+        details: { reference, source: input.source, attribution: input.attribution ?? null, sms },
         ip: meta.ip,
       },
       tx

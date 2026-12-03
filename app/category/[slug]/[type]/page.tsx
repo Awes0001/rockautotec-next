@@ -8,6 +8,7 @@ import { quoteHref } from "@/lib/quote";
 import { partTypeImage } from "@/lib/part-images";
 import { PART_TYPE_PAGES, partTypeHref, partTypePageFor } from "@/lib/part-type-content";
 import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
+import { CATEGORY_SEO } from "@/lib/category-content";
 import PageHero from "@/components/page-hero";
 import PartImage from "@/components/part-image";
 import ListingCard from "@/components/listing-card";
@@ -73,7 +74,7 @@ export default async function PartTypePage({ params, searchParams }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbs) }} />
       <PageHero
         title={page.h1}
-        eyebrow={vehicle ? `For your ${year} ${make} ${model}` : `${page.category} parts`}
+        eyebrow={vehicle ? `For your ${year} ${make} ${model}` : CATEGORY_SEO[page.category].h1}
         description={page.lede}
         crumbs={[
           { label: "All categories", href: "/parts" },

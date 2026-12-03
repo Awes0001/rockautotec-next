@@ -11,8 +11,12 @@ import type { Category } from "@/lib/catalog";
  */
 
 export interface CategorySeo {
-  /** Natural search phrase used in the <title>, e.g. "Brake Parts". */
+  /** Natural search phrase used in the <title>, e.g. "Brake Parts". At most 45 characters, so the
+   *  "| RockAutoTec" suffix still fits in Google's title width. */
   title: string;
+  /** Visible page heading (the page's only <h1>). */
+  h1: string;
+  /** Meta description, 120–160 characters so it isn't cut off in results. */
   description: string;
 }
 
@@ -27,68 +31,84 @@ export interface CategoryGuide {
 
 export const CATEGORY_SEO: Record<Category, CategorySeo> = {
   Brakes: {
-    title: "Brake Parts — Pads, Rotors, Calipers & ABS Sensors",
-    description: "Source OEM and aftermarket brake pads, rotors, calipers, drums, shoes, hoses and ABS sensors. RockAutoTec checks fitment against your VIN or brake package and quotes each part individually.",
+    title: "Brake Parts — Pads, Rotors & Calipers",
+    h1: "Brake parts",
+    description: "OEM and aftermarket brake pads, rotors, calipers, drums, hoses and ABS sensors. Fitment is checked against your VIN or brake package before we quote.",
   },
   Suspension: {
-    title: "Suspension & Steering Parts — Shocks, Struts, Control Arms",
-    description: "Source shocks, struts, control arms, ball joints, tie rod ends, sway bar links and wheel bearings. Fitment checked against your vehicle and drivetrain, quoted individually by RockAutoTec.",
+    title: "Suspension & Steering Parts",
+    h1: "Suspension & steering parts",
+    description: "Shocks, struts, control arms, ball joints, tie rod ends, sway bar links and wheel bearings, matched to your vehicle and drivetrain and quoted individually.",
   },
   Engine: {
-    title: "Engine Parts — Timing, Gaskets, Belts, Pumps & Mounts",
-    description: "Source engine parts including timing components, gaskets and seals, belts, pumps and engine mounts. RockAutoTec matches parts to your engine code and VIN before quoting.",
+    title: "Engine Parts — Timing, Gaskets & Mounts",
+    h1: "Engine parts",
+    description: "Timing components, gaskets and seals, belts, pumps and engine mounts from OEM and aftermarket brands, matched to your engine code and VIN before we quote.",
   },
   Cooling: {
-    title: "Cooling System Parts — Radiators, Thermostats, Fans & Hoses",
-    description: "Source radiators, thermostats, cooling fans, hoses and coolant. RockAutoTec checks fitment for your engine, transmission and options, then quotes each part individually.",
+    title: "Cooling System Parts — Radiators & Fans",
+    h1: "Cooling system parts",
+    description: "Radiators, thermostats, cooling fans, hoses and coolant from OEM and aftermarket brands, checked for your engine, transmission and options before we quote.",
   },
   Electrical: {
-    title: "Electrical Parts — Alternators, Starters, Batteries & Sensors",
-    description: "Source alternators, starters, batteries, sensors, switches, modules and wiring. RockAutoTec confirms connectors, ratings and fitment for your vehicle before quoting.",
+    title: "Alternators, Starters & Electrical Parts",
+    h1: "Electrical parts",
+    description: "Alternators, starters, batteries, sensors, switches, modules and wiring. Connectors, ratings and fitment are confirmed for your vehicle before we quote.",
   },
   "Fuel System": {
-    title: "Fuel System Parts",
-    description: "Source fuel pumps, fuel injectors, fuel filters, fuel tanks and throttle bodies. Fitment checked for your vehicle and quoted individually by RockAutoTec.",
+    title: "Fuel System Parts — Pumps & Injectors",
+    h1: "Fuel system parts",
+    description: "Fuel pumps, injectors, filters, tanks and throttle bodies from OEM and aftermarket brands, matched to your engine and fuel system and quoted individually.",
   },
   Ignition: {
     title: "Spark Plugs & Ignition Parts",
-    description: "Source spark plugs, glow plugs, ignition components, sensors and wiring. Fitment checked against your engine and quoted individually by RockAutoTec.",
+    h1: "Spark plugs & ignition parts",
+    description: "Spark plugs, glow plugs, ignition components, sensors and wiring from OEM and aftermarket brands, checked against your engine code and quoted individually.",
   },
   Exhaust: {
-    title: "Exhaust Parts",
-    description: "Source catalytic converters, mufflers, exhaust pipes, manifolds, gaskets and sensors. Fitment checked for your vehicle and quoted individually by RockAutoTec.",
+    title: "Exhaust Parts — Mufflers, Pipes & Manifolds",
+    h1: "Exhaust parts",
+    description: "Catalytic converters, mufflers, exhaust pipes, manifolds, gaskets and sensors, matched to your vehicle and its emissions details and quoted individually.",
   },
   Lighting: {
     title: "Automotive Lighting Parts",
-    description: "Source automotive lighting parts, lighting modules and switches. Fitment checked for your vehicle and trim, quoted individually by RockAutoTec.",
+    h1: "Automotive lighting parts",
+    description: "Automotive lighting, lighting modules and switches from OEM and aftermarket brands, checked for your vehicle, trim and options and quoted individually.",
   },
   "Body Parts": {
-    title: "Auto Body Parts",
-    description: "Source body panels, bumper components, mirrors, door hardware, hood parts and wiper blades. Fitment and trim checked for your vehicle and quoted individually by RockAutoTec.",
+    title: "Auto Body Parts — Panels, Bumpers & Mirrors",
+    h1: "Auto body parts",
+    description: "Body panels, bumper components, mirrors, door hardware, hood parts and wiper blades, matched to your vehicle, trim and options and quoted individually.",
   },
   "Tires & Wheels": {
-    title: "Tire & Wheel Parts",
-    description: "Source tires, wheels, TPMS sensors and wheel hardware. Size and fitment checked for your vehicle and quoted individually by RockAutoTec.",
+    title: "Tire & Wheel Parts — Wheels, TPMS & Hardware",
+    h1: "Tire & wheel parts",
+    description: "Tires, wheels, TPMS sensors and wheel hardware. Size, bolt pattern and fitment are checked for your vehicle before RockAutoTec quotes each part.",
   },
   Performance: {
-    title: "Performance Parts",
-    description: "Source engine, intake and exhaust, suspension, brake and drivetrain performance parts. Fitment and compatibility checked for your vehicle and quoted individually by RockAutoTec.",
+    title: "Performance Parts — Engine, Intake & Exhaust",
+    h1: "Performance parts",
+    description: "Engine, intake and exhaust, suspension, brake and drivetrain performance parts. Compatibility with your vehicle is checked before each part is quoted.",
   },
   "Towing & Hauling": {
-    title: "Towing & Hauling Parts",
-    description: "Source hitches, towing wiring, towing mirrors and bed accessories for trucks and SUVs. Fitment checked for your vehicle and quoted individually by RockAutoTec.",
+    title: "Towing & Hauling Parts — Hitches & Wiring",
+    h1: "Towing & hauling parts",
+    description: "Hitches, towing wiring, towing mirrors and bed accessories for trucks and SUVs, matched to your vehicle and quoted individually by RockAutoTec.",
   },
   "Climate Control": {
-    title: "A/C & Heating Parts",
-    description: "Source A/C components, blower motors, heater parts and climate controls. Fitment checked for your vehicle and climate system and quoted individually by RockAutoTec.",
+    title: "Car A/C & Heating Parts",
+    h1: "A/C & heating parts",
+    description: "A/C components, blower motors, heater parts, climate controls and cabin filters, matched to your vehicle and climate system and quoted individually.",
   },
   Drivetrain: {
-    title: "Drivetrain Parts — Axles, Differentials, Drive Shafts",
-    description: "Source CV axles, differential parts, drive shafts, transfer case parts and drivetrain fluids. RockAutoTec checks your drivetrain and axle details before quoting.",
+    title: "Drivetrain Parts — CV Axles & Differentials",
+    h1: "Drivetrain parts",
+    description: "CV axles, differential parts, drive shafts, transfer case parts and drivetrain fluids, checked against your drivetrain and axle details before we quote.",
   },
   "Filters & Maintenance": {
     title: "Filters & Maintenance Parts",
-    description: "Source oil, air, cabin, fuel and transmission filters, engine oil and fluids. Fitment checked for your engine and quoted individually by RockAutoTec.",
+    h1: "Filters & maintenance parts",
+    description: "Oil, air, cabin, fuel and transmission filters plus engine oil and fluids, matched to your engine and service specification and quoted individually.",
   },
 };
 

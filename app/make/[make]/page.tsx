@@ -5,6 +5,7 @@ import { Car, ChevronRight, ArrowLeft, Search } from "lucide-react";
 import { MAKES_BY_SLUG, MAKE_SLUGS } from "@/lib/makes";
 import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog";
 import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
+import PopularPartTypes from "@/components/popular-part-types";
 
 // ── Category quick-links ──────────────────────────────────────────────────────
 
@@ -193,6 +194,13 @@ export default async function MakePage({ params }: Props) {
             })}
           </div>
         </section>
+
+        {/* ── Frequently replaced parts (links to the part-type guides) ──── */}
+        <PopularPartTypes
+          className=""
+          heading="Frequently replaced parts"
+          intro={`General guides to common replacement parts. Send your ${makeName}'s model, year and VIN and a specialist confirms the exact part for it in your quote.`}
+        />
 
         {/* ── Shop by Category ───────────────────────────────────────────── */}
         <section>
