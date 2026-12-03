@@ -8,7 +8,7 @@ Last reviewed: December 2, 2026. Canonical host: `https://www.rockautotec.com` (
 | --- | --- | --- | --- |
 | Home `/` | Yes | Yes | Main brand and service page. |
 | Catalog hub `/parts` | Yes | Yes | Links to every category. |
-| Category `/category/[slug]` (16) | Yes | Yes | Main landing pages for part searches such as "brake parts". Six have a fitment guide (brakes, suspension, engine, cooling, electrical, drivetrain/transmission). |
+| Category `/category/[slug]` (16) | Yes | Yes | Main landing pages for part searches such as "brake parts". All 16 have a fitment guide (`CATEGORY_GUIDES` in `lib/category-content.ts`). The ten added in SEO Priority 2 also explain each catalog part type and list buying considerations. |
 | Part-type landing pages `/category/[slug]/[type]` (12) | Yes | Yes | Landing pages for part-type searches such as "brake pads" or "front pad". Content lives in `lib/part-type-content.ts`. See "Part-type landing pages" below. |
 | Vehicle make `/make/[make]` (26) | Yes | Yes | Landing pages for "Ford parts" style searches, with model and category links. |
 | Brand `/brand/[brand]` (10) | **No** (`noindex, follow`) | No | No brand × part-type combination is supplier-confirmed yet, so brand pages show no listings (only "Brand options are confirmed in your quote"). Kept out of the index until supplier-confirmed data exists; then add it to `lib/verified-listings.ts` and re-index. |

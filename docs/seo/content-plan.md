@@ -23,6 +23,15 @@ Each of these category pages now has a fitment guide ("Getting the right … par
 | Electrical parts | `/category/electrical` |
 | Transmission and drivetrain | `/category/drivetrain`. The catalog has no separate transmission category, so the guide explains that transmission parts are requested with the VIN and transmission code. |
 
+**SEO Priority 2 (December 2026):** the other ten categories now have a guide too: fuel system, ignition, exhaust, lighting, body parts, tires and wheels, performance, towing and hauling, A/C and heating, and filters and maintenance. Each also has:
+
+- a header summary;
+- "What's in this category", which explains every catalog part type in that category (`tests/seo-content.test.mts` checks the list against `lib/catalog.ts`);
+- "Before you buy", with compatibility, legal (for example CARB for converters and performance parts, FMVSS 108 for lighting, EPA Section 609 for A/C) and diagnosis points;
+- "Useful pages" links to related part-type landing pages and policy sections.
+
+The tests require at least 250 words per guide, no repeated sentences across guides and landing pages, valid links and no stock, price, shipping-time or guarantee claims. Like the landing pages, these guides should be read by someone with hands-on repair experience. Nothing on the site claims they have been.
+
 There are also 12 part-type landing pages with their own copy, in `lib/part-type-content.ts`: brake pads, brake rotors, brake calipers, shocks, struts, control arms, ball joints, wheel bearings, alternators, starters, radiators and thermostats. See `indexing-strategy.md`. Add more part types only when there's genuine content for them, and keep each one at 250 words or more of copy written for that page.
 
 ## Next pages, in priority order
