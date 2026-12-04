@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PolicyPage from "@/components/policy-page";
 import { GarageManager } from "@/components/my-garage";
@@ -7,10 +8,11 @@ import { POLICY } from "@/lib/policy";
 import { quoteHref } from "@/lib/quote";
 
 export const metadata: Metadata = {
-  title: "Fitment Help & Fitment Guarantee",
-  description:
-    "How RockAutoTec confirms part fitment using your VIN and vehicle details, where to find your VIN, and the terms of our Fitment Guarantee.",
-  alternates: { canonical: "/fitment" },
+  ...pageMetadata({
+    title: "Fitment Help & Fitment Guarantee",
+    description: "How RockAutoTec confirms part fitment using your VIN and vehicle details, where to find your VIN, and the terms of our Fitment Guarantee.",
+    path: "/fitment",
+  }),
 };
 
 const SECTIONS = [
@@ -24,6 +26,7 @@ const SECTIONS = [
 export default function FitmentPage() {
   return (
     <PolicyPage
+      path="/fitment"
       title="Fitment Help"
       intro="Getting the right part the first time starts with accurate vehicle details. Here's how we confirm fitment — and what happens if we get it wrong."
       sections={SECTIONS}
@@ -47,7 +50,11 @@ export default function FitmentPage() {
         <li>On the sticker inside the driver&apos;s door jamb.</li>
         <li>On your vehicle registration, title or insurance card.</li>
       </ul>
-      <p>A VIN is 17 characters and never contains the letters I, O or Q.</p>
+      <p>
+        A VIN is 17 characters and never contains the letters I, O or Q. Our guide to{" "}
+        <Link href="/guides/parts-by-vin">finding car parts by VIN</Link> explains what each part of the VIN means and when we
+        need more details, such as the build date or a photo of the old part.
+      </p>
 
       <h2 id="garage">My Garage</h2>
       <p>Save your vehicles in this browser to speed up future searches. Saved vehicles stay on this device only.</p>

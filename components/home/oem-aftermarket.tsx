@@ -49,6 +49,13 @@ export default function OemAftermarket() {
             </div>
           </article>
         </div>
+        <p className="mt-5 text-sm text-zinc-600">
+          Not sure which to choose? Read{" "}
+          <Link href="/guides/oem-vs-aftermarket-parts" className="font-semibold text-brand-700 underline">
+            OEM vs aftermarket parts: how to choose
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );

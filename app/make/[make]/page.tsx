@@ -14,7 +14,7 @@ import { CATEGORIES, CATEGORY_SLUGS, type Category } from "@/lib/catalog";
 import { CATEGORY_SEO } from "@/lib/category-content";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
-import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdString, pageMetadata } from "@/lib/seo";
 import PopularPartTypes from "@/components/popular-part-types";
 
 interface Props {
@@ -25,11 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { make } = await params;
   const data = MAKES_BY_SLUG[make];
   if (!data) return { title: "Make not found", robots: { index: false } };
-  return {
-    title: `${data.name} Parts — OEM & Aftermarket`,
-    description: data.description,
-    alternates: { canonical: `/make/${make}` },
-  };
+  return pageMetadata({ title: `${data.name} Parts — OEM & Aftermarket`, description: data.description, path: `/make/${make}` });
 }
 
 /** "A", "A and B", "A, B and C" */

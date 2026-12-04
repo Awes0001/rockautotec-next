@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PolicyPage from "@/components/policy-page";
 import { BUSINESS } from "@/lib/business";
 import { POLICY } from "@/lib/policy";
 
 export const metadata: Metadata = {
-  title: "Refund Policy",
-  description:
-    "When RockAutoTec issues refunds, how much, how long it takes and how refunds are verified and returned to the original payment method.",
-  alternates: { canonical: "/refunds" },
+  ...pageMetadata({
+    title: "Refund Policy",
+    description: "When RockAutoTec issues refunds, how much, how long it takes and how refunds are verified and returned to the original payment method.",
+    path: "/refunds",
+  }),
 };
 
 const SECTIONS = [
@@ -25,6 +27,7 @@ const SECTIONS = [
 export default function RefundsPage() {
   return (
     <PolicyPage
+      path="/refunds"
       title="Refund Policy"
       intro="How and when refunds are issued for RockAutoTec orders, and how we confirm them."
       sections={SECTIONS}

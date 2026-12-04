@@ -15,7 +15,7 @@ export default function SearchStrip() {
         <div className="panel grid gap-5 p-4 shadow-[0_20px_50px_rgba(15,23,42,0.16)] sm:p-6 lg:grid-cols-[230px_1fr_auto] lg:items-start lg:gap-6">
           <div>
             <h2 id="find-parts-title" className="font-display text-2xl font-extrabold uppercase leading-[0.95] tracking-tight text-zinc-900">
-              Find the right part
+              Find the right part{" "}
               <span className="block text-brand-600">for your vehicle</span>
             </h2>
             <p className="mt-2 text-xs text-zinc-500">Choose your vehicle to browse parts, or send us the details for a checked quote.</p>

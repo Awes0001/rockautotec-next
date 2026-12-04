@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { MAKES } from "@/lib/makes";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, PART_TYPES_BY_CATEGORY, getPartTypesByCategory } from "@/lib/catalog";
@@ -8,9 +10,11 @@ import PartImage from "@/components/part-image";
 import PopularPartTypes from "@/components/popular-part-types";
 
 export const metadata: Metadata = {
-  title: "All Parts Categories",
-  description: `Browse ${CATEGORIES.length} parts categories RockAutoTec sources — brakes, suspension, engine, cooling, electrical and more. Fitment, price and availability are confirmed in your quote.`,
-  alternates: { canonical: "/parts" },
+  ...pageMetadata({
+    title: "All Parts Categories",
+    description: `Browse ${CATEGORIES.length} auto parts categories: brakes, suspension, engine, cooling, electrical and more. Fitment, price and availability are confirmed in your quote.`,
+    path: "/parts",
+  }),
 };
 
 interface Props {
@@ -33,6 +37,7 @@ export default async function PartsPage({ searchParams }: Props) {
             : `${Object.values(PART_TYPES_BY_CATEGORY).reduce((n, t) => n + t.length, 0)} part types across ${CATEGORIES.length} categories. Fitment, brand options, price and availability are confirmed for your vehicle in your quotation.`
         }
         crumbs={[{ label: "All categories" }]}
+        path="/parts"
       >
         <Link href="/search" className="mt-6 flex max-w-xl items-center gap-3 rounded-lg border border-zinc-300 bg-white px-4 py-3 text-sm text-zinc-500 shadow-sm hover:border-zinc-500">
           <Search className="h-4 w-4 text-brand-600" /> Search by part name, part number or brand…
@@ -75,6 +80,24 @@ export default async function PartsPage({ searchParams }: Props) {
             <Link href="/#find-parts" className="font-semibold text-brand-700 underline">Change vehicle</Link>
           </p>
         )}
+      </section>
+
+      <section className="container-site pb-12" aria-labelledby="shop-by-make">
+        <h2 id="shop-by-make" className="h-display text-2xl text-zinc-900 sm:text-3xl">Shop by vehicle make</h2>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {MAKES.map((m) => (
+            <li key={m.slug}>
+              <Link href={`/make/${m.slug}`} className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-navy-900">
+                {m.name} parts
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-zinc-600">
+          Not sure which part you need? Read our <Link href="/guides" className="font-semibold text-brand-700 underline">parts guides</Link>, including{" "}
+          <Link href="/guides/oem-vs-aftermarket-parts" className="font-semibold text-brand-700 underline">OEM vs aftermarket parts</Link> and{" "}
+          <Link href="/guides/parts-by-vin" className="font-semibold text-brand-700 underline">finding parts by VIN</Link>.
+        </p>
       </section>
 
       <PopularPartTypes

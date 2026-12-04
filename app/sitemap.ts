@@ -3,11 +3,13 @@ import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog";
 import { MAKE_SLUGS } from "@/lib/makes";
 import { absoluteUrl } from "@/lib/seo";
 import { PART_TYPE_PAGES, partTypeHref } from "@/lib/part-type-content";
+import { GUIDES } from "@/lib/guides";
 
 /**
  * Sitemap of the pages we want Google to index — see docs/seo/indexing-strategy.md.
  *
- * Included: home, catalog hub, category and vehicle make landing pages, the 12 part-type landing
+ * Included: home, catalog hub, category and vehicle make landing pages, the parts guides
+ * (lib/guides.ts), the 12 part-type landing
  * pages (lib/part-type-content.ts), and the business and policy pages customers rely on.
  *
  * Deliberately excluded:
@@ -29,6 +31,7 @@ const STATIC_PATHS = [
   "/parts",
   "/fleet",
   "/fitment",
+  "/guides",
   "/about",
   "/contact",
   "/reviews",
@@ -47,6 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CATEGORIES.map((cat) => `/category/${CATEGORY_SLUGS[cat]}`),
     ...MAKE_SLUGS.map((slug) => `/make/${slug}`),
     ...PART_TYPE_PAGES.map((page) => partTypeHref(page)),
+    ...GUIDES.map((g) => `/guides/${g.slug}`),
   ];
   return paths.map((path) => ({ url: absoluteUrl(path) }));
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ClipboardCheck, Phone, ScanLine, ShieldCheck } from "lucide-react";
@@ -7,10 +8,11 @@ import { quoteHref } from "@/lib/quote";
 import PageHero from "@/components/page-hero";
 
 export const metadata: Metadata = {
-  title: "About RockAutoTec",
-  description:
-    "RockAutoTec LLC is a US-focused OEM and aftermarket auto parts sourcing company serving mechanics, repair shops, fleets and vehicle owners.",
-  alternates: { canonical: "/about" },
+  ...pageMetadata({
+    title: "About RockAutoTec",
+    description: "RockAutoTec LLC is a US-focused OEM and aftermarket auto parts sourcing company serving mechanics, repair shops, fleets and vehicle owners.",
+    path: "/about",
+  }),
 };
 
 const PRINCIPLES = [
@@ -28,6 +30,7 @@ export default function AboutPage() {
         eyebrow="Who we are"
         description={`${BUSINESS.legalName} sources OEM and aftermarket auto parts for mechanics, repair shops, fleet buyers and vehicle owners across the United States.`}
         crumbs={[{ label: "About" }]}
+        path="/about"
       />
       <section className="container-site grid items-center gap-10 py-14 lg:grid-cols-2">
         <div>

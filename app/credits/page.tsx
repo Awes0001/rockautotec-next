@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHero from "@/components/page-hero";
 import { HERO_IMAGES, MAKE_LOGO_CREDITS, PART_PHOTO_CREDITS, VEHICLE_PHOTO_CREDITS, type ImageCredit } from "@/lib/image-credits";
 
 export const metadata: Metadata = {
-  title: "Photo Credits",
-  description: "Sources, photographers and licenses for the photographs and logos used on the RockAutoTec website.",
-  alternates: { canonical: "/credits" },
+  ...pageMetadata({
+    title: "Photo Credits",
+    description: "Sources, photographers and licenses for the photographs and logos used on the RockAutoTec website.",
+    path: "/credits",
+  }),
 };
 
 function CreditTable({ rows }: { rows: ImageCredit[] }) {

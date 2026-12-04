@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { CheckCircle, Loader2, Send } from "lucide-react";
 import SmsConsentCheckbox from "@/components/sms-consent-checkbox";
 import HoneypotField from "@/components/honeypot-field";
+import { trackLead } from "@/lib/analytics-events";
 
 /** Contact / fleet inquiry form posting to /api/contact, with optional SMS consent. */
 export default function ContactForm({
@@ -37,6 +38,7 @@ export default function ContactForm({
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "We couldn't send your message. Please call us.");
       setStatus("sent");
+      trackLead(window.location.pathname === "/fleet" ? "fleet" : "contact");
       setMessage(
         data.reference
           ? `Message received — your reference is ${data.reference}. We'll reply by email or phone.`

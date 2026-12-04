@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PolicyPage from "@/components/policy-page";
 import { BUSINESS } from "@/lib/business";
 
 export const metadata: Metadata = {
-  title: "Warranty Policy",
-  description:
-    "How manufacturer warranties apply to parts sourced by RockAutoTec, what is excluded, and how we help you make a warranty claim.",
-  alternates: { canonical: "/warranty" },
+  ...pageMetadata({
+    title: "Warranty Policy",
+    description: "How manufacturer warranties apply to parts sourced by RockAutoTec, what is excluded, and how we help you make a warranty claim.",
+    path: "/warranty",
+  }),
 };
 
 const SECTIONS = [
@@ -21,6 +23,7 @@ const SECTIONS = [
 export default function WarrantyPage() {
   return (
     <PolicyPage
+      path="/warranty"
       title="Warranty Policy"
       intro="Parts we source are covered by their manufacturer's warranty. We help you make the claim."
       sections={SECTIONS}

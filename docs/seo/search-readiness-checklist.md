@@ -12,7 +12,7 @@
 
 ## 2. Submit the sitemap
 
-- [ ] After this branch is deployed, open https://www.rockautotec.com/sitemap.xml and check that it lists 68 URLs, all starting `https://www.rockautotec.com/`, with no `/part/` or `/brand/` URLs. Twelve of them are the part-type landing pages under `/category/<category>/<part-type>`.
+- [ ] After this branch is deployed, open https://www.rockautotec.com/sitemap.xml and check that it lists 74 URLs, all starting `https://www.rockautotec.com/`, with no `/part/` or `/brand/` URLs. Twelve of them are the part-type landing pages under `/category/<category>/<part-type>`, and six are the guides hub and guides under `/guides`.
 - [ ] In Search Console, go to **Sitemaps**, enter `sitemap.xml` and click **Submit**.
 - [ ] After a few days, check that the status is **Success** and that "Discovered pages" roughly matches the sitemap.
 - robots.txt already points to the sitemap (`public/robots.txt`).
@@ -52,7 +52,7 @@
 - [ ] Confirm that GA4 is receiving data. The site loads GA4 (`G-QMTF5JVRYW`) and the Google Ads tag through `components/analytics.tsx` on all public pages. Check **Realtime** while you browse the live site.
 - [ ] In GA4, go to **Admin → Product links → Search Console links** and link the property. This adds the Search Console reports under **Reports → Search Console**.
 - [ ] To see organic traffic, open **Reports → Acquisition → Traffic acquisition** and filter on "Session default channel group = Organic Search".
-- [ ] Mark the quote-request submission and phone-call click as **key events**, if they're tracked, so organic leads can be counted, not just visits. Check which events `components/analytics.tsx` and `components/call-tracker.tsx` actually send before relying on them.
+- [ ] Mark `generate_lead` as a **key event** (Admin → Data display → Events, or Key events), so organic leads are counted, not just visits. The site sends it when a quote request or message is accepted. `phone_call_click` can be a second key event. See `measurement-plan.md`.
 
 ## 8. After launch, monthly
 

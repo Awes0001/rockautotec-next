@@ -12,6 +12,7 @@ const HELP_LINKS: [string, string][] = [
   ["Request a Quote", quoteHref({ name: "" })],
   ["Order Status", "/orders"],
   ["Fitment Help", "/fitment"],
+  ["Parts Guides", "/guides"],
   ["Fleet & Commercial", "/fleet"],
   ["Contact Us", "/contact"],
   ["About RockAutoTec", "/about"],

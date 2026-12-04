@@ -10,6 +10,7 @@ import {
 } from "../lib/part-type-content.ts";
 
 import { CATEGORY_GUIDES, CATEGORY_SEO } from "../lib/category-content.ts";
+import { GUIDES } from "../lib/guides.ts";
 
 // lib/catalog.ts uses extensionless imports that Node's test runner can't resolve, so read the
 // catalog's category slugs and part-type templates from its source instead of importing it.
@@ -68,7 +69,7 @@ test("part-type pages: unique slugs, titles, descriptions and h1s", () => {
   }
   for (const p of PART_TYPE_PAGES) {
     assert.ok(p.title.length <= 50, `${p.slug}: title too long for "| RockAutoTec" suffix (${p.title.length})`);
-    assert.ok(p.description.length >= 110 && p.description.length <= 200, `${p.slug}: description length ${p.description.length}`);
+    assert.ok(p.description.length >= 120 && p.description.length <= 160, `${p.slug}: description length ${p.description.length}`);
   }
 });
 
@@ -165,11 +166,8 @@ for (const key of TEMPLATE_TYPES) {
   TYPES_BY_CATEGORY.set(category, [...(TYPES_BY_CATEGORY.get(category) ?? []), type]);
 }
 
-/** The 10 categories that had no guide before SEO Priority 2. */
-const PRIORITY_2_CATEGORIES = [
-  "Lighting", "Tires & Wheels", "Towing & Hauling", "Ignition", "Climate Control",
-  "Performance", "Exhaust", "Fuel System", "Body Parts", "Filters & Maintenance",
-];
+/** Every catalog category has a full guide (the original six were brought up to the Priority 2 standard). */
+const ALL_CATEGORIES = Object.keys(CATEGORY_SLUGS);
 
 const guideText = (g: NonNullable<(typeof CATEGORY_GUIDES)[keyof typeof CATEGORY_GUIDES]>) =>
   [
@@ -182,8 +180,8 @@ test("category guides: every catalog category has one", () => {
   assert.deepEqual(Object.keys(CATEGORY_GUIDES).sort(), Object.keys(CATEGORY_SLUGS).sort());
 });
 
-test("category guides: the 10 Priority 2 guides explain exactly the catalog's part types", () => {
-  for (const category of PRIORITY_2_CATEGORIES) {
+test("category guides: every guide explains exactly the catalog's part types", () => {
+  for (const category of ALL_CATEGORIES) {
     const g = CATEGORY_GUIDES[category as keyof typeof CATEGORY_GUIDES];
     assert.ok(g?.summary && g.covers && g.considerations && g.considerations.length >= 2, `${category}: summary, covers and considerations`);
     assert.deepEqual(
@@ -194,8 +192,8 @@ test("category guides: the 10 Priority 2 guides explain exactly the catalog's pa
   }
 });
 
-test("category guides: at least 250 words of copy for each Priority 2 guide", () => {
-  for (const category of PRIORITY_2_CATEGORIES) {
+test("category guides: at least 250 words of copy for every guide", () => {
+  for (const category of ALL_CATEGORIES) {
     const words = guideText(CATEGORY_GUIDES[category as keyof typeof CATEGORY_GUIDES]!).split(/\s+/).filter(Boolean).length;
     assert.ok(words >= 250, `${category}: only ${words} words`);
   }
@@ -218,6 +216,7 @@ test("category guides: no sentence repeated across guides or landing pages", () 
 
 test("category guides: related categories and links point to real pages", () => {
   const landingHrefs = new Set(PART_TYPE_PAGES.map((p) => partTypeHref(p)));
+  const guideHrefs = new Set(GUIDES.map((g) => `/guides/${g.slug}`));
   const pages: Record<string, string> = {
     "/fitment": "../app/fitment/page.tsx",
     "/fleet": "../app/fleet/page.tsx",
@@ -231,6 +230,7 @@ test("category guides: related categories and links point to real pages", () => 
     for (const { href } of g.links ?? []) {
       const [path, anchor] = href.split("#");
       if (landingHrefs.has(path)) continue;
+      if (guideHrefs.has(path)) continue;
       assert.ok(path in pages, `${category}: unknown link ${href}`);
       if (anchor) {
         const source = readFileSync(new URL(pages[path], import.meta.url), "utf8");
@@ -244,5 +244,17 @@ test("category guides: no invented stock, price, shipping-time, guarantee or rev
   const banned = /\$\s?\d|\bin stock\b|same[- ]day|free shipping|guarantee|fast shipping|lowest price|best price|warehouse|\bwe stock\b|ships? (today|within)|\b\d+[- ](business )?days?\b|\b\d{2,3},?\d{3}\s?(miles|mi)\b|mechanic[- ]reviewed|certified mechanic|ase[- ]certified/i;
   for (const [category, g] of Object.entries(CATEGORY_GUIDES)) {
     assert.doesNotMatch(guideText(g), banned, `${category}: unsupported claim`);
+  }
+});
+
+test("metadata: every indexable page sets its own share tags through pageMetadata", () => {
+  const pages = ["parts", "fleet", "fitment", "about", "contact", "reviews", "shipping", "returns", "refunds", "warranty",
+    "sms-terms", "privacy", "terms", "credits", "make/[make]", "category/[slug]", "category/[slug]/[type]"];
+  for (const p of pages) {
+    const src = readFileSync(new URL(`../app/${p}/page.tsx`, import.meta.url), "utf8");
+    assert.match(src, /pageMetadata\(/, `${p}: use pageMetadata so Open Graph and Twitter tags match the page`);
+    assert.doesNotMatch(src, /openGraph:/, `${p}: a bare openGraph object drops the share image`);
+    const desc = src.match(/description: (["`])([^"`]+)\1/)?.[2];
+    if (desc) assert.ok(desc.replace(/\$\{[^}]+\}/g, "16").length <= 160, `${p}: description ${desc.length} chars`);
   }
 });

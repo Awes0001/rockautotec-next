@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PolicyPage from "@/components/policy-page";
 import { BUSINESS } from "@/lib/business";
 import SmsTermsContent from "@/components/sms-terms-content";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions and SMS Terms",
-  description:
-    "Terms for RockAutoTec quotations, order requests, payments, shipping and returns, plus our SMS Terms: message types, frequency, fees, opt-in, STOP and HELP.",
-  alternates: { canonical: "/terms" },
+  ...pageMetadata({
+    title: "Terms & Conditions and SMS Terms",
+    description: "Terms for RockAutoTec quotations, order requests, payments, shipping and returns, plus our SMS Terms: message types, frequency, fees, opt-in, STOP and HELP.",
+    path: "/terms",
+  }),
 };
 
 const SECTIONS = [
@@ -30,6 +32,7 @@ const SECTIONS = [
 export default function TermsPage() {
   return (
     <PolicyPage
+      path="/terms"
       title="Terms & Conditions"
       intro="The terms that apply to quotations, order requests, payments and text messages from RockAutoTec LLC."
       sections={SECTIONS}

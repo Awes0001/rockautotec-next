@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PolicyPage from "@/components/policy-page";
 import { BUSINESS } from "@/lib/business";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "How RockAutoTec LLC collects, uses, protects and shares personal information, phone numbers and SMS consent.",
-  alternates: { canonical: "/privacy" },
+  ...pageMetadata({
+    title: "Privacy Policy",
+    description: "How RockAutoTec LLC collects, uses, protects and shares personal information, including phone numbers, SMS consent, analytics data and your privacy choices.",
+    path: "/privacy",
+  }),
 };
 
 // This policy has its own date (the other policy pages share POLICIES_UPDATED in lib/business.ts).
@@ -32,6 +34,7 @@ const SECTIONS = [
 export default function PrivacyPage() {
   return (
     <PolicyPage
+      path="/privacy"
       title="Privacy Policy"
       intro="How RockAutoTec LLC collects, uses, protects and shares your information — including your phone number and SMS consent."
       sections={SECTIONS}

@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHero from "@/components/page-hero";
 import ReviewForm from "@/components/review-form";
 import ReviewCard, { Stars } from "@/components/review-card";
 import { listApprovedReviews, reviewSummary } from "@/lib/server/reviews";
 
 export const metadata: Metadata = {
-  title: "Customer Reviews",
-  description: "Genuine, staff-approved reviews from RockAutoTec customers — and a form to share your own experience.",
-  alternates: { canonical: "/reviews" },
+  ...pageMetadata({
+    title: "Customer Reviews",
+    description: "Reviews from RockAutoTec customers, published after staff moderation, and a form to share your own experience of a quote or order with us.",
+    path: "/reviews",
+  }),
 };
 
 // Approved reviews change when staff moderate them, so render on request.
@@ -22,6 +25,7 @@ export default async function ReviewsPage() {
         eyebrow="Genuine feedback only"
         description="We publish reviews from real customers after our team checks them. Reviews linked to a paid, shipped order are marked “Verified purchase”. We never pay for or invent reviews."
         crumbs={[{ label: "Customer reviews" }]}
+        path="/reviews"
       >
         {summary.count > 0 && summary.average !== null && (
           <div className="mt-5 flex items-center gap-3">

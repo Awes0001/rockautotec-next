@@ -26,3 +26,36 @@ export function breadcrumbJsonLd(items: [name: string, path: string][]) {
 export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+/** Default share image (Open Graph and Twitter), also used by the root layout. */
+export const DEFAULT_SHARE_IMAGE = {
+  url: "/images/hero-performance-garage.webp",
+  width: 1600,
+  height: 1067,
+  alt: "Performance car in a workshop garage",
+};
+
+/**
+ * Title, description, canonical and matching Open Graph / Twitter tags for one page.
+ * Next.js replaces (doesn't merge) the layout's `openGraph` and `twitter` objects when a page sets
+ * its own, and without them a page shares the home page's title, description and URL. Use this on
+ * every indexable page so the shared card always matches the page.
+ */
+export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }) {
+  const shareTitle = `${title} | RockAutoTec`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website" as const,
+      locale: "en_US",
+      siteName: "RockAutoTec",
+      url: path,
+      title: shareTitle,
+      description,
+      images: [DEFAULT_SHARE_IMAGE],
+    },
+    twitter: { card: "summary_large_image" as const, title: shareTitle, description, images: [DEFAULT_SHARE_IMAGE.url] },
+  };
+}
