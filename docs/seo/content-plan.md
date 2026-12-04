@@ -36,6 +36,22 @@ The tests require at least 250 words per guide, no repeated sentences across gui
 
 There are also 12 part-type landing pages with their own copy, in `lib/part-type-content.ts`: brake pads, brake rotors, brake calipers, shocks, struts, control arms, ball joints, wheel bearings, alternators, starters, radiators and thermostats. See `indexing-strategy.md`. Add more part types only when there's genuine content for them, and keep each one at 250 words or more of copy written for that page.
 
+## Published guides (December 2026)
+
+Five guides are live under `/guides`. The content is in `lib/guides.ts` and the tests in `tests/guides.test.mts`. They cover items 1, 2, 4, 6 and 7 in the table below.
+
+| Guide | URL | Matching US query patterns (Google Autocomplete, December 4, 2026) |
+| --- | --- | --- |
+| OEM vs aftermarket parts: how to choose | `/guides/oem-vs-aftermarket-parts` | "oem vs aftermarket parts", "oem parts meaning", "aftermarket parts meaning" |
+| Finding car parts by VIN | `/guides/parts-by-vin` | "car parts by vin number", "auto parts by vin", "how to find vin number on car", "part number lookup by vin" |
+| Brake job parts checklist | `/guides/brake-job-parts-checklist` | "brake pads and rotors", "brake calipers sticking" |
+| Engine overheating: which parts to check | `/guides/engine-overheating-parts-to-check` | "thermostat replacement", "radiator hose", "radiator flush" |
+| Won't start? Battery, alternator or starter | `/guides/car-wont-start-battery-alternator-starter` | "alternator replacement", "starter solenoid", "starter relay" |
+
+- **Review status:** all five are marked `pending-mechanic-review` internally. Have someone with hands-on repair experience read the brake, overheating and no-start guides, then change `reviewStatus`. Don't add a "reviewed by" line until that has happened.
+- **Sources:** the warranty statements cite the FTC, and the VIN statements cite 49 CFR Part 565.
+- **Item 2:** it became a guide instead of an expansion of `/fitment`, because `/fitment` is mainly the fitment-guarantee policy. `/fitment` now links to the guide.
+
 ## Next pages, in priority order
 
 | # | Working title | Target searches (examples) | Format | What makes it genuinely useful | Owner input needed |
@@ -48,7 +64,11 @@ There are also 12 part-type landing pages with their own copy, in `lib/part-type
 | 6 | Diagnosing an overheating engine: parts to check | "car overheating which part" | Guide linked from `/category/cooling` | Thermostat, radiator, fan, water pump, hoses and coolant type, each with the symptoms that point to it. Recommend diagnosis first. | Mechanic review. |
 | 7 | Alternator vs battery vs starter: which part failed? | "alternator or battery", "car won't start clicking" | Guide linked from `/category/electrical` | Symptom-based checks a shop or owner can do, plus what details to send for a quote (amperage, group size, start-stop). | Mechanic review. |
 
-**Recommendation:** publish pages 1 and 2 first. They match the business model directly (OEM and aftermarket sourcing, VIN-checked fitment) and support every category page. Expand `/fleet` (page 3) once account terms are decided.
+**Status:** items 1, 2, 4, 6 and 7 are published. Next:
+
+1. Item 5 (timing kits), after a mechanic has reviewed it.
+2. Item 3 (expand `/fleet`), once account terms are decided.
+3. "Shocks vs struts" and "wheel bearing noise", which both appear in autocomplete. The shocks, struts and wheel-bearing landing pages partly answer them already, so extend those pages rather than adding near-duplicate guides.
 
 ## What not to do
 

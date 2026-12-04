@@ -14,6 +14,7 @@ Last reviewed: December 2, 2026. Canonical host: `https://www.rockautotec.com` (
 | Brand `/brand/[brand]` (10) | **No** (`noindex, follow`) | No | No brand × part-type combination is supplier-confirmed yet, so brand pages show no listings (only "Brand options are confirmed in your quote"). Kept out of the index until supplier-confirmed data exists; then add it to `lib/verified-listings.ts` and re-index. |
 | Business pages `/fleet`, `/fitment`, `/about`, `/contact`, `/reviews` | Yes | Yes | Genuine information about how the service works. |
 | Policy pages (shipping, returns, refunds, warranty, SMS terms, privacy, terms) | Yes | Yes | Needed for trust and for merchant and SMS reviews. |
+| Guides `/guides` and `/guides/[slug]` (1 + 5) | Yes | Yes | Buying and fitment guides (`lib/guides.ts`) with `Article` and `BreadcrumbList` markup. See `content-plan.md`. |
 | `/credits` | Yes | No | Image attributions. Fine to index, but not a search landing page. |
 | Sourcing listings `/part/[id]` (~1,610) | **No** (`noindex, follow`; unverified ones redirect) | No | See below. Every listing is currently unverified, so each URL temporarily (307) redirects to its part-type landing page or category part-type view. |
 | Filtered or paginated views (`?type=`, `?brand=`, `?category=`, `?page=`, vehicle params) | Canonical points to the clean URL | No | Avoids duplicate URLs for the same content. `?type=` for the 12 landing-page part types 308-redirects to the landing page instead. |
@@ -27,7 +28,7 @@ The catalog in `lib/catalog.ts` is generated from 161 part-type templates multip
 The listings therefore:
 - are hidden while their brand × part-type combination is not supplier-confirmed (`lib/verified-listings.ts`, currently empty): they're not shown on category, brand or search pages, and their URLs temporarily (307) redirect to the part type. A verified listing is shown and works as before;
 - are `noindex, follow`, so Google still follows their links to categories, brands and policies;
-- were removed from the sitemap. Previously they made up 1,610 of the sitemap's 1,677 URLs; the sitemap now has 68: 14 business and policy pages, 16 categories, 26 vehicle makes and 12 part-type landing pages.
+- were removed from the sitemap. Previously they made up 1,610 of the sitemap's 1,677 URLs; the sitemap had 68 after that change. It now has 74: 14 business and policy pages, the guides hub and 5 guides, 16 categories, 26 vehicle makes and 12 part-type landing pages.
 
 **Impact:** any `/part/...` URLs Google has already indexed will drop out of results over the coming weeks. Search traffic for part types should go to the part-type landing pages and category pages instead. Reverse this for an individual listing only if it gains genuinely unique content, such as a verified part number, specifications and a fitment list.
 
@@ -59,7 +60,7 @@ Twelve indexable pages answer part-type searches that the noindexed listings use
 - **Brands:** no brand listings are shown until the owner confirms which brands RockAutoTec sources for each part type (`confirmedBrands` in `lib/part-type-content.ts`). Until then the page shows "Brand options are confirmed in your quote."
 - **Redirects:** `/category/[slug]?type=<part type>` 308-redirects to the landing page (case-insensitive), keeping `brand`, `year`, `make` and `model` and dropping `page`. Other part types keep the filter view. Slugs are permanent; renaming one later needs another redirect.
 - **Links:** category part-type cards and chips, the homepage parts carousel, and the breadcrumb and "See all …" link on the matching listing pages all point to the landing pages. Each landing page links to its category, `/fitment` and two or three related landing pages.
-- **Sitemap:** 68 URLs in total, including these 12 (brand pages are excluded, see the table above).
+- **Sitemap:** 74 URLs in total, including these 12 (brand pages are excluded, see the table above).
 - **Pending mechanic review:** all 12 pages have `reviewStatus: "pending-mechanic-review"`. Nothing on the site claims the content is technically verified; change the status only after someone with hands-on repair experience has signed it off.
 - **Core returns:** the alternator and starter pages say the core charge, return deadline, return shipping and condition are stated in each quote, and the charge is refunded only after the supplier accepts the core.
 
