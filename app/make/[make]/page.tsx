@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Car, ChevronRight, ArrowLeft, Search } from "lucide-react";
-import { MAKES_BY_SLUG, MAKE_SLUGS } from "@/lib/makes";
-import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog";
+import { Car, ChevronRight, ArrowLeft, FileText, Phone, Search, Zap } from "lucide-react";
+import {
+  ICE_ONLY_CATEGORIES,
+  ICE_ONLY_PART_TYPES,
+  MAKES_BY_SLUG,
+  MAKE_SLUGS,
+  RECOMMENDED_CATEGORIES,
+  RECOMMENDED_HEADING,
+} from "@/lib/makes";
+import { CATEGORIES, CATEGORY_SLUGS, type Category } from "@/lib/catalog";
+import { CATEGORY_SEO } from "@/lib/category-content";
+import { BUSINESS } from "@/lib/business";
+import { quoteHref } from "@/lib/quote";
 import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
 import PopularPartTypes from "@/components/popular-part-types";
-
-// ── Category quick-links ──────────────────────────────────────────────────────
-
-const SHOP_CATEGORIES = CATEGORIES.map((label) => ({ label, slug: CATEGORY_SLUGS[label] }));
-
-// ── Page ─────────────────────────────────────────────────────────────────────
 
 interface Props {
   params: Promise<{ make: string }>;
@@ -23,9 +27,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!data) return { title: "Make not found", robots: { index: false } };
   return {
     title: `${data.name} Parts — OEM & Aftermarket`,
-    description: `Source OEM and aftermarket parts for your ${data.name}. Tell us the model, year and VIN and a RockAutoTec specialist confirms fitment, price and availability in a personal quote.`,
+    description: data.description,
     alternates: { canonical: `/make/${make}` },
   };
+}
+
+/** "A", "A and B", "A, B and C" */
+function listText(items: string[]): string {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 }
 
 export default async function MakePage({ params }: Props) {
@@ -35,12 +44,17 @@ export default async function MakePage({ params }: Props) {
   if (!makeData) notFound();
 
   const makeName = makeData.name;
-  const encodedMake = encodeURIComponent(makeName);
+  const isEv = makeData.kind === "ev";
+  const evModels = makeData.evModels ?? [];
 
-  const breadcrumbs = breadcrumbJsonLd([
-    ["Makes", "/parts"],
-    [makeName, `/make/${makeSlug}`],
-  ]);
+  // Categories: the ones recommended for this kind of make first, then the rest. All-electric makes
+  // leave out engine-only categories. Links use the clean category URL (no ?make=), which is the canonical.
+  const shown = CATEGORIES.filter((c) => !(isEv && ICE_ONLY_CATEGORIES.includes(c)));
+  const recommended = RECOMMENDED_CATEGORIES[makeData.kind].filter((c): c is Category => shown.includes(c as Category));
+  const others = shown.filter((c) => !recommended.includes(c));
+  const related = makeData.related.map((slug) => MAKES_BY_SLUG[slug]).filter(Boolean);
+
+  const breadcrumbs = breadcrumbJsonLd([[`${makeName} parts`, `/make/${makeSlug}`]]);
 
   return (
     <div className="min-h-screen bg-white text-zinc-900">
@@ -68,9 +82,7 @@ export default async function MakePage({ params }: Props) {
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-zinc-500 mb-6">
             <Link href="/" className="hover:text-brand-600 transition-colors">Home</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link href="/parts" className="hover:text-brand-600 transition-colors">Makes</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-zinc-700">{makeName}</span>
+            <span className="text-zinc-700">{makeName} parts</span>
           </nav>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-6">
@@ -84,195 +96,188 @@ export default async function MakePage({ params }: Props) {
                 Shop by Make
               </p>
               <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 leading-tight">
-                {makeName}
+                {makeName} parts
               </h1>
-              <p className="mt-2 text-zinc-600 text-sm sm:text-base">
-                Find Parts for Your {makeName} · {makeData.models.length} models ·{" "}
-                {makeData.years[makeData.years.length - 1]}–{makeData.years[0]}
+              <p className="mt-2 max-w-2xl text-zinc-600 text-sm sm:text-base">
+                OEM and aftermarket parts for {makeData.models.length} {makeName} models. Send your VIN and a specialist
+                confirms the correct part, price and availability in a personal quote.
               </p>
             </div>
           </div>
 
-          {/* Quick search CTA */}
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 max-w-xl">
+          {/* CTAs: the search button below is the page's only link to the (robots-blocked) search route. */}
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 max-w-3xl">
             <Link
-              href={`/search?make=${encodedMake}`}
+              href={quoteHref({ name: "", make: makeName })}
               className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-semibold px-5 py-3 text-sm transition-colors"
             >
-              <Search className="h-4 w-4" />
-              Search All {makeName} Parts
+              <FileText className="h-4 w-4" />
+              Request a {makeName} quote
             </Link>
             <Link
-              href={`/parts?make=${encodedMake}`}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 hover:border-zinc-300 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold px-5 py-3 text-sm transition-colors"
+              href={`/search?make=${encodeURIComponent(makeName)}`}
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold px-5 py-3 text-sm transition-colors"
             >
-              Browse by Category
+              <Search className="h-4 w-4" />
+              Search all {makeName} parts
             </Link>
+            <a
+              href={BUSINESS.phoneTel}
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-800 font-semibold px-5 py-3 text-sm transition-colors"
+            >
+              <Phone className="h-4 w-4" />
+              {BUSINESS.phoneDisplay}
+            </a>
           </div>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
 
-        {/* ── Popular Models ─────────────────────────────────────────────── */}
-        <section>
-          <div className="flex items-end justify-between mb-6">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-zinc-900">
-                Most Popular {makeName} Models
-              </h2>
-              <p className="text-sm text-zinc-600 mt-1">
-                Popular models — choose yours to browse parts; fitment is confirmed in your quote
+        {/* ── Models (each starts a quote request prefilled with make and model) ── */}
+        <section aria-labelledby="make-models">
+          <div className="mb-6">
+            <h2 id="make-models" className="text-xl sm:text-2xl font-bold text-zinc-900">
+              {makeName} models
+            </h2>
+            <p className="text-sm text-zinc-600 mt-1">
+              Choose your model to start a quote request. Add the year, the part you need and your VIN, and we
+              confirm fitment before you pay.
+            </p>
+          </div>
+
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {makeData.models.map((model) => (
+              <li key={model}>
+                <Link
+                  href={quoteHref({ name: "", make: makeName, model })}
+                  className="group flex h-full items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3.5 hover:border-brand-600 hover:bg-zinc-100 transition-colors"
+                >
+                  <span className="flex items-center gap-3 min-w-0">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                      <Car className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-bold text-zinc-900 group-hover:text-brand-600 transition-colors leading-snug">
+                        {makeName} {model}
+                      </span>
+                      <span className="flex items-center gap-1.5 text-xs text-zinc-500">
+                        {evModels.includes(model) && !isEv && (
+                          <span className="inline-flex items-center gap-0.5 font-semibold text-zinc-700"><Zap className="h-3 w-3" /> Electric ·</span>
+                        )}
+                        Request a quote
+                      </span>
+                    </span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-brand-600 transition-colors" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ── Make-specific guidance ──────────────────────────────────────── */}
+        <section aria-labelledby="make-guide" className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+          <div>
+            <h2 id="make-guide" className="text-xl sm:text-2xl font-bold text-zinc-900">
+              Getting the right {makeName} parts
+            </h2>
+            <div className="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed text-zinc-700">
+              {makeData.intro.map((p) => <p key={p}>{p}</p>)}
+              {evModels.length > 0 && !isEv && (
+                <p>
+                  The {makeName} {listText(evModels)} {evModels.length > 1 ? "are" : "is"} fully electric, so ignition,
+                  exhaust, fuel-system and engine-oil parts don&apos;t apply to {evModels.length > 1 ? "them" : "it"}.
+                </p>
+              )}
+              <p>
+                Not sure where to find your VIN? See our{" "}
+                <Link href="/fitment" className="font-semibold text-brand-700 underline">fitment help</Link> page.
               </p>
             </div>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {makeData.popularModels.map((model) => {
-              const encodedModel = encodeURIComponent(model);
-              return (
-                <Link
-                  key={model}
-                  href={`/search?make=${encodedMake}&model=${encodedModel}`}
-                  className="group relative flex flex-col rounded-xl border border-zinc-200 bg-zinc-50 p-5 hover:border-brand-600 hover:bg-zinc-100 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-zinc-900/10"
-                >
-                  {/* Popular badge */}
-                  <span className="absolute top-3 right-3 text-[10px] font-bold bg-brand-50 text-brand-600 border border-brand-100 rounded-full px-2 py-0.5">
-                    Popular
-                  </span>
-
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-4 group-hover:bg-brand-600 group-hover:text-white transition-all duration-200">
-                    <Car className="h-6 w-6" />
-                  </div>
-
-                  <h3 className="text-base font-bold text-zinc-900 group-hover:text-brand-600 transition-colors leading-snug">
-                    {makeName} {model}
-                  </h3>
-                  <p className="text-xs text-zinc-500 mt-1">
-                    {makeData.years[makeData.years.length - 1]}–{makeData.years[0]}
-                  </p>
-
-                  <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-brand-600 group-hover:text-brand-600 transition-colors">
-                    Shop Parts
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+          <aside className="rounded-xl border border-zinc-200 bg-zinc-50 p-5">
+            <h3 className="text-base font-bold text-zinc-900">What to send for a {makeName} quote</h3>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-zinc-700">
+              {makeData.quoteTips.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+            {related.length > 0 && (
+              <>
+                <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-zinc-500">Related makes</h3>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {related.map((r) => (
+                    <li key={r.slug}>
+                      <Link href={`/make/${r.slug}`} className="inline-block rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-brand-600">
+                        {r.name} parts
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </aside>
         </section>
 
-        {/* ── All Models ─────────────────────────────────────────────────── */}
-        <section>
-          <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 mb-6">
-            All {makeName} Models
-          </h2>
-
-          <div className="rounded-xl border border-zinc-200 bg-zinc-50 divide-y divide-zinc-200 overflow-hidden">
-            {makeData.models.map((model) => {
-              const encodedModel = encodeURIComponent(model);
-              return (
-                <Link
-                  key={model}
-                  href={`/search?make=${encodedMake}&model=${encodedModel}`}
-                  className="group flex items-center justify-between px-5 py-3.5 hover:bg-zinc-100 transition-colors"
-                >
-                  <div className="flex items-center gap-3">
-                    <Car className="h-4 w-4 text-zinc-400 group-hover:text-brand-600 transition-colors shrink-0" />
-                    <span className="text-sm font-medium text-zinc-800 group-hover:text-zinc-900 transition-colors">
-                      {makeName} {model}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="hidden sm:block text-xs text-zinc-400 group-hover:text-zinc-600 transition-colors">
-                      {makeData.years[makeData.years.length - 1]}–{makeData.years[0]}
-                    </span>
-                    <ChevronRight className="h-4 w-4 text-zinc-300 group-hover:text-brand-600 transition-colors" />
-                  </div>
-                </Link>
-              );
-            })}
+        {/* ── Recommended categories for this kind of vehicle ─────────────── */}
+        <section aria-labelledby="make-categories">
+          <div className="mb-6">
+            <h2 id="make-categories" className="text-xl sm:text-2xl font-bold text-zinc-900">
+              {RECOMMENDED_HEADING[makeData.kind](makeName)}
+            </h2>
+            <p className="text-sm text-zinc-600 mt-1">
+              Each category explains what decides fitment and what to send. We confirm the exact part for your {makeName} in your quote.
+            </p>
           </div>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {recommended.map((c) => (
+              <li key={c}>
+                <Link
+                  href={`/category/${CATEGORY_SLUGS[c]}`}
+                  className="group flex h-full flex-col justify-between gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-4 hover:border-brand-600 hover:bg-zinc-100 transition-colors"
+                >
+                  <span className="text-sm font-bold text-zinc-900 group-hover:text-brand-600 leading-snug">{CATEGORY_SEO[c].h1}</span>
+                  <ChevronRight className="h-4 w-4 text-brand-600" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        {/* ── Frequently replaced parts (links to the part-type guides) ──── */}
+        {/* ── Part-type guides (indexable landing pages) ──────────────────── */}
         <PopularPartTypes
           className=""
           heading="Frequently replaced parts"
           intro={`General guides to common replacement parts. Send your ${makeName}'s model, year and VIN and a specialist confirms the exact part for it in your quote.`}
+          exclude={isEv ? ICE_ONLY_PART_TYPES : []}
         />
 
-        {/* ── Shop by Category ───────────────────────────────────────────── */}
-        <section>
-          <div className="mb-6">
-            <h2 className="text-xl sm:text-2xl font-bold text-zinc-900">
-              Shop {makeName} Parts by Category
-            </h2>
-            <p className="text-sm text-zinc-600 mt-1">
-              Browse parts categories for your {makeName} — we confirm fitment for your exact vehicle before you pay
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            {SHOP_CATEGORIES.map(({ label, slug }) => (
-              <Link
-                key={slug}
-                href={`/category/${slug}?make=${encodedMake}`}
-                className="group flex flex-col items-center text-center rounded-xl border border-zinc-200 bg-zinc-50 p-4 hover:border-brand-600 hover:bg-zinc-100 transition-all duration-200"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-100 border border-zinc-200 group-hover:bg-brand-600 group-hover:border-brand-600 transition-all duration-200 mb-2.5">
-                  <Search className="h-4 w-4 text-zinc-600 group-hover:text-zinc-900 transition-colors" />
-                </div>
-                <p className="text-xs font-semibold text-zinc-800 group-hover:text-zinc-900 leading-snug transition-colors">
-                  {label}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* ── Model Year Selector ────────────────────────────────────────── */}
-        <section>
-          <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-6 sm:p-8">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-              <div>
-                <h2 className="text-xl font-bold text-zinc-900">
-                  Shop by Year — {makeName}
-                </h2>
-                <p className="text-sm text-zinc-600 mt-1">
-                  Select a model year to find year-specific parts
-                </p>
-              </div>
-              <Link
-                href={`/search?make=${encodedMake}`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-600 transition-colors whitespace-nowrap"
-              >
-                All Years <ChevronRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {makeData.years.map((year) => (
+        {/* ── Other categories ────────────────────────────────────────────── */}
+        <section aria-labelledby="make-all-categories">
+          <h2 id="make-all-categories" className="text-xl sm:text-2xl font-bold text-zinc-900 mb-4">
+            More parts categories
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {others.map((c) => (
+              <li key={c}>
                 <Link
-                  key={year}
-                  href={`/search?make=${encodedMake}&year=${year}`}
-                  className="rounded-lg border border-zinc-200 bg-zinc-100 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-600 text-zinc-700 text-sm font-medium px-3.5 py-1.5 transition-all duration-150"
+                  href={`/category/${CATEGORY_SLUGS[c]}`}
+                  className="inline-block rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-brand-600"
                 >
-                  {year}
+                  {CATEGORY_SEO[c].h1}
                 </Link>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        {/* ── Back to all makes ─────────────────────────────────────────── */}
+        {/* ── Back to the catalog hub ─────────────────────────────────────── */}
         <div className="pb-4">
           <Link
             href="/parts"
             className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to All Categories
+            Browse all parts categories
           </Link>
         </div>
 
@@ -281,7 +286,6 @@ export default async function MakePage({ params }: Props) {
   );
 }
 
-// Optional: generate static params for all makes at build time
 export function generateStaticParams() {
   return MAKE_SLUGS.map((make) => ({ make }));
 }

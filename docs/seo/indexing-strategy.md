@@ -10,7 +10,7 @@ Last reviewed: December 2, 2026. Canonical host: `https://www.rockautotec.com` (
 | Catalog hub `/parts` | Yes | Yes | Links to every category. |
 | Category `/category/[slug]` (16) | Yes | Yes | Main landing pages for part searches such as "brake parts". All 16 have a fitment guide (`CATEGORY_GUIDES` in `lib/category-content.ts`). The ten added in SEO Priority 2 also explain each catalog part type and list buying considerations. |
 | Part-type landing pages `/category/[slug]/[type]` (12) | Yes | Yes | Landing pages for part-type searches such as "brake pads" or "front pad". Content lives in `lib/part-type-content.ts`. See "Part-type landing pages" below. |
-| Vehicle make `/make/[make]` (26) | Yes | Yes | Landing pages for "Ford parts" style searches, with model and category links. |
+| Vehicle make `/make/[make]` (26) | Yes | Yes | Landing pages for "Ford parts" style searches. Since SEO Priority 3, each has make-specific copy (`lib/makes.ts`), model cards that open the homepage quote form prefilled with the make and model, and links to categories chosen for trucks, EVs or other vehicles. |
 | Brand `/brand/[brand]` (10) | **No** (`noindex, follow`) | No | No brand × part-type combination is supplier-confirmed yet, so brand pages show no listings (only "Brand options are confirmed in your quote"). Kept out of the index until supplier-confirmed data exists; then add it to `lib/verified-listings.ts` and re-index. |
 | Business pages `/fleet`, `/fitment`, `/about`, `/contact`, `/reviews` | Yes | Yes | Genuine information about how the service works. |
 | Policy pages (shipping, returns, refunds, warranty, SMS terms, privacy, terms) | Yes | Yes | Needed for trust and for merchant and SMS reviews. |
@@ -95,7 +95,7 @@ The whole public site (`app/`, `components/`, `lib/`) was searched for in-stock,
 ## Other findings
 
 - **Robots.txt** is correct for private routes. `/search` is both disallowed and `noindex`, so Google never sees the noindex, but it also won't crawl it. This is acceptable.
-- **Make pages** send most model and year links to `/search?…`, which is blocked. Crawlers reach categories and other makes, but the model links pass no SEO value. Building per-model pages isn't recommended until there's unique model content, because they'd be thin.
+- **Make pages (fixed in SEO Priority 3, December 2026):** they used to send 26–48 model and year links each to the blocked `/search`, showed the same unverified 2000–2025 range for every model, and listed the Ram Rampage, which isn't sold in the US. Now each page has one "Search all … parts" link to `/search`. Model cards link to the homepage quote form (`/?make=…&model=…#check-availability`, whose canonical is `/`). No model years are shown. The model lists were checked against NHTSA vPIC for model years 2000–2027. Category links point to the clean `/category/[slug]` URLs, all-electric makes don't link to engine-only categories or part types, and the breadcrumb is Home › {Make} parts. Building per-model pages still isn't recommended until there's unique model content, because they'd be thin.
 - **Headings:** every indexable template has exactly one `<h1>` (verified in the built HTML).
 - **Image alt text:** product, category and part images have descriptive alt text. The two empty `alt=""` images (the category-grid tiles and the page-hero background) are decorative, with the label shown as text next to them, which is correct.
 - **Social metadata:** a default Open Graph and Twitter image is set site-wide, with page-specific OG titles on category and part pages.

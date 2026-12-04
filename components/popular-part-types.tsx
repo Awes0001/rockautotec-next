@@ -10,12 +10,15 @@ export default function PopularPartTypes({
   heading,
   intro,
   vehicle,
+  exclude = [],
   className = "container-site pb-12",
 }: {
   heading: string;
   intro: string;
   /** Carried into the link only when the visitor has already chosen a vehicle. */
   vehicle?: { year: string; make: string; model: string };
+  /** Landing-page slugs to leave out (e.g. engine-only parts on an all-electric make page). */
+  exclude?: string[];
   className?: string;
 }) {
   return (
@@ -23,7 +26,7 @@ export default function PopularPartTypes({
       <h2 id="popular-part-types" className="h-display text-2xl text-zinc-900 sm:text-3xl">{heading}</h2>
       <p className="mt-2 max-w-2xl text-sm text-zinc-600">{intro}</p>
       <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {PART_TYPE_PAGES.map((page) => (
+        {PART_TYPE_PAGES.filter((page) => !exclude.includes(page.slug)).map((page) => (
           <li key={`${page.categorySlug}/${page.slug}`}>
             <Link
               href={partTypeHref(page, vehicle)}
