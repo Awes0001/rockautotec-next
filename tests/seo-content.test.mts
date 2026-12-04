@@ -10,6 +10,7 @@ import {
 } from "../lib/part-type-content.ts";
 
 import { CATEGORY_GUIDES, CATEGORY_SEO } from "../lib/category-content.ts";
+import { GUIDES } from "../lib/guides.ts";
 
 // lib/catalog.ts uses extensionless imports that Node's test runner can't resolve, so read the
 // catalog's category slugs and part-type templates from its source instead of importing it.
@@ -215,6 +216,7 @@ test("category guides: no sentence repeated across guides or landing pages", () 
 
 test("category guides: related categories and links point to real pages", () => {
   const landingHrefs = new Set(PART_TYPE_PAGES.map((p) => partTypeHref(p)));
+  const guideHrefs = new Set(GUIDES.map((g) => `/guides/${g.slug}`));
   const pages: Record<string, string> = {
     "/fitment": "../app/fitment/page.tsx",
     "/fleet": "../app/fleet/page.tsx",
@@ -228,6 +230,7 @@ test("category guides: related categories and links point to real pages", () => 
     for (const { href } of g.links ?? []) {
       const [path, anchor] = href.split("#");
       if (landingHrefs.has(path)) continue;
+      if (guideHrefs.has(path)) continue;
       assert.ok(path in pages, `${category}: unknown link ${href}`);
       if (anchor) {
         const source = readFileSync(new URL(pages[path], import.meta.url), "utf8");

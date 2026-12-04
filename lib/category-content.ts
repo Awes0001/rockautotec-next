@@ -163,6 +163,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
       { label: "Brake pads", href: "/category/brakes/brake-pads" },
       { label: "Brake rotors", href: "/category/brakes/brake-rotors" },
       { label: "Brake calipers", href: "/category/brakes/brake-calipers" },
+      { label: "Guide: brake job parts checklist", href: "/guides/brake-job-parts-checklist" },
     ],
     related: ["Suspension", "Tires & Wheels", "Electrical"],
   },
@@ -233,6 +234,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
     links: [
       { label: "Find your VIN and engine code", href: "/fitment" },
       { label: "Engine thermostats", href: "/category/cooling/thermostats" },
+      { label: "Guide: engine overheating, which parts to check", href: "/guides/engine-overheating-parts-to-check" },
     ],
     related: ["Cooling", "Ignition", "Filters & Maintenance"],
   },
@@ -264,6 +266,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
     links: [
       { label: "Radiators", href: "/category/cooling/radiators" },
       { label: "Thermostats", href: "/category/cooling/thermostats" },
+      { label: "Guide: engine overheating, which parts to check", href: "/guides/engine-overheating-parts-to-check" },
     ],
     related: ["Engine", "Climate Control", "Electrical"],
   },
@@ -299,6 +302,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
     links: [
       { label: "Alternators", href: "/category/electrical/alternators" },
       { label: "Starter motors", href: "/category/electrical/starters" },
+      { label: "Guide: battery, alternator or starter?", href: "/guides/car-wont-start-battery-alternator-starter" },
       { label: "Returns of electrical parts", href: "/returns#exclusions" },
     ],
     related: ["Ignition", "Lighting", "Engine"],
@@ -395,6 +399,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
     related: ["Engine", "Electrical", "Fuel System"],
     links: [
       { label: "Starters: when the engine won't crank", href: "/category/electrical/starters" },
+      { label: "Guide: battery, alternator or starter?", href: "/guides/car-wont-start-battery-alternator-starter" },
       { label: "Returns of electrical parts", href: "/returns#exclusions" },
     ],
   },
@@ -491,6 +496,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
     links: [
       { label: "Freight shipping for large parts", href: "/shipping#costs" },
       { label: "Non-returnable parts", href: "/returns#exclusions" },
+      { label: "Guide: OEM vs aftermarket parts", href: "/guides/oem-vs-aftermarket-parts" },
     ],
   },
   "Tires & Wheels": {

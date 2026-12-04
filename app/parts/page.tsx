@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { MAKES } from "@/lib/makes";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, PART_TYPES_BY_CATEGORY, getPartTypesByCategory } from "@/lib/catalog";
@@ -79,6 +80,24 @@ export default async function PartsPage({ searchParams }: Props) {
             <Link href="/#find-parts" className="font-semibold text-brand-700 underline">Change vehicle</Link>
           </p>
         )}
+      </section>
+
+      <section className="container-site pb-12" aria-labelledby="shop-by-make">
+        <h2 id="shop-by-make" className="h-display text-2xl text-zinc-900 sm:text-3xl">Shop by vehicle make</h2>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {MAKES.map((m) => (
+            <li key={m.slug}>
+              <Link href={`/make/${m.slug}`} className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-navy-900">
+                {m.name} parts
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-zinc-600">
+          Not sure which part you need? Read our <Link href="/guides" className="font-semibold text-brand-700 underline">parts guides</Link>, including{" "}
+          <Link href="/guides/oem-vs-aftermarket-parts" className="font-semibold text-brand-700 underline">OEM vs aftermarket parts</Link> and{" "}
+          <Link href="/guides/parts-by-vin" className="font-semibold text-brand-700 underline">finding parts by VIN</Link>.
+        </p>
       </section>
 
       <PopularPartTypes
