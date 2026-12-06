@@ -11,6 +11,9 @@
  */
 export const GA4_ID = "G-QMTF5JVRYW";
 
+/** Microsoft Clarity project (heatmaps and session recordings), created December 6, 2026. */
+export const CLARITY_ID = "zouart642s";
+
 export type LeadForm = "quote_request" | "contact" | "fleet";
 
 type GtagFn = (...args: unknown[]) => void;
