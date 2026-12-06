@@ -33,6 +33,9 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS.siteUrl),
+  verification: {
+    google: "6f-b1Uzp7mBP59yrUZFaVrZyCnaIN8CT7vIAyEJr6qk",
+  },
   title: {
     default: "RockAutoTec — OEM & Aftermarket Auto Parts Sourcing",
     template: "%s | RockAutoTec",
