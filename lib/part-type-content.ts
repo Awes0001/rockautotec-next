@@ -60,7 +60,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Brake Pads",
     title: "Brake Pads — Front & Rear Pad Sets",
     description:
-      "Front and rear brake pad sets matched to your vehicle's brake package. Send your VIN or vehicle details and we confirm the correct pads, price and availability in a quote.",
+      "Front and rear brake pads matched to your vehicle's brake package. Send your VIN and we confirm the right pads, price and availability in a quote.",
     h1: "Brake pads",
     lede: "Front and rear brake pad sets, matched to the brake package your vehicle was built with.",
     sections: [
@@ -103,7 +103,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Brake Rotors",
     title: "Brake Rotors — Front & Rear Discs",
     description:
-      "Front and rear brake rotors sized for your vehicle. Rotor diameter varies by trim and brake package, so we confirm fit from your VIN or vehicle details before quoting.",
+      "Front and rear brake rotors sized for your vehicle. Rotor diameter varies by trim and brake package, so we confirm fit from your VIN before quoting.",
     h1: "Brake rotors",
     lede: "Front and rear brake discs, sized for your vehicle's brake package.",
     sections: [
@@ -145,7 +145,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Brake Calipers",
     title: "Brake Calipers — Front Caliper Replacement",
     description:
-      "Request front brake calipers for your vehicle. Caliper design, piston count and side vary by brake package — RockAutoTec checks your VIN or vehicle details before quoting.",
+      "Request front brake calipers for your vehicle. Caliper design, piston count and side vary by brake package, so RockAutoTec checks your VIN before quoting.",
     h1: "Brake calipers",
     lede: "Front brake calipers for the left or right side, matched to your brake package.",
     sections: [
@@ -229,7 +229,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Struts",
     title: "Struts — Front Strut Assemblies",
     description:
-      "Front bare struts and complete strut assemblies. Fitment depends on drive type and suspension package, and we confirm both from your VIN or vehicle details before quoting.",
+      "Front bare struts and complete strut assemblies. Fitment depends on drive type and suspension package, and we confirm both from your VIN before quoting.",
     h1: "Struts",
     lede: "Front struts — bare or complete assemblies — matched to your suspension.",
     sections: [
@@ -314,7 +314,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Ball Joints",
     title: "Ball Joints — Front Upper Ball Joints",
     description:
-      "Request front upper ball joints. Press-in or bolt-on design and position vary by vehicle and drive type — RockAutoTec checks your VIN or vehicle details before quoting.",
+      "Request front upper ball joints. Press-in or bolt-on design and position vary by vehicle and drive type, so RockAutoTec checks your VIN before quoting.",
     h1: "Ball joints",
     lede: "Front upper ball joints, matched to your suspension design.",
     sections: [
@@ -398,7 +398,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Alternators",
     title: "Alternators — Remanufactured Alternators",
     description:
-      "Remanufactured alternators matched to your vehicle's amperage rating, pulley and connector. We confirm the correct unit from your VIN or vehicle details before quoting.",
+      "Remanufactured alternators matched to your vehicle's amperage rating, pulley and connector. We confirm the correct unit from your VIN before quoting.",
     h1: "Alternators",
     lede: "Remanufactured alternators matched to your engine and electrical package.",
     sections: [

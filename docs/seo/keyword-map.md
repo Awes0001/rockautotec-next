@@ -16,7 +16,7 @@ Record the source and date next to any figure you add.
 | Make-level parts | "ford parts online", "toyota parts online", "honda parts oem", "bmw parts catalog", "tesla parts online" | Make page | `/make/[make]` (26) |
 | Category | "brake pads and rotors", "truck parts online", "aftermarket parts for trucks" | Category page | `/category/[slug]` (16) |
 | Part type | "brake calipers", "struts", "control arms", "wheel bearing hub assembly", "alternator", "radiator hose", "cv axle assembly" | Part-type landing page | `/category/[slug]/[type]` (12) |
-| Research / how-to | "oem vs aftermarket parts", "how to find vin number on car", "brake calipers sticking", "wheel bearing noise", "struts vs shocks", "fuel pump symptoms" | Guide | `/guides/[slug]` (5) |
+| Research / how-to | "oem vs aftermarket parts", "how to find vin number on car", "brake calipers sticking", "wheel bearing noise", "struts vs shocks", "fuel pump symptoms" | Guide | `/guides/[slug]` (10) |
 | Lookup by VIN or part number | "car parts by vin number", "auto parts by vin number search", "part number lookup by vin", "vin number parts finder" | Guide + quote form | `/guides/parts-by-vin`, `/fitment`, home page quote form |
 | Business buyers | "fleet parts", "fleet parts online", "fleet parts and service" | Service page | `/fleet` |
 | Transactional with "near me" | "brake pads near me", "truck parts near me", "ford parts near me" | none | Not targeted. RockAutoTec has no public store, so "near me" queries expect a local business it can't honestly claim to be. |
@@ -51,6 +51,11 @@ The primary target is the phrase the title and H1 are built around. Secondary ph
 | `/guides/brake-job-parts-checklist` | brake job parts | brake pads and rotors, brake calipers sticking |
 | `/guides/engine-overheating-parts-to-check` | engine overheating causes | thermostat replacement, radiator hose |
 | `/guides/car-wont-start-battery-alternator-starter` | car won't start battery or alternator | starter solenoid, starter relay |
+| `/guides/wheel-bearing-noise` | wheel bearing noise | wheel bearing hub assembly, wheel bearing replacement |
+| `/guides/shocks-vs-struts` | struts vs shocks | struts and shocks, strut assembly |
+| `/guides/sticking-brake-caliper` | brake calipers sticking | brake calipers replacement, brake calipers and rotors |
+| `/guides/fuel-pump-failure-symptoms` | fuel pump symptoms | fuel pump relay, fuel pump control module, fuel pump module |
+| `/guides/engine-code-from-vin` | engine code from VIN | engine number from VIN, part number lookup by VIN |
 | `/fleet` | fleet parts supplier | fleet parts online, parts sourcing for repair shops |
 
 ## Rules
