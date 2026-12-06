@@ -49,7 +49,7 @@ export default function PartsCarousel() {
               src={p.src}
               alt={`${p.partType} — representative photo`}
               fill
-              loading={i < 10 ? "eager" : "lazy"}
+              loading="lazy"
               sizes="(min-width: 1280px) 16vw, (min-width: 1024px) 19vw, (min-width: 768px) 24vw, (min-width: 640px) 31vw, 46vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
