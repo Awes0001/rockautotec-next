@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { isVerifiedBrandPartType } from "../lib/verified-listings.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
@@ -102,7 +103,9 @@ test("part-type pages: related links point to other existing landing pages", () 
 test("part-type pages: no unverified brand listings and no invented facts", () => {
   const banned = /\$\s?\d|\bin stock\b|same[- ]day|free shipping|guarantee|\b\d{2,3},?\d{3}\s?(miles|mi)\b|oem number|part number [A-Z0-9-]{4,}/i;
   for (const p of PART_TYPE_PAGES) {
-    assert.deepEqual(p.confirmedBrands, [], `${p.slug}: brands must stay empty until the owner confirms them`);
+    for (const b of p.confirmedBrands) {
+      assert.ok(isVerifiedBrandPartType(b, p.partType), `${p.slug}: ${b} is not owner-confirmed for ${p.partType}`);
+    }
     const text = [p.title, p.description, p.lede, ...p.sections.flatMap((s) => [s.heading, ...s.paragraphs]), ...p.quoteDetails].join(" ");
     assert.doesNotMatch(text, banned, `${p.slug}: contains a price, stock, shipping, guarantee, mileage or part-number claim`);
   }

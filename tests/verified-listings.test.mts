@@ -8,12 +8,13 @@ const CATALOG = readFileSync(new URL("../lib/catalog.ts", import.meta.url), "utf
 const BRANDS = [...(CATALOG.match(/export const BRANDS = \[([\s\S]*?)\] as const/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 const PART_TYPES = new Set([...CATALOG.matchAll(/partType: "([^"]+)"/g)].map((m) => m[1]));
 
-test("verified listings: no brand × part-type combination is shown until supplier-confirmed", () => {
-  // Owner decision (December 2026): hide all unverified combinations. Update this test together
-  // with lib/verified-listings.ts when supplier-confirmed data is added.
-  assert.equal(VERIFIED_BRAND_PART_TYPES.size, 0);
+test("verified listings: only owner-confirmed brands, nothing else shown", () => {
+  // Owner decision (December 6, 2026): Bosch, Motorcraft, ACDelco and Monroe confirmed.
+  const brands = new Set([...VERIFIED_BRAND_PART_TYPES].map((k) => k.split(" > ")[0]));
+  assert.deepEqual([...brands].sort(), ["ACDelco", "Bosch", "Monroe", "Motorcraft"]);
   assert.equal(isVerifiedBrandPartType("Gates", "Brake Pads"), false);
-  assert.equal(isVerifiedBrandPartType("Bosch", "Brake Pads"), false);
+  assert.equal(isVerifiedBrandPartType("Bosch", "Brake Pads"), true);
+  assert.equal(isVerifiedBrandPartType("Monroe", "Brake Pads"), false);
 });
 
 test("verified listings: every key names a real catalog brand and part type", () => {

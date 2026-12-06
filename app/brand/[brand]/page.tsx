@@ -27,11 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: `Request ${name} auto parts through RockAutoTec, an independent parts sourcing company. Fitment, price and availability are confirmed for your vehicle in an individual quote.`,
     // ?category= and ?page= views canonicalize to the main brand page.
     alternates: { canonical: `/brand/${slug}` },
-    // Brand × part-type combinations are not supplier-confirmed yet (no listings are shown until
-    // they are, see lib/verified-listings.ts). Until the owner confirms which brands are
-    // sourced for which parts, keep these pages out of Google's index (still crawlable and usable)
-    // and out of the sitemap. See docs/seo/indexing-strategy.md.
-    robots: { index: false, follow: true },
+    // Indexable only for brands with owner-confirmed part types (lib/verified-listings.ts); other
+    // brand pages stay noindex and out of the sitemap. See docs/seo/indexing-strategy.md.
+    robots: { index: getProductsByBrand(slug).length > 0, follow: true },
   };
 }
 
