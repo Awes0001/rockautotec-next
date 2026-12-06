@@ -60,7 +60,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Brake Pads",
     title: "Brake Pads — Front & Rear Pad Sets",
     description:
-      "Front and rear brake pad sets matched to your vehicle's brake package. Send your VIN and we confirm the correct pads, price and availability in a quote.",
+      "Front and rear brake pad sets matched to your vehicle's brake package. Send your VIN or vehicle details and we confirm the correct pads, price and availability in a quote.",
     h1: "Brake pads",
     lede: "Front and rear brake pad sets, matched to the brake package your vehicle was built with.",
     sections: [
@@ -74,7 +74,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
       {
         heading: "Pad materials",
         paragraphs: [
-          "Most replacement pads fall into three broad families. Ceramic pads tend to run quieter and produce less visible dust. Semi-metallic pads contain steel fibers and are common on trucks and vehicles that tow or carry heavy loads. Organic (non-asbestos organic) pads are softer and quiet, and wear faster under heavy use. The material the vehicle maker specified is a sensible starting point; tell us if you want something different and why.",
+          "Most replacement pads fall into three broad families. Ceramic formulations often create less visible dust and can be quieter, but results vary by pad and vehicle. Semi-metallic pads contain steel fibers and are commonly selected for vehicles that tow or carry heavy loads; they can be noisier and produce more dust. Non-asbestos organic (NAO) pads are generally softer and quieter, but may wear more quickly under heavy use. The material specified by the vehicle maker is a sensible starting point; tell us if you want a different type and why.",
         ],
       },
       {
@@ -103,7 +103,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Brake Rotors",
     title: "Brake Rotors — Front & Rear Discs",
     description:
-      "Front and rear brake rotors sized for your vehicle. Rotor diameter varies by trim and brake package, so we confirm fit from your VIN before quoting.",
+      "Front and rear brake rotors sized for your vehicle. Rotor diameter varies by trim and brake package, so we confirm fit from your VIN or vehicle details before quoting.",
     h1: "Brake rotors",
     lede: "Front and rear brake discs, sized for your vehicle's brake package.",
     sections: [
@@ -145,7 +145,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Brake Calipers",
     title: "Brake Calipers — Front Caliper Replacement",
     description:
-      "Request front brake calipers for your vehicle. Caliper design, piston count and side vary by brake package — RockAutoTec checks your VIN before quoting.",
+      "Request front brake calipers for your vehicle. Caliper design, piston count and side vary by brake package — RockAutoTec checks your VIN or vehicle details before quoting.",
     h1: "Brake calipers",
     lede: "Front brake calipers for the left or right side, matched to your brake package.",
     sections: [
@@ -194,7 +194,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
       {
         heading: "Shock or strut?",
         paragraphs: [
-          "A shock absorber only damps movement — it controls how quickly the spring compresses and rebounds. A strut also carries the vehicle's weight and forms part of the steering and suspension geometry. Many vehicles use struts at the front and shocks at the rear, so check which one each corner of your vehicle has before ordering. If the part has a coil spring mounted around it and the top bolts into the body, it is usually a strut.",
+          "A shock absorber only damps movement — it controls how quickly the spring compresses and rebounds. A strut also carries the vehicle's weight and forms part of the steering and suspension geometry. Many vehicles use struts at the front and shocks at the rear, so check which one each corner of your vehicle has before ordering. A coil spring wrapped around the damper can indicate a strut assembly, but confirm the design against vehicle-specific service information before ordering.",
         ],
       },
       {
@@ -229,7 +229,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Struts",
     title: "Struts — Front Strut Assemblies",
     description:
-      "Front bare struts and complete strut assemblies. Fitment depends on drive type and suspension package, and we confirm both from your VIN before quoting.",
+      "Front bare struts and complete strut assemblies. Fitment depends on drive type and suspension package, and we confirm both from your VIN or vehicle details before quoting.",
     h1: "Struts",
     lede: "Front struts — bare or complete assemblies — matched to your suspension.",
     sections: [
@@ -292,7 +292,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
       {
         heading: "Symptoms and after replacement",
         paragraphs: [
-          "Clunking over bumps, steering wander, vibration under braking and uneven tire wear can all point to worn control arm bushings or ball joints. A wheel alignment is needed after a control arm is replaced. When inspecting, look for cracked or separated bushing rubber and a torn ball joint boot; a torn boot lets dirt and water in and speeds up wear.",
+          "Clunking over bumps, steering wander, vibration under braking and uneven tire wear can all point to worn control arm bushings or ball joints. A wheel alignment check is typically recommended after a control arm is replaced. When inspecting, look for cracked or separated bushing rubber and a torn ball joint boot; a torn boot lets dirt and water in and speeds up wear.",
         ],
       },
     ],
@@ -314,7 +314,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Ball Joints",
     title: "Ball Joints — Front Upper Ball Joints",
     description:
-      "Request front upper ball joints. Press-in or bolt-on design and position vary by vehicle and drive type — RockAutoTec checks your VIN before quoting.",
+      "Request front upper ball joints. Press-in or bolt-on design and position vary by vehicle and drive type — RockAutoTec checks your VIN or vehicle details before quoting.",
     h1: "Ball joints",
     lede: "Front upper ball joints, matched to your suspension design.",
     sections: [
@@ -398,7 +398,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Alternators",
     title: "Alternators — Remanufactured Alternators",
     description:
-      "Remanufactured alternators matched to your vehicle's amperage rating, pulley and connector. We confirm the correct unit from your VIN before quoting.",
+      "Remanufactured alternators matched to your vehicle's amperage rating, pulley and connector. We confirm the correct unit from your VIN or vehicle details before quoting.",
     h1: "Alternators",
     lede: "Remanufactured alternators matched to your engine and electrical package.",
     sections: [
