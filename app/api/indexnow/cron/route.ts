@@ -4,11 +4,11 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 const SITE_HOST = "www.rockautotec.com";
-const SITE_ORIGIN = \`https://\${SITE_HOST}\`;
+const SITE_ORIGIN = "https://" + SITE_HOST;
 
 export async function GET(request: NextRequest) {
   const cronSecret = process.env.CRON_SECRET;
-  if (!cronSecret || request.headers.get("authorization") !== \`Bearer \${cronSecret}\`) {
+  if (!cronSecret || request.headers.get("authorization") !== "Bearer " + cronSecret) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const sitemapResponse = await fetch(\`\${SITE_ORIGIN}/sitemap.xml\`, {
+    const sitemapResponse = await fetch(SITE_ORIGIN + "/sitemap.xml", {
       cache: "no-store",
       headers: { "User-Agent": "RockAutoTec-IndexNow/1.0" },
     });
@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
       body: JSON.stringify({
         host: SITE_HOST,
         key,
-        keyLocation: \`\${SITE_ORIGIN}/api/indexnow/key\`,
+        keyLocation: SITE_ORIGIN + "/api/indexnow/key",
         urlList,
       }),
       cache: "no-store",
