@@ -56,7 +56,7 @@ export default function MakeMarquee() {
           {SHOWCASE_MAKES.map((m) => <Tile key={`dup-${m.slug}`} m={m} hidden />)}
         </ul>
       </div>
-      <p className="container-site mt-2 text-[10px] leading-snug text-zinc-400">
+      <p className="container-site mt-2 text-[10px] leading-snug text-zinc-700">
         Makes are shown to help you find parts for your vehicle. Names and logos are trademarks of their owners; RockAutoTec is
         not affiliated with or endorsed by any vehicle manufacturer.
       </p>

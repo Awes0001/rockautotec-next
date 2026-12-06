@@ -3,7 +3,7 @@ import Link from "next/link";
 /** Wordmark: black "Rock", red "AutoTec", with a small descriptor line. */
 export default function Logo({ inverted = false }: { inverted?: boolean }) {
   return (
-    <Link href="/" className="group flex shrink-0 flex-col leading-none" aria-label="RockAutoTec OEM & Aftermarket Parts home">
+    <Link href="/" className="group flex shrink-0 flex-col leading-none">
       <span className={`font-display text-[26px] font-extrabold uppercase tracking-tight ${inverted ? "text-white" : "text-ink"}`}>
         Rock<span className="text-brand-600">AutoTec</span>
       </span>

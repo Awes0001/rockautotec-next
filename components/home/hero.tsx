@@ -29,7 +29,7 @@ export default function HomeHero() {
           <Phone className="h-5 w-5 shrink-0" />
           <span className="leading-tight">
             <span className="block whitespace-nowrap text-[15px]">Call Now {BUSINESS.phoneDisplay}</span>
-            <span className="block text-[11px] font-semibold normal-case tracking-normal text-white/85">Talk to a parts specialist</span>
+            <span className="block text-[11px] font-semibold normal-case tracking-normal text-white">Talk to a parts specialist</span>
           </span>
         </a>
         <Link href={quoteHref({ name: "" })} className="btn-light flex-auto !justify-start !gap-3 !border-white/20 !bg-white !px-5 !py-3.5 text-left shadow-lg lg:!border-zinc-200">
