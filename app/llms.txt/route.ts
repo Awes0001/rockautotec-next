@@ -1,5 +1,5 @@
 import { BUSINESS } from "@/lib/business";
-import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog";
+import { BRAND_DISPLAY_NAMES, BRAND_SLUGS, CATEGORIES, CATEGORY_SLUGS, getProductsByBrand } from "@/lib/catalog";
 import { CATEGORY_SEO } from "@/lib/category-content";
 import { GUIDES } from "@/lib/guides";
 import { MAKES } from "@/lib/makes";
@@ -50,6 +50,12 @@ export function GET() {
     "## Categories",
     "",
     ...CATEGORIES.map((c) => link(CATEGORY_SEO[c]?.h1 ?? c, `/category/${CATEGORY_SLUGS[c]}`)),
+    "",
+    "## Parts brands we source",
+    "",
+    ...BRAND_SLUGS.filter((slug) => getProductsByBrand(slug).length > 0).map((slug) =>
+      link(`${BRAND_DISPLAY_NAMES[slug]} parts`, `/brand/${slug}`),
+    ),
     "",
     "## Vehicle makes",
     "",

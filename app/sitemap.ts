@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog";
+import { BRAND_SLUGS, CATEGORIES, CATEGORY_SLUGS, getProductsByBrand } from "@/lib/catalog";
 import { MAKE_SLUGS } from "@/lib/makes";
 import { absoluteUrl } from "@/lib/seo";
 import { PART_TYPE_PAGES, partTypeHref } from "@/lib/part-type-content";
@@ -13,8 +13,7 @@ import { GUIDES } from "@/lib/guides";
  * pages (lib/part-type-content.ts), and the business and policy pages customers rely on.
  *
  * Deliberately excluded:
- * - /brand/[brand] pages, which are `noindex, follow` until the owner confirms which brands are
- *   sourced for which part types (they currently list every part type under every brand).
+ * - /brand/[brand] pages without owner-confirmed part types (`noindex, follow`).
  * - /part/[id] sourcing listings (~1,600 template pages that differ only by brand name). They are
  *   `noindex, follow`, still linked from category and brand pages, and fully usable by visitors.
  * - Filtered/paginated views (?type=, ?brand=, ?page=, vehicle params) — they canonicalize to the clean URL;
@@ -50,6 +49,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CATEGORIES.map((cat) => `/category/${CATEGORY_SLUGS[cat]}`),
     ...MAKE_SLUGS.map((slug) => `/make/${slug}`),
     ...PART_TYPE_PAGES.map((page) => partTypeHref(page)),
+    // Brand pages with owner-confirmed part types (lib/verified-listings.ts); the rest stay noindex.
+    ...BRAND_SLUGS.filter((slug) => getProductsByBrand(slug).length > 0).map((slug) => `/brand/${slug}`),
   ];
   const guideEntries = GUIDES.map((g) => ({
     url: absoluteUrl(`/guides/${g.slug}`),

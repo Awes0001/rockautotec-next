@@ -93,7 +93,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     ],
     linkLabel: "brake pads",
     related: ["brake-rotors", "brake-calipers"],
-    confirmedBrands: [],
+    confirmedBrands: ["Bosch", "Motorcraft", "ACDelco"],
     reviewStatus: "pending-mechanic-review",
   },
   {
@@ -135,7 +135,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     ],
     linkLabel: "brake rotors",
     related: ["brake-pads", "brake-calipers", "wheel-bearings"],
-    confirmedBrands: [],
+    confirmedBrands: ["Bosch", "Motorcraft", "ACDelco"],
     reviewStatus: "pending-mechanic-review",
   },
   {
@@ -219,7 +219,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     ],
     linkLabel: "shock absorbers",
     related: ["struts", "control-arms"],
-    confirmedBrands: [],
+    confirmedBrands: ["Monroe"],
     reviewStatus: "pending-mechanic-review",
   },
   {
@@ -262,7 +262,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     ],
     linkLabel: "struts",
     related: ["shocks", "control-arms", "ball-joints"],
-    confirmedBrands: [],
+    confirmedBrands: ["Monroe"],
     reviewStatus: "pending-mechanic-review",
   },
   {
