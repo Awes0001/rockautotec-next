@@ -23,7 +23,7 @@ export default function CategoryGrid() {
               <Link href={`/category/${CATEGORY_SLUGS[c]}`} className="group block h-full overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(15,23,42,0.14)]">
                 <div className="relative aspect-square overflow-hidden bg-zinc-100 sm:aspect-[4/3]">
                   {CATEGORY_IMAGES[c] && (
-                    <Image src={CATEGORY_IMAGES[c]!} alt="" fill loading="eager" sizes="(min-width: 1024px) 12vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <Image src={CATEGORY_IMAGES[c]!} alt="" fill loading="lazy" sizes="(min-width: 1024px) 12vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   )}
                 </div>
                 <div className="flex h-10 items-center justify-between gap-1.5 px-1.5 sm:h-14 sm:px-3">

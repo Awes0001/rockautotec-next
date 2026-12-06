@@ -22,7 +22,7 @@ export default function VehicleMakes() {
       itemClassName="w-[72%] sm:w-[44%] md:w-[31%] lg:w-[23%] xl:w-[19%]"
       className="bg-surface py-10 sm:py-12"
     >
-      {VEHICLE_MAKES.map((m, i) => (
+      {VEHICLE_MAKES.map((m) => (
         <Link
           key={m.slug}
           href={MAKE_PAGE.has(m.slug) ? `/make/${m.slug}` : quoteHref({ name: `${m.name} part`, make: m.name })}
@@ -33,7 +33,7 @@ export default function VehicleMakes() {
               src={`/images/vehicles/${m.slug}.webp`}
               alt={`${m.name} vehicle`}
               fill
-              loading={i < 10 ? "eager" : "lazy"}
+              loading="lazy"
               sizes="(min-width: 1280px) 19vw, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, (min-width: 640px) 44vw, 72vw"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
