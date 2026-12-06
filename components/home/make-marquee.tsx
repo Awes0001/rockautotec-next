@@ -45,9 +45,14 @@ export default function MakeMarquee() {
         <h2 id="makes-title" className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-900">
           Shop by popular <span className="text-brand-600">make</span>
         </h2>
-        <Link href="/#find-parts" className="hidden text-xs font-bold sm:inline uppercase tracking-wide text-brand-700 hover:text-brand-600">
-          Select your vehicle <ArrowRight className="inline h-3.5 w-3.5" />
-        </Link>
+        <div className="hidden items-center gap-4 sm:flex">
+          <Link href="/parts#shop-by-make" className="text-xs font-bold uppercase tracking-wide text-brand-700 hover:text-brand-600">
+            All vehicle makes <ArrowRight className="inline h-3.5 w-3.5" />
+          </Link>
+          <Link href="/#find-parts" className="text-xs font-bold uppercase tracking-wide text-brand-700 hover:text-brand-600">
+            Select your vehicle <ArrowRight className="inline h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
       <div className="marquee marquee-fade mt-3 overflow-hidden py-1">
         <ul className="marquee-track flex w-max gap-3 px-3">
