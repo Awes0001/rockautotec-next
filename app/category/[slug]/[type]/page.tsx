@@ -9,6 +9,7 @@ import { partTypeImage } from "@/lib/part-images";
 import { PART_TYPE_PAGES, partTypeHref, partTypePageFor } from "@/lib/part-type-content";
 import { breadcrumbJsonLd, jsonLdString, pageMetadata } from "@/lib/seo";
 import { CATEGORY_SEO } from "@/lib/category-content";
+import { GUIDES } from "@/lib/guides";
 import PageHero from "@/components/page-hero";
 import PartImage from "@/components/part-image";
 import ListingCard from "@/components/listing-card";
@@ -58,6 +59,8 @@ export default async function PartTypePage({ params, searchParams }: Props) {
         (p) => p.partType === page.partType && confirmed.has(p.brand) && (!brand || p.brand === brand),
       )
     : [];
+  // Guides that point to this landing page link back from it (crawl paths to the guides).
+  const relatedGuides = GUIDES.filter((g) => g.links.some((l) => l.href === partTypeHref(page))).slice(0, 4);
   const related = page.related
     .map((s) => PART_TYPE_PAGES.find((p) => p.slug === s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -164,6 +167,22 @@ export default async function PartTypePage({ params, searchParams }: Props) {
                   <li key={r.slug}>
                     <Link href={partTypeHref(r, vehicleQuery)} className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-navy-900">
                       {r.h1}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {relatedGuides.length > 0 && (
+            <>
+              <h2 className="mt-10 text-xs font-bold uppercase tracking-wider text-zinc-500">Related guides</h2>
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                {relatedGuides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={`/guides/${g.slug}`} className="block h-full rounded-lg border border-zinc-200 bg-white p-4 hover:border-navy-900">
+                      <span className="block text-sm font-bold text-zinc-900">{g.h1}</span>
+                      <span className="mt-1 block text-xs text-zinc-600">{g.lede}</span>
                     </Link>
                   </li>
                 ))}
