@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, Phone, ShieldCheck } from "lucide-react";
-import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog";
+import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog-meta";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
 import Logo from "@/components/logo";

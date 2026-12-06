@@ -15,7 +15,7 @@ import { GUIDES } from "../lib/guides.ts";
 
 // lib/catalog.ts uses extensionless imports that Node's test runner can't resolve, so read the
 // catalog's category slugs and part-type templates from its source instead of importing it.
-const CATALOG = readFileSync(new URL("../lib/catalog.ts", import.meta.url), "utf8");
+const CATALOG = readFileSync(new URL("../lib/catalog-meta.ts", import.meta.url), "utf8") + readFileSync(new URL("../lib/catalog.ts", import.meta.url), "utf8");
 const CATEGORY_SLUGS: Record<string, string> = Object.fromEntries(
   [...CATALOG.matchAll(/^\s+"?([A-Z][A-Za-z &]+?)"?: "([a-z-]+)",\r?$/gm)].map((m) => [m[1], m[2]]),
 );

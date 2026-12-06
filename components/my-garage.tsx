@@ -3,7 +3,14 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { Car, ChevronDown, X, Check, Plus, Pencil, Clock } from "lucide-react";
-import VehicleSearch, { type VehicleSelection } from "@/components/vehicle-search";
+import dynamic from "next/dynamic";
+import type { VehicleSelection } from "@/components/vehicle-search";
+
+// The vehicle database is large; load the picker only when a garage panel opens it.
+const VehicleSearch = dynamic(() => import("@/components/vehicle-search"), {
+  ssr: false,
+  loading: () => <p className="py-4 text-center text-sm text-zinc-500">Loading vehicle list…</p>,
+});
 
 // ─── Storage ─────────────────────────────────────────────────────────────────
 

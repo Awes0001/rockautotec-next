@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { VERIFIED_BRAND_PART_TYPES, brandPartTypeKey, isVerifiedBrandPartType } from "../lib/verified-listings.ts";
 
 // lib/catalog.ts can't be imported by Node's test runner (extensionless imports), so read its source.
-const CATALOG = readFileSync(new URL("../lib/catalog.ts", import.meta.url), "utf8");
+const CATALOG = readFileSync(new URL("../lib/catalog-meta.ts", import.meta.url), "utf8") + readFileSync(new URL("../lib/catalog.ts", import.meta.url), "utf8");
 const BRANDS = [...(CATALOG.match(/export const BRANDS = \[([\s\S]*?)\] as const/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 const PART_TYPES = new Set([...CATALOG.matchAll(/partType: "([^"]+)"/g)].map((m) => m[1]));
 
