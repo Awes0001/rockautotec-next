@@ -309,6 +309,10 @@ export const MAKES: MakeData[] = [
       "Engine size, including turbo versions such as the 1.6T",
       "FWD or AWD",
     ],
+    faqs: [
+      { q: "Do Hyundai and Kia share parts?", a: "Hyundai and Kia belong to the same automotive group and share many platforms, engines and transmissions. Styling, lighting, body panels and some electronics are specific to each brand, so every part is checked against the VIN." },
+      { q: "Do Hyundai hybrid and electric models need different parts?", a: "Yes. Hybrid and electric Hyundai models, including the Ioniq family, use different brake, cooling and low-voltage battery parts from gas-only versions, and electric models have no engine parts at all. Let us know the powertrain or send the VIN." },
+    ],
     related: ["kia"],
     evModels: ["Ioniq 5", "Ioniq 6"],
   },
@@ -333,6 +337,10 @@ export const MAKES: MakeData[] = [
       "Trim, including GT or GT-Line",
       "Front-wheel or all-wheel drive",
     ],
+    faqs: [
+      { q: "Does a Kia GT or GT-Line use different parts?", a: "GT models usually have larger brakes, sport suspension and different wheels, while GT-Line is mostly a styling package with its own bumpers, grille and trim. Name the trim in the request so the right version is quoted." },
+      { q: "Are the Kia Telluride and Hyundai Palisade related?", a: "The two SUVs share a platform and much of their powertrain, but they have different bodies, interiors and lighting. Treat them as relatives rather than twins and confirm each part by VIN." },
+    ],
     related: ["hyundai"],
     evModels: ["EV6"],
   },
@@ -355,6 +363,10 @@ export const MAKES: MakeData[] = [
       "Engine: for example 2.0L, 2.5L or 2.5L Turbo",
       "FWD or AWD",
       "For the MX-5 Miata: soft top or RF",
+    ],
+    faqs: [
+      { q: "Do Mazda start-stop models need a special battery?", a: "Mazda models with the i-stop idle-stop system are built to use a battery type designed for frequent restarts. Fitting an ordinary battery can shorten its life and may stop the feature working, so tell us whether the car has i-stop." },
+      { q: "What are the MX-5 Miata generation codes?", a: "The first four MX-5 generations are known as NA, NB, NC and ND, from oldest to newest. Many parts are specific to one generation, so the code or the VIN helps us quote the right part." },
     ],
     related: [],
     evModels: ["MX-30"],
@@ -408,6 +420,10 @@ export const MAKES: MakeData[] = [
       "Engine (for example 1.5T or 2.0T) and transmission: automatic, DSG or manual",
       "Front-wheel drive or 4MOTION",
     ],
+    faqs: [
+      { q: "What are VW PR codes?", a: "Volkswagen records factory equipment with three-character PR codes printed on the vehicle data sticker. They identify details such as brake size and suspension type, which often decide whether one part or another fits. A photo of that sticker is very useful." },
+      { q: "Does a VW with a DSG transmission need special fluid?", a: "Yes. Dual-clutch DSG transmissions use fluid made for that transmission type, and service intervals and filters differ from conventional automatics. Send the VIN so we match the fluid and parts to the exact gearbox." },
+    ],
     related: ["audi"],
     evModels: ["ID.4"],
   },
@@ -431,6 +447,10 @@ export const MAKES: MakeData[] = [
       "PR codes, if available",
       "quattro or front-wheel drive, and S or RS model",
       "Engine, for example 2.0T or 3.0T",
+    ],
+    faqs: [
+      { q: "Do Audi S and RS models need different parts?", a: "Usually. S and RS versions have bigger brakes, firmer or adaptive suspension, different cooling and their own engines. Even standard models can have several brake sizes, which Audi records in the PR codes on the data sticker." },
+      { q: "Do Audi and Volkswagen share parts?", a: "Both brands belong to the Volkswagen Group and use shared platforms, engines and electronics across many models. Shared engineering does not make every part common, so we confirm each one against the Audi's VIN." },
     ],
     related: ["volkswagen"],
     evModels: ["e-tron", "e-tron GT"],
@@ -487,6 +507,10 @@ export const MAKES: MakeData[] = [
       "4MATIC, AMG or standard model, and steel or air suspension",
       "For the Sprinter: roof height, wheelbase and engine",
     ],
+    faqs: [
+      { q: "What do Mercedes chassis codes like W205 mean?", a: "Mercedes-Benz identifies each model generation with a chassis code, such as W205 for one generation of the C-Class sedan. The letter changes for body styles like coupes and wagons. The code narrows down parts quickly, and the VIN confirms it." },
+      { q: "Do 4MATIC and AMG models use different parts?", a: "Yes. 4MATIC all-wheel-drive versions use different axles, suspension and sometimes steering parts, and AMG models have their own brakes, engines and cooling. Tell us the full model name or send the VIN." },
+    ],
     related: [],
     evModels: ["EQS"],
   },
@@ -511,6 +535,10 @@ export const MAKES: MakeData[] = [
       "F Sport or standard trim",
       "Front-wheel, rear-wheel or all-wheel drive",
     ],
+    faqs: [
+      { q: "Do Lexus and Toyota share parts?", a: "Lexus is Toyota's luxury brand, and several Lexus models are built on Toyota platforms with related engines and hybrid systems. Interior, lighting, body and many electronic parts are Lexus-specific, so each part is checked against the VIN." },
+      { q: "Does an F Sport trim change which parts fit?", a: "F Sport versions often add different wheels, brakes, suspension tuning and body trim. Mention F Sport in the request so standard-trim parts are not quoted in error." },
+    ],
     related: ["toyota"],
     evModels: ["RZ"],
   },
@@ -533,6 +561,10 @@ export const MAKES: MakeData[] = [
       "Model year and trim, including Type S or A-Spec",
       "SH-AWD or front-wheel drive",
       "Engine, for example 2.0T or 3.5L V6",
+    ],
+    faqs: [
+      { q: "What does SH-AWD mean for parts?", a: "Super Handling All-Wheel Drive is Acura's torque-vectoring all-wheel-drive system, with its own rear drive unit and fluid. Models with SH-AWD use different drivetrain parts from front-wheel-drive versions, so say which one you have." },
+      { q: "Do Acura Type S models use different parts?", a: "Yes. Type S models have more powerful engines, larger brakes and sport suspension compared with the standard versions of the same model. The trim name or the VIN tells us which parts apply." },
     ],
     related: ["honda"],
   },
@@ -557,6 +589,10 @@ export const MAKES: MakeData[] = [
       "Engine, for example 3.0t, 3.7L V6 or V8",
       "Rear-wheel or all-wheel drive",
     ],
+    faqs: [
+      { q: "Do Infiniti and Nissan share engines?", a: "Several Infiniti and Nissan models have used the same engine families, such as the VQ V6. Engine accessories, intake and exhaust parts can still differ by model, so we match parts to the Infiniti's own VIN." },
+      { q: "Do Red Sport models need different parts?", a: "Red Sport versions of Infiniti models have higher-output engines, larger brakes and different suspension parts. Mention the trim when you ask for a quote." },
+    ],
     related: ["nissan"],
   },
   {
@@ -579,6 +615,10 @@ export const MAKES: MakeData[] = [
       "Trim, including V-Series or Sport",
       "Conventional, Magnetic Ride Control or air suspension",
       "Two-wheel or all-wheel drive",
+    ],
+    faqs: [
+      { q: "Do Cadillacs with Magnetic Ride Control need special shocks?", a: "Yes. Magnetic Ride Control uses electronically controlled dampers with wiring connectors, and conventional shocks or struts will not replace them without a conversion. Check for wires at the top of the shocks or send the VIN." },
+      { q: "Does the Escalade share parts with GM trucks?", a: "The Escalade is built on the same full-size platform as the Chevrolet Tahoe and GMC Yukon and shares many chassis and drivetrain parts with them. Lighting, body, interior and suspension features often differ, so we confirm each part by VIN." },
     ],
     related: ["chevrolet", "gmc", "buick"],
     evModels: ["Lyriq"],
@@ -604,6 +644,10 @@ export const MAKES: MakeData[] = [
       "Trim, such as Preferred, Essence, Sport Touring or Avenir",
       "Front-wheel or all-wheel drive",
     ],
+    faqs: [
+      { q: "Do Buick models share parts with Chevrolet and GMC?", a: "Buick is a General Motors brand, and most of its SUVs share platforms and powertrains with Chevrolet or GMC models. Body, lighting and interior parts are usually Buick-specific, so we confirm the exact part with the VIN." },
+      { q: "Where can I find the factory options on my Buick?", a: "Like other GM vehicles, Buicks carry a Service Parts Identification label listing three-character option codes, often in the glove box or on the spare tire cover. Those codes help pick the right brakes, suspension and electrical parts." },
+    ],
     related: ["chevrolet", "gmc", "cadillac"],
   },
   {
@@ -626,6 +670,10 @@ export const MAKES: MakeData[] = [
       "Badge name, for example MKX or Nautilus",
       "Engine and drive type",
       "For the Navigator: standard or L (long wheelbase)",
+    ],
+    faqs: [
+      { q: "Do Lincoln models share parts with Ford?", a: "Lincoln is Ford's luxury brand, and models such as the Navigator and Aviator are built on platforms shared with Ford SUVs. Many mechanical parts are related, while body, lighting and interior parts are Lincoln's own." },
+      { q: "Are Motorcraft parts used on Lincolns?", a: "Yes. Motorcraft is the parts brand Ford uses for both its Ford and Lincoln vehicles. We can quote Motorcraft parts or aftermarket alternatives and confirm each against the Lincoln's VIN." },
     ],
     related: ["ford"],
   },
@@ -650,6 +698,10 @@ export const MAKES: MakeData[] = [
       "Engine and transmission (CVT or manual)",
       "Front-wheel or all-wheel drive",
     ],
+    faqs: [
+      { q: "Does the Outlander PHEV need different parts?", a: "Yes. The plug-in hybrid Outlander has electric drive motors, a high-voltage battery and different brake and cooling components from the gas-only version. Say whether it is a PHEV or send the VIN." },
+      { q: "Is the newer Mitsubishi Outlander related to the Nissan Rogue?", a: "The latest Outlander shares its platform and some mechanical parts with the Nissan Rogue through the Renault-Nissan-Mitsubishi alliance. It still has its own body, interior and many specific parts, so we check each part by VIN." },
+    ],
     related: ["nissan", "dodge"],
   },
   {
@@ -672,6 +724,10 @@ export const MAKES: MakeData[] = [
       "Engine designation, for example T5, T6, B5 or T8 Recharge",
       "Front-wheel or all-wheel drive",
       "Trim, for example Core, Plus or Ultimate, or Momentum, Inscription or R-Design on older models",
+    ],
+    faqs: [
+      { q: "Do Volvo plug-in hybrid and electric models need different parts?", a: "Volvo's plug-in hybrid and fully electric models use different brake, cooling and electrical parts from mild-hybrid or gas versions, so tell us the powertrain or send the VIN." },
+      { q: "Why does a Volvo part depend on the VIN?", a: "Volvo often changes parts mid-model-year and across market versions, and its parts catalog is organized by chassis and VIN range. Sending the full VIN is the quickest way to land on the right part." },
     ],
     related: [],
     evModels: ["C40", "EX30", "EX90"],
