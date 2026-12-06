@@ -7,10 +7,8 @@ import {
   Search, Phone, Menu, X, ChevronDown, ChevronRight,
   Package, Building2, Car, Tag, Mail, Home, LayoutGrid, Info, Wrench,
 } from "lucide-react";
-import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, BRANDS, brandSlug, type Category } from "@/lib/catalog";
-import { MAKES } from "@/lib/makes";
-import { searchPartTypes, searchProducts } from "@/lib/search";
-import { landingForPartType, partTypeHref } from "@/lib/part-type-content";
+import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, BRANDS, brandSlug } from "@/lib/catalog-meta";
+import type { NavSuggestion } from "@/lib/navbar-suggestions";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
 import PartIcon from "@/components/part-icon";
@@ -40,7 +38,15 @@ const ROW_LINKS = [
  *  Row 2 — navigation with a red underline on the active item.
  * Phones: logo + call + menu, then a search row and a "Select your vehicle" bar.
  */
-export default function Navbar() {
+/** Make names and slugs for the menus, passed from the server layout so lib/makes.ts stays server-side. */
+export interface NavMake {
+  name: string;
+  slug: string;
+}
+
+type SuggestFn = (query: string) => NavSuggestion[];
+
+export default function Navbar({ makes }: { makes: NavMake[] }) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -56,29 +62,14 @@ export default function Navbar() {
   // sits (it is lower while the homepage review bar above it is still on screen).
   const [drawerTop, setDrawerTop] = useState<number | null>(null);
 
-  // Supplier-confirmed listings first (none until verified), then brand-free part types.
-  const suggestions: { key: string; href: string; title: string; subtitle: string; category: Category }[] =
-    searchQ.trim().length >= 2
-      ? [
-          ...searchProducts(searchQ).map(({ product: p }) => ({
-            key: `p-${p.id}`,
-            href: `/part/${p.id}`,
-            title: p.name,
-            subtitle: `${p.brand} · ${p.partType}`,
-            category: p.category,
-          })),
-          ...searchPartTypes(searchQ).map(({ category, partType }) => {
-            const landing = landingForPartType(category, partType);
-            return {
-              key: `t-${category}-${partType}`,
-              href: landing ? partTypeHref(landing) : `/category/${CATEGORY_SLUGS[category]}?type=${encodeURIComponent(partType)}`,
-              title: partType,
-              subtitle: `${category} · brand options confirmed in your quote`,
-              category,
-            };
-          }),
-        ].slice(0, 6)
-      : [];
+  // Search suggestions load on first use (lib/navbar-suggestions.ts), keeping the catalog out of
+  // the initial bundle. Supplier-confirmed listings first, then brand-free part types.
+  const [suggest, setSuggest] = useState<{ fn: SuggestFn } | null>(null);
+  const loadSuggest = useCallback(() => {
+    if (suggest) return;
+    import("@/lib/navbar-suggestions").then((m) => setSuggest({ fn: m.navbarSuggestions })).catch(() => {});
+  }, [suggest]);
+  const suggestions: NavSuggestion[] = suggest ? suggest.fn(searchQ) : [];
 
   const openPanel = useCallback((p: MegaPanel) => {
     if (megaTimer.current) clearTimeout(megaTimer.current);
@@ -157,10 +148,15 @@ export default function Navbar() {
           value={searchQ}
           autoComplete="off"
           onChange={(e) => {
+            loadSuggest();
             setSearchQ(e.target.value);
             setSearchOpen(true);
           }}
-          onFocus={() => setSearchOpen(true)}
+          onFocus={() => {
+            loadSuggest();
+            setSearchOpen(true);
+          }}
+          onPointerEnter={loadSuggest}
           placeholder="Search by part name, part number, brand or category…"
           className="w-full rounded-l-md border border-r-0 border-zinc-300 bg-surface py-2.5 pl-10 pr-3 text-sm outline-none focus:border-brand-600 focus:bg-white"
         />
@@ -272,7 +268,7 @@ export default function Navbar() {
                 <>
                   <p className="eyebrow mb-4">Shop parts by vehicle make</p>
                   <div className="grid grid-cols-6 gap-1">
-                    {MAKES.map((m) => (
+                    {makes.map((m) => (
                       <Link key={m.slug} href={`/make/${m.slug}`} onClick={() => setMegaPanel(null)} className="rounded px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-brand-700">
                         {m.name}
                       </Link>
@@ -353,7 +349,7 @@ export default function Navbar() {
                 {mobileSection === key && (
                   <div className="grid grid-cols-2 gap-1 pb-3">
                     {key === "make" &&
-                      MAKES.map((m) => (
+                      makes.map((m) => (
                         <Link key={m.slug} href={`/make/${m.slug}`} onClick={() => setMobileOpen(false)} className="rounded px-2 py-2 text-sm text-zinc-700 hover:bg-zinc-100">
                           {m.name}
                         </Link>

@@ -13,7 +13,7 @@ import {
 import { PART_TYPE_PAGES } from "../lib/part-type-content.ts";
 
 // lib/catalog.ts can't be imported by Node's test runner (extensionless imports), so read its category names.
-const CATALOG = readFileSync(new URL("../lib/catalog.ts", import.meta.url), "utf8");
+const CATALOG = readFileSync(new URL("../lib/catalog-meta.ts", import.meta.url), "utf8") + readFileSync(new URL("../lib/catalog.ts", import.meta.url), "utf8");
 const CATEGORY_NAMES = new Set(
   [...CATALOG.matchAll(/^\s+"?([A-Z][A-Za-z &]+?)"?: "([a-z-]+)",\r?$/gm)].map((m) => m[1]),
 );

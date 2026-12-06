@@ -4,6 +4,7 @@ import { Barlow_Condensed, Inter } from "next/font/google";
 import Analytics from "@/components/analytics";
 import "./globals.css";
 import Navbar from "@/components/navbar";
+import { MAKES } from "@/lib/makes";
 import ReviewTrustBar from "@/components/review-trust-bar";
 import Footer from "@/components/footer";
 import MobileCallBar from "@/components/mobile-call-bar";
@@ -116,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         <ReviewTrustBar />
-        <Navbar />
+        <Navbar makes={MAKES.map(({ name, slug }) => ({ name, slug }))} />
         <CallTracker />
         <EngagementTracker />
         <AttributionTracker />
