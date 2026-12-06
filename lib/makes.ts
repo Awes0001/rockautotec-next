@@ -33,6 +33,8 @@ export interface MakeData {
   quoteTips: string[];
   /** Slugs of makes that share platforms or engineering (linked from the page). */
   related: string[];
+  /** Optional make-specific questions shown on the page (and as FAQPage markup). General, checkable facts only. */
+  faqs?: { q: string; a: string }[];
   /** Models in `models` that are fully electric (no ignition, exhaust, fuel or engine-oil parts). */
   evModels?: string[];
 }
@@ -59,6 +61,11 @@ export const MAKES: MakeData[] = [
       "For Super Duty trucks: gas or diesel, and single or dual rear wheels",
       "For Transit vans: roof height and wheelbase",
     ],
+    faqs: [
+      { q: "How do I tell which engine my Ford has?", a: "On most Ford cars and trucks the eighth character of the VIN is the engine code, so two F-150s that look the same can be told apart by that one character. The emissions label under the hood also names the engine. Send the full VIN and we confirm the engine before quoting." },
+      { q: "What is Motorcraft?", a: "Motorcraft is Ford's own parts brand, sold through Ford dealers and other parts sellers. Many Motorcraft parts are the service parts Ford specifies for its vehicles, and aftermarket brands make alternatives for most of them. We can quote either, and say which is which in the quote." },
+      { q: "Can I send the number from my old Ford part?", a: "Yes. Ford part numbers are usually printed on a label or stamped into the part, and they often follow a pattern of a prefix, a base number and a suffix. Send a clear photo of it with your VIN, because suffixes change when Ford updates a part." },
+    ],
     related: ["lincoln"],
   },
   {
@@ -81,6 +88,11 @@ export const MAKES: MakeData[] = [
       "For Silverado trucks: cab style, bed length and drive type",
       "Gas engine or Duramax diesel",
       "Trim or package, such as Z71, SS or ZL1",
+    ],
+    faqs: [
+      { q: "Are Silverado 1500 and Silverado 2500HD parts the same?", a: "No. The heavy-duty Silverado trucks use different frames, axles, brakes and suspension from the half-ton 1500, even when they look alike from a distance. Tell us the exact model, or send the VIN, so the quote covers the right truck." },
+      { q: "What are GM RPO codes and where do I find them?", a: "Regular Production Option codes are three-character codes that record a GM vehicle's factory equipment, such as its brake package, axle ratio and engine. They are printed on the Service Parts Identification label, usually found in the glove box or on a door jamb. A photo of that label helps when two parts differ by option." },
+      { q: "What is ACDelco?", a: "ACDelco is General Motors' parts brand. GM sells both GM Genuine Parts and ACDelco parts, and aftermarket brands make alternatives for most of them. A quote can list either, and we confirm fitment against the VIN first." },
     ],
     related: ["gmc", "cadillac", "buick"],
   },
@@ -126,6 +138,11 @@ export const MAKES: MakeData[] = [
       "Gas engine or Cummins diesel",
       "For ProMaster vans: roof height and wheelbase",
     ],
+    faqs: [
+      { q: "Is my truck a Dodge Ram or a Ram?", a: "Ram became its own brand around 2010; before that, the same trucks were sold as the Dodge Ram. Parts are identified by the VIN and model year, not by the badge, so send the VIN and we look up the right truck either way." },
+      { q: "What is the difference between the Ram 1500 and the Ram 1500 Classic?", a: "For several years Ram sold the previous-generation 1500 as the Ram 1500 Classic alongside the redesigned 1500. They are different trucks with different body, suspension and electrical parts, so the model name on the registration matters." },
+      { q: "What is Mopar?", a: "Mopar is the parts and service brand for Stellantis vehicles sold in the US, including Ram, Dodge, Jeep and Chrysler. We can quote Mopar parts or aftermarket alternatives and show which is which." },
+    ],
     related: ["dodge", "jeep"],
   },
   {
@@ -170,6 +187,11 @@ export const MAKES: MakeData[] = [
       "Trim: Sport, Sahara, Rubicon, Trailhawk or another",
       "Lift height, tire size and other modifications",
     ],
+    faqs: [
+      { q: "What do JK, JL and JT mean?", a: "They are the generation codes Jeep owners use for the Wrangler and Gladiator. JK is the previous Wrangler generation, JL the current Wrangler and JT the Gladiator pickup. The JL and JT share a lot of engineering but are not identical, so parts are confirmed by VIN." },
+      { q: "Does a lift kit change which parts fit my Jeep?", a: "Yes. A lifted Jeep usually needs longer shocks and brake lines, and may need different steering and driveshaft parts. Tell us the lift height and brand, because stock-height parts may not fit." },
+      { q: "Do Rubicon and Sport Wranglers use the same axles?", a: "Not always. The Rubicon is fitted with heavier-duty axles and locking differentials, so axle, brake and drivetrain parts can differ from other trims. Send the VIN or a photo of the axle tag if you are unsure." },
+    ],
     related: ["ram", "dodge"],
   },
   {
@@ -193,6 +215,11 @@ export const MAKES: MakeData[] = [
       "For trucks: cab, bed length, 2WD or 4WD, and any TRD package",
       "Engine size",
     ],
+    faqs: [
+      { q: "Do Toyota hybrids need different parts?", a: "Often, yes. Hybrid versions of models such as the Camry and RAV4 use different brake components, a separate cooling loop for the hybrid electronics and different 12-volt batteries from the gas-only versions. Tell us if the vehicle is a hybrid, or send the VIN." },
+      { q: "Are Tacoma and Tundra parts the same?", a: "No. The Tacoma is a midsize pickup and the Tundra a full-size one, with different frames, brakes, suspension and drivetrains. Parts for 2WD and 4WD versions of either truck also differ." },
+      { q: "What are Denso and Aisin parts?", a: "Denso and Aisin are large suppliers within the Toyota group of companies, and they make many of the parts fitted to Toyota vehicles at the factory, such as electrical, cooling and drivetrain parts. Their own-brand parts are a common alternative to Toyota-boxed parts." },
+    ],
     related: ["lexus", "subaru"],
   },
   {
@@ -214,6 +241,11 @@ export const MAKES: MakeData[] = [
       "Trim: LX, EX, Sport, Touring, Si, Type R or another",
       "Engine: for example 1.5L turbo, 2.0L, V6 or hybrid",
       "2WD or AWD for SUVs and the Ridgeline",
+    ],
+    faqs: [
+      { q: "Do Civic Si and Type R models use different parts?", a: "Yes. The performance versions of the Civic use different brakes, suspension, wheels and engine parts from the standard models. Name the trim, or send the VIN, so the quote matches the car." },
+      { q: "Do Honda and Acura share parts?", a: "Acura is Honda's luxury brand and many Acura models share platforms and engines with Honda models. Shared engineering does not mean every part is the same, so we confirm each part against your VIN." },
+      { q: "Why do Honda parts depend on the trim?", a: "Honda often fits different brakes, wheels, headlights and driver-assistance sensors across trims of the same model year. Trim names such as LX, EX, Sport and Touring help, and the VIN settles it." },
     ],
     related: ["acura"],
   },
