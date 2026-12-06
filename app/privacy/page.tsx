@@ -14,7 +14,8 @@ export const metadata: Metadata = {
 
 // This policy has its own date (the other policy pages share POLICIES_UPDATED in lib/business.ts).
 // December 3, 2026: quote-request attribution disclosure added to "Cookies & analytics".
-const PRIVACY_POLICY_UPDATED = "December 3, 2026";
+// December 6, 2026: Microsoft Clarity disclosure added to "Cookies & analytics".
+const PRIVACY_POLICY_UPDATED = "December 6, 2026";
 
 const SECTIONS = [
   { id: "scope", label: "Scope" },
@@ -148,6 +149,13 @@ export default function PrivacyPage() {
         and receive information such as pages viewed and clicks on our phone number. You can limit this through your
         browser settings, ad-personalization settings at Google, or the Google Analytics opt-out browser add-on. The
         &ldquo;My Garage&rdquo; feature saves vehicles you choose in your own browser&apos;s local storage only.
+      </p>
+      <p>
+        We also use Microsoft Clarity to see how visitors use our pages, through heatmaps and session replays of
+        clicks, scrolling and page movement, so we can improve the site. Clarity masks text typed into form fields
+        by default. Microsoft&apos;s use of this data is described in the{" "}
+        <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer" className="underline">Microsoft Privacy Statement</a>.
+        If your browser sends a Global Privacy Control signal, Clarity is not loaded.
       </p>
       <p>
         When you send a quote request, we also record how you reached our site (for example a search engine, an ad or
