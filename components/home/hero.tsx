@@ -15,7 +15,7 @@ import HeroStage from "@/components/home/hero-slideshow";
 export default function HomeHero() {
   return (
     <HeroStage slides={HERO_SLIDES} rail={HERO_RAIL}>
-      <h1 className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-500 lg:text-brand-600">{HERO.eyebrow}</h1>
+      <h1 className="text-sm font-bold uppercase tracking-[0.2em] text-white lg:text-red-800">{HERO.eyebrow}</h1>
       <p className="h-display mt-3 text-[44px] text-white sm:text-6xl lg:text-[76px] lg:text-zinc-900 xl:text-[84px]">
         {HERO.titleTop}
         <br />
