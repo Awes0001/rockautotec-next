@@ -50,7 +50,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CATEGORIES.map((cat) => `/category/${CATEGORY_SLUGS[cat]}`),
     ...MAKE_SLUGS.map((slug) => `/make/${slug}`),
     ...PART_TYPE_PAGES.map((page) => partTypeHref(page)),
-    ...GUIDES.map((g) => `/guides/${g.slug}`),
   ];
-  return paths.map((path) => ({ url: absoluteUrl(path) }));
+  const guideEntries = GUIDES.map((g) => ({
+    url: absoluteUrl(`/guides/${g.slug}`),
+    // Guide content tracks its real last-updated date; pass it to search engines.
+    lastModified: new Date(`${g.updated}T00:00:00.000Z`),
+  }));
+  return [...paths.map((path) => ({ url: absoluteUrl(path) })), ...guideEntries];
 }
