@@ -240,6 +240,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
       { label: "Engine thermostats", href: "/category/cooling/thermostats" },
       { label: "Guide: engine overheating, which parts to check", href: "/guides/engine-overheating-parts-to-check" },
       { label: "Guide: find your engine code from the VIN", href: "/guides/engine-code-from-vin" },
+      { label: "Guide: timing belt and chain kits", href: "/guides/timing-belt-chain-kit" },
     ],
     related: ["Cooling", "Ignition", "Filters & Maintenance"],
   },
@@ -443,7 +444,10 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
       "Wheelbase, cab and bed length for trucks",
     ],
     related: ["Engine", "Fuel System", "Performance"],
-    links: [{ label: "Find your VIN and emissions details", href: "/fitment" }],
+    links: [
+      { label: "Find your VIN and emissions details", href: "/fitment" },
+      { label: "Guide: catalytic converter replacement", href: "/guides/catalytic-converter-replacement" },
+    ],
   },
   Lighting: {
     heading: "Getting the right lighting parts",
@@ -672,6 +676,9 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
       "For transmission filters: the transmission type or code",
     ],
     related: ["Engine", "Climate Control", "Fuel System"],
-    links: [{ label: "Parts sourcing for repair shops and fleets", href: "/fleet" }],
+    links: [
+      { label: "Parts sourcing for repair shops and fleets", href: "/fleet" },
+      { label: "Guide: ordering fleet parts by VIN", href: "/guides/fleet-parts-by-vin" },
+    ],
   },
 };
