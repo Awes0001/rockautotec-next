@@ -205,6 +205,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
       { label: "Wheel bearings", href: "/category/suspension/wheel-bearings" },
       { label: "Guide: shocks vs struts", href: "/guides/shocks-vs-struts" },
       { label: "Guide: wheel bearing noise", href: "/guides/wheel-bearing-noise" },
+      { label: "Guide: control arm bushings", href: "/guides/control-arm-bushings" },
     ],
     related: ["Brakes", "Drivetrain", "Tires & Wheels"],
   },
@@ -341,6 +342,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
       { label: "Find your VIN, axle and transmission details", href: "/fitment" },
       { label: "Wheel bearings", href: "/category/suspension/wheel-bearings" },
       { label: "Guide: wheel bearing noise", href: "/guides/wheel-bearing-noise" },
+      { label: "Guide: CV axle clicking", href: "/guides/cv-axle-clicking-noise" },
     ],
     related: ["Suspension", "Engine", "Towing & Hauling"],
   },
@@ -468,7 +470,10 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
       "A photo of the damaged lamp, or the bulb size printed on the old bulb's base",
     ],
     related: ["Electrical", "Body Parts"],
-    links: [{ label: "Returns of opened electrical parts", href: "/returns#exclusions" }],
+    links: [
+      { label: "Returns of opened electrical parts", href: "/returns#exclusions" },
+      { label: "Guide: headlight assembly replacement", href: "/guides/headlight-assembly-replacement" },
+    ],
   },
   "Body Parts": {
     heading: "Getting the right body parts",

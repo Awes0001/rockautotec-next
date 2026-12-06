@@ -661,6 +661,194 @@ export const GUIDES: Guide[] = [
     sources: [{ label: "NHTSA VIN Decoder", href: "https://vpic.nhtsa.dot.gov/decoder/" }],
     related: ["parts-by-vin", "fuel-pump-failure-symptoms"],
     reviewStatus: "pending-mechanic-review",
+  },  {
+    slug: "cv-axle-clicking-noise",
+    title: "CV Axle Clicking: Signs and What to Replace",
+    description:
+      "What a clicking CV joint sounds like, how a torn boot leads to failure, how to check the axle, and whether to replace the boot, the joint or the whole CV axle.",
+    h1: "CV axle clicking: signs, checks and what to replace",
+    lede:
+      "Front-wheel-drive and all-wheel-drive vehicles send power to the wheels through CV axles. A rhythmic click in tight turns is the classic sign of a worn outer joint, and a torn rubber boot is usually where the trouble starts.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "What the noises mean",
+        paragraphs: ["Each CV axle has an outer joint near the wheel and an inner joint near the transmission or differential. They fail in different ways."],
+        bullets: [
+          "Clicking or popping that speeds up as you turn sharply while accelerating, such as in a parking lot, usually points to a worn outer joint.",
+          "A clunk when shifting into Drive or Reverse, or when getting on and off the throttle, can come from a worn inner joint, though worn engine or transmission mounts cause similar knocks.",
+          "Vibration that builds with acceleration and fades when coasting is often an inner joint problem.",
+          "Grease sprayed around the inside of the wheel, on the suspension or on the brake parts means a boot has split.",
+        ],
+      },
+      {
+        heading: "Why the boot matters",
+        paragraphs: [
+          "The rubber or plastic boot keeps grease in and road grit and water out. Once it tears, the grease is flung out and dirt gets into the joint, which then wears quickly. Catching a torn boot early is the cheapest moment to act.",
+          "Look at both boots on each axle with the wheels turned to full lock, using a flashlight. Cracks often hide in the folds of the boot, and a boot clamp that has slipped can leak just as badly as a split.",
+        ],
+      },
+      {
+        heading: "Boot kit, joint or complete axle?",
+        paragraphs: [
+          "If the boot has only just torn and the joint is quiet, a boot kit with fresh grease and clamps can save the joint, though fitting one means removing the axle and cleaning the joint thoroughly. Split boot designs avoid removing the joint but are generally considered a short-term fix.",
+          "When the joint already clicks or knocks, the usual repair is a complete new or remanufactured CV axle. Fitting a whole axle is often quicker than rebuilding one joint, and both joints and boots are replaced at the same time.",
+          "Axles differ by side, and the left and right axles on many front-wheel-drive cars are different lengths. Transmission type, all-wheel drive and ABS tone rings also change the part, so the VIN matters.",
+        ],
+      },
+      {
+        heading: "During the repair",
+        paragraphs: [
+          "Many axle nuts are meant to be used once and tightened to a specific torque with the vehicle's weight on the wheels. Some transmissions lose fluid when the axle comes out, so check the level afterward. The axle holds the wheel to the drivetrain, so if you're unsure about any step, ask a qualified mechanic.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model, engine and transmission",
+      "Which side, front or rear, and whether the vehicle is FWD, AWD or 4WD",
+      "Whether you need a complete axle, a boot kit or an axle seal",
+      "A photo of the damaged boot or any number on the old axle",
+    ],
+    links: [
+      { label: "Drivetrain and CV axle parts", href: "/category/drivetrain" },
+      { label: "Wheel bearings and hub assemblies", href: "/category/suspension/wheel-bearings" },
+      { label: "Suspension and steering parts", href: "/category/suspension" },
+      { label: "Find your VIN and drivetrain details", href: "/fitment" },
+    ],
+    related: ["wheel-bearing-noise", "control-arm-bushings"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "control-arm-bushings",
+    title: "Control Arm Bushings: Symptoms and Fixes",
+    description:
+      "Signs of worn control arm bushings and ball joints, how to check them, and whether to replace the bushing alone or the complete control arm assembly.",
+    h1: "Control arm bushings: symptoms, checks and repair options",
+    lede:
+      "Control arms connect the wheel hub to the vehicle's frame, and rubber bushings let them pivot quietly. When those bushings crack or separate, you hear clunks and feel looseness long before anything breaks.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "Common symptoms",
+        paragraphs: ["Worn bushings rarely fail suddenly. Look for a pattern of these signs."],
+        bullets: [
+          "A clunk or knock over bumps, potholes or driveway ramps.",
+          "Steering that feels vague or wanders on the highway.",
+          "The vehicle shifts or pulls when braking hard.",
+          "Uneven wear on the inner or outer edge of the front tires.",
+          "Visible cracks, tears or rubber that has pulled away from the metal sleeve.",
+        ],
+      },
+      {
+        heading: "Why bushings wear out",
+        paragraphs: [
+          "Rubber bushings flex every time the suspension moves, and the rubber slowly hardens with heat, age and exposure to oil or road salt. Oil leaking from an engine or power steering system onto a bushing softens the rubber and speeds up the damage.",
+          "Driving on rough roads, carrying heavy loads and fitting larger wheels and tires all add stress. On many vehicles the rear lower bushing of the front control arm takes the most force during braking, so it is often the first one to crack.",
+        ],
+      },
+      {
+        heading: "How to check them",
+        paragraphs: [
+          "With the vehicle safely supported, look at each bushing where the arm meets the frame. A pry bar placed gently between the arm and its mount shows whether the arm moves more than the rubber should allow. A helper rocking the steering wheel while you watch can reveal movement too.",
+          "Check the ball joint at the outer end of the arm at the same time. Many control arms come with the ball joint already fitted, and a worn joint is a safety issue because it holds the knuckle to the arm.",
+        ],
+      },
+      {
+        heading: "Bushing only or complete arm?",
+        paragraphs: [
+          "Pressing out old bushings and pressing in new ones needs a press or special tools and can take longer than swapping the arm. A complete control arm assembly usually arrives with new bushings and often a new ball joint installed, which suits most daily drivers.",
+          "Replacement bushings are still useful on vehicles where complete arms are hard to find or expensive, and on older and classic vehicles. Polyurethane bushings feel firmer but transmit more road noise, while rubber matches the original ride.",
+        ],
+      },
+      {
+        heading: "Fitting tips",
+        paragraphs: [
+          "Rubber bushings are generally tightened with the suspension at normal ride height, not hanging, so they are not twisted when the vehicle sits on its wheels. A wheel alignment afterward is almost always needed. Suspension parts affect steering and braking, so leave the job to a qualified mechanic if you're unsure.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model and drive type",
+      "Upper or lower arm, front or rear, left or right",
+      "Complete arm, arm with ball joint, or bushings only",
+      "Any lift kit or aftermarket suspension fitted",
+    ],
+    links: [
+      { label: "Control arms", href: "/category/suspension/control-arms" },
+      { label: "Ball joints", href: "/category/suspension/ball-joints" },
+      { label: "Suspension and steering parts", href: "/category/suspension" },
+      { label: "Struts and strut assemblies", href: "/category/suspension/struts" },
+    ],
+    related: ["shocks-vs-struts", "cv-axle-clicking-noise"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "headlight-assembly-replacement",
+    title: "Headlight Assembly Replacement Guide",
+    description:
+      "When to replace a headlight assembly instead of a bulb, how halogen, HID and LED versions differ, what makes one legal for US roads, and what to send us.",
+    h1: "Headlight assembly replacement: what to know before you order",
+    lede:
+      "A cracked lens, water inside the housing or a broken mounting tab usually means the whole headlight assembly needs replacing. Getting the right one depends on details that are easy to miss in a photo.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "Bulb or whole assembly?",
+        paragraphs: [
+          "If the light simply stopped working, try a new bulb and check the fuse and connector first. A complete assembly is the answer when the lens is cracked or badly yellowed beyond restoring, the housing is full of condensation that won't clear, the mounting tabs are broken, or the reflector inside has burned or flaked.",
+          "On many LED headlights the light source is built into the unit and cannot be changed separately, so a failed LED section can mean a new assembly.",
+        ],
+      },
+      {
+        heading: "Halogen, HID or LED?",
+        paragraphs: [
+          "Vehicles of the same model and year can be built with different headlight technologies depending on trim and packages. Each version has its own housing, wiring and sometimes a control module, and they are not swapped by simply changing the bulb.",
+        ],
+        bullets: [
+          "Halogen: a replaceable bulb with a size code printed on its base.",
+          "HID or xenon: a gas-discharge bulb with a ballast that runs at high voltage. Disconnect power before touching it.",
+          "LED: often a sealed unit with its own driver module.",
+          "Adaptive or auto-leveling lights have motors and sensors, so the replacement must match.",
+        ],
+      },
+      {
+        heading: "Fitting a new assembly",
+        paragraphs: [
+          "On many cars the front bumper cover has to be loosened or removed to reach the headlight bolts, so allow more time than the photo suggests. Transfer any parts that don't come with the new unit, such as bulbs, rubber seals or the leveling motor, and check the listing to see what is included.",
+          "Before closing everything up, switch on the low beams, high beams and turn signals to confirm each one works, and make sure the connector is clipped fully home so water can't get in.",
+        ],
+      },
+      {
+        heading: "Legal for US roads",
+        paragraphs: [
+          "Look for the DOT marking on the lens of any replacement assembly, which shows the maker certifies it for US road use. Some styled aftermarket lamps are sold for off-road or show use only, and they may not pass a state vehicle inspection.",
+          "After fitting a new assembly, aim the headlights using the adjusters on the housing. A badly aimed light can blind oncoming drivers or leave you with too little light on the road.",
+        ],
+      },
+      {
+        heading: "OEM, OE-quality or economy?",
+        paragraphs: [
+          "Factory assemblies give the closest match in fit, color and beam pattern. Certified aftermarket assemblies, often labeled CAPA certified for collision parts, are tested for fit and appearance against the original. Economy units cost less but can vary more in fit and lens durability, so replace both sides at once if matching appearance matters to you.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model and trim",
+      "Driver side, passenger side or both",
+      "Halogen, HID or LED, and whether the lights turn with the steering",
+      "A photo of the front of the vehicle and of the damaged headlight",
+    ],
+    links: [
+      { label: "Lighting parts", href: "/category/lighting" },
+      { label: "Auto body parts", href: "/category/body-parts" },
+      { label: "Electrical parts", href: "/category/electrical" },
+      { label: "OEM vs aftermarket parts", href: "/guides/oem-vs-aftermarket-parts" },
+    ],
+    related: ["oem-vs-aftermarket-parts", "parts-by-vin"],
+    reviewStatus: "pending-mechanic-review",
   },
 ];
 
