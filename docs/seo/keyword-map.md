@@ -16,7 +16,7 @@ Record the source and date next to any figure you add.
 | Make-level parts | "ford parts online", "toyota parts online", "honda parts oem", "bmw parts catalog", "tesla parts online" | Make page | `/make/[make]` (26) |
 | Category | "brake pads and rotors", "truck parts online", "aftermarket parts for trucks" | Category page | `/category/[slug]` (16) |
 | Part type | "brake calipers", "struts", "control arms", "wheel bearing hub assembly", "alternator", "radiator hose", "cv axle assembly" | Part-type landing page | `/category/[slug]/[type]` (12) |
-| Research / how-to | "oem vs aftermarket parts", "how to find vin number on car", "brake calipers sticking", "wheel bearing noise", "struts vs shocks", "fuel pump symptoms" | Guide | `/guides/[slug]` (13) |
+| Research / how-to | "oem vs aftermarket parts", "how to find vin number on car", "brake calipers sticking", "wheel bearing noise", "struts vs shocks", "fuel pump symptoms" | Guide | `/guides/[slug]` (15) |
 | Lookup by VIN or part number | "car parts by vin number", "auto parts by vin number search", "part number lookup by vin", "vin number parts finder" | Guide + quote form | `/guides/parts-by-vin`, `/fitment`, home page quote form |
 | Business buyers | "fleet parts", "fleet parts online", "fleet parts and service" | Service page | `/fleet` |
 | Transactional with "near me" | "brake pads near me", "truck parts near me", "ford parts near me" | none | Not targeted. RockAutoTec has no public store, so "near me" queries expect a local business it can't honestly claim to be. |
@@ -59,6 +59,8 @@ The primary target is the phrase the title and H1 are built around. Secondary ph
 | `/guides/cv-axle-clicking-noise` | CV axle clicking noise | cv axle boot, cv axle replacement, cv axle assembly |
 | `/guides/control-arm-bushings` | control arm bushings | control arms and ball joints, control arms replacement |
 | `/guides/headlight-assembly-replacement` | headlight assembly replacement | headlight assembly, headlight assembly parts |
+| `/guides/discontinued-brand-parts` | parts for discontinued car brands | pontiac parts, oldsmobile parts, mercury parts, saturn parts |
+| `/guides/classic-car-parts-nos-reproduction` | classic car parts | NOS parts, reproduction parts, restoration parts |
 | `/fleet` | fleet parts supplier | fleet parts online, parts sourcing for repair shops |
 
 ## Rules
@@ -67,3 +69,6 @@ The primary target is the phrase the title and H1 are built around. Secondary ph
 - **No make × model × part pages** (for example "Ford F-150 brake pads") without real fitment data. They'd be thin doorway pages. See `content-plan.md`.
 - **Model names live on make pages** ("F-150 parts" belongs to `/make/ford`). Per-model pages need unique, verified model content first.
 - **Recheck every quarter:** re-run the autocomplete collection for the same seeds and compare.
+
+
+**Note (Dec 6, 2026):** the two discontinued/classic guides target the niche in `content-plan.md`; their keywords are not from the autocomplete file and have no recorded volumes yet. Check them in Search Console after indexing.
