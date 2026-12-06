@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!name) return { title: "Brand not found", robots: { index: false } };
   return {
     title: `${name} Auto Parts`,
-    description: `Request ${name} auto parts through RockAutoTec, an independent parts sourcing company. Fitment, price and availability are confirmed for your vehicle in an individual quote.`,
+    description: `Request ${name} auto parts through RockAutoTec, an independent sourcing company. Fitment, price and availability are confirmed for your vehicle in a quote.`,
     // ?category= and ?page= views canonicalize to the main brand page.
     alternates: { canonical: `/brand/${slug}` },
     // Indexable only for brands with owner-confirmed part types (lib/verified-listings.ts); other
@@ -40,6 +40,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
   const { category, page: pageParam } = await searchParams;
   const all = getProductsByBrand(slug);
   const categories = CATEGORIES.filter((c) => all.some((p) => p.category === c));
+  const partTypes = [...new Set(all.map((p) => p.partType.toLowerCase()))];
   // Mix part types so each page shows a variety of parts.
   const parts = interleaveBy(photosFirst(category ? all.filter((p) => p.category === category) : all), (p) => p.partType);
   const page = pageFrom(pageParam, parts.length);
@@ -80,6 +81,12 @@ export default async function BrandPage({ params, searchParams }: Props) {
           </div>
         ) : (
         <>
+        <h2 className="text-xl font-bold text-zinc-900 sm:text-2xl">{name} parts we source</h2>
+        <p className="mt-2 mb-5 max-w-3xl text-sm leading-relaxed text-zinc-600">
+          {name} {partTypes.length > 1 ? "part lines" : "part line"} available through RockAutoTec:{" "}
+          {partTypes.join(", ")}. {name} often makes several versions of a part for one vehicle, so send your VIN
+          and a specialist confirms the exact {name} part number, price and availability in your quote.
+        </p>
         <div className="flex flex-wrap gap-2">
           {[undefined, ...categories].map((c) => (
             <Link
