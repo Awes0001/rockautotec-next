@@ -11,6 +11,7 @@ import SourcingPanel from "@/components/home/sourcing-panel";
 import AvailabilityRequest from "@/components/availability-request";
 import CustomerReviews from "@/components/home/customer-reviews";
 import PartsCarousel from "@/components/home/parts-carousel";
+import BuyingGuides from "@/components/home/buying-guides";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -34,6 +35,7 @@ export default function HomePage() {
       <PartsCarousel />
       <FeatureBanners />
       <OemAftermarket />
+      <BuyingGuides />
       <TrustCards />
       <CustomerReviews />
       <AvailabilityRequest />
