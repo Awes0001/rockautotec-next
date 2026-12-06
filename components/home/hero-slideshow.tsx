@@ -26,11 +26,21 @@ export default function HeroStage({
   children: ReactNode;
 }) {
   const [index, setIndex] = useState(0);
+  const [loadedSlides, setLoadedSlides] = useState<Set<number>>(() => new Set([0]));
   const [paused, setPaused] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const count = slides.length;
-  const go = useCallback((n: number) => setIndex(((n % count) + count) % count), [count]);
+  const go = useCallback((n: number) => {
+    const next = ((n % count) + count) % count;
+    setLoadedSlides((loaded) => {
+      if (loaded.has(next)) return loaded;
+      const updated = new Set(loaded);
+      updated.add(next);
+      return updated;
+    });
+    setIndex(next);
+  }, [count]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -40,14 +50,31 @@ export default function HeroStage({
     return () => mq.removeEventListener("change", update);
   }, []);
 
+  // Render only the active slide initially. Load the next slide after the first paint so
+  // overlapping, invisible carousel images do not all compete with the LCP image.
+  useEffect(() => {
+    if (count <= 1) return;
+    const next = (index + 1) % count;
+    if (loadedSlides.has(next)) return;
+    const id = window.setTimeout(() => {
+      setLoadedSlides((loaded) => {
+        if (loaded.has(next)) return loaded;
+        const updated = new Set(loaded);
+        updated.add(next);
+        return updated;
+      });
+    }, 1800);
+    return () => window.clearTimeout(id);
+  }, [index, count, loadedSlides]);
+
   const running = !paused && !hovering && !reducedMotion && count > 1;
   useEffect(() => {
     if (!running) return;
     const id = window.setInterval(() => {
-      if (document.visibilityState === "visible") setIndex((i) => (i + 1) % count);
+      if (document.visibilityState === "visible") go(index + 1);
     }, INTERVAL_MS);
     return () => window.clearInterval(id);
-  }, [running, count, index]);
+  }, [running, count, index, go]);
 
   const current = slides[index];
   const arrow =
@@ -78,15 +105,17 @@ export default function HeroStage({
               i === index ? "z-10 scale-100 opacity-100" : "z-0 scale-[1.06] opacity-0"
             }`}
           >
-            <Image
-              src={s.src}
-              alt={s.alt}
-              fill
-              priority={i === 0}
-              sizes="(min-width: 1024px) 72vw, 100vw"
-              className="object-cover"
-              style={{ objectPosition: s.position }}
-            />
+            {loadedSlides.has(i) && (
+              <Image
+                src={s.src}
+                alt={s.alt}
+                fill
+                priority={i === 0}
+                sizes="(min-width: 1280px) 66vw, (min-width: 1024px) 58vw, 100vw"
+                className="object-cover"
+                style={{ objectPosition: s.position }}
+              />
+            )}
           </div>
         ))}
         {/* Depth: darken edges so controls and the rail stay readable; mobile blends into the dark panel. */}
