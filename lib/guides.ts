@@ -367,7 +367,299 @@ export const GUIDES: Guide[] = [
       { label: "Starter motors", href: "/category/electrical/starters" },
       { label: "Spark plugs and ignition parts", href: "/category/ignition" },
     ],
-    related: ["engine-overheating-parts-to-check", "parts-by-vin"],
+    related: ["engine-overheating-parts-to-check", "fuel-pump-failure-symptoms", "parts-by-vin"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "wheel-bearing-noise",
+    title: "Wheel Bearing Noise: Causes and Checks",
+    description:
+      "What a bad wheel bearing sounds like, how to tell it from tire or CV joint noise, checks on a lifted wheel and the hub details that decide the right part.",
+    h1: "Wheel bearing noise: what it sounds like and how to check",
+    lede:
+      "A worn wheel bearing usually announces itself with a hum or growl that gets louder as the vehicle speeds up. Other parts can make a similar sound, so it pays to narrow it down before ordering a hub.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "Typical sounds and symptoms",
+        paragraphs: [
+          "Bearing noise follows road speed, not engine speed. If the sound rises and falls with how fast the vehicle is moving, but stays the same when you rev the engine in Park, a wheel-end part is a likely suspect.",
+        ],
+        bullets: [
+          "A steady hum or drone, similar to aggressive tire tread, that builds with speed.",
+          "A growl or grinding that gets louder or quieter as you steer gently left and right on a straight road.",
+          "A wobble or looseness felt through the steering wheel, especially on uneven pavement.",
+          "An ABS or traction-control warning light, because many hub assemblies carry the wheel-speed sensor or its tone ring.",
+          "Uneven wear on one tire, which can be both a symptom of a loose bearing and a cause of misleading noise.",
+        ],
+      },
+      {
+        heading: "Which side is it?",
+        paragraphs: [
+          "Weaving gently on an empty, safe road shifts the vehicle's weight from one side to the other. A bearing that is louder while you steer to the left is often on the right side, because turning left loads the right-hand wheels, and the reverse is also true. Treat this as a hint rather than proof, since sound travels through the body and can be hard to place from the driver's seat.",
+          "Front-wheel-drive vehicles can also make a clicking noise when turning sharply. That pattern usually points to a worn outer CV joint rather than a bearing, and the two are worth separating before buying parts.",
+        ],
+      },
+      {
+        heading: "Checks with the wheel off the ground",
+        paragraphs: [
+          "With the vehicle safely supported on jack stands, grip the tire at the top and bottom and try to rock it. Noticeable play can come from the bearing, but a worn ball joint can feel similar, so watch where the movement is happening. Then spin the wheel by hand and listen and feel for roughness; on a driven axle this is easier with the transmission in Neutral.",
+          "Before blaming the bearing, look at the tires. Cupped or scalloped tread, often caused by worn shocks or struts, can produce a loud hum that is easily mistaken for a failed bearing.",
+        ],
+      },
+      {
+        heading: "Hub assembly or pressed bearing?",
+        paragraphs: [
+          "Many modern vehicles use a bolt-on hub assembly that includes the bearing, the wheel studs and often the ABS sensor. Others use a bearing that is pressed into the steering knuckle, which needs a hydraulic press or a special tool to change. Older vehicles and many trailers still use tapered roller bearings that can be cleaned, greased and adjusted.",
+          "Axle nuts on many vehicles are designed to be used once and must be tightened to the maker's specification. Wheel bearings are safety-related parts, so if you're unsure about the procedure, have the job done or checked by a qualified mechanic.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model, engine and drive type (2WD, 4WD or AWD)",
+      "Which wheel: front or rear, left or right",
+      "Whether the vehicle has ABS, and the number of wheel studs",
+      "Any number stamped on the old hub or bearing, if visible",
+    ],
+    links: [
+      { label: "Wheel bearings and hub assemblies", href: "/category/suspension/wheel-bearings" },
+      { label: "Ball joints", href: "/category/suspension/ball-joints" },
+      { label: "Suspension and steering parts", href: "/category/suspension" },
+      { label: "Drivetrain and CV axle parts", href: "/category/drivetrain" },
+    ],
+    related: ["shocks-vs-struts", "sticking-brake-caliper"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "shocks-vs-struts",
+    title: "Shocks vs Struts: What's the Difference?",
+    description:
+      "Shocks vs struts explained: how each one works, how to tell which your vehicle has, signs they are worn and what to know before ordering a strut assembly.",
+    h1: "Shocks vs struts: what's the difference?",
+    lede:
+      "Both control how the vehicle bounces, but only a strut also holds up part of the vehicle's weight and helps locate the wheel. That difference changes the parts you need and the work involved.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "How each part works",
+        paragraphs: [
+          "A shock absorber is a damper. It slows down the movement of the spring so the body doesn't keep bouncing after a bump. The spring and the control arms carry the weight and hold the wheel in place, so a shock can be unbolted without the vehicle sagging.",
+          "A strut combines the damper with a structural role. In the common MacPherson design, the strut body is bolted to the steering knuckle and its top mount carries the coil spring, so it supports the vehicle and sets part of the wheel's geometry. On the front axle it also acts as the upper steering pivot.",
+        ],
+      },
+      {
+        heading: "Which one does your vehicle have?",
+        paragraphs: [
+          "Many cars and crossovers have struts at the front and either struts or shocks at the rear. Pickups and body-on-frame SUVs often use shocks at every corner, with the spring mounted separately. A quick look behind the wheel helps: if the coil spring wraps around the damper and the assembly bolts to the knuckle, it is a strut.",
+          "Air suspension and electronically adjustable dampers are separate parts again. They have wiring, air lines or both, and an ordinary shock or strut will not replace them without a conversion kit.",
+        ],
+      },
+      {
+        heading: "Signs of worn shocks or struts",
+        paragraphs: ["Dampers wear gradually, so drivers often get used to the change. These are common clues."],
+        bullets: [
+          "The body keeps bouncing after a dip or speed bump.",
+          "The nose dives hard under braking or the rear squats when accelerating.",
+          "The vehicle leans more in corners or wanders in crosswinds.",
+          "Oil is running down the outside of the damper body, beyond a light film.",
+          "Cupped or patchy tire wear, often heard as a rhythmic hum.",
+          "A clunk over bumps, which may come from a worn strut mount or a broken mounting bushing instead.",
+        ],
+      },
+      {
+        heading: "Bare strut or complete assembly?",
+        paragraphs: [
+          "A bare strut needs the old coil spring moved across, and that means compressing the spring. A compressed spring stores a dangerous amount of energy, so use the correct spring compressor or let a shop do it. A complete or loaded strut assembly arrives with a new spring, mount and bearing already fitted, which makes the job simpler and replaces the other worn parts at the same time.",
+          "Shocks and struts are normally replaced in pairs on the same axle so both sides behave alike. Replacing struts can change the alignment, so plan for a wheel alignment afterward; replacing shocks alone usually does not affect it.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model, trim and drive type",
+      "Front, rear or both axles, and whether you want bare parts or complete assemblies",
+      "Any lift, lowering kit, towing package or air suspension",
+      "The part number printed on the old damper, if readable",
+    ],
+    links: [
+      { label: "Shock absorbers", href: "/category/suspension/shocks" },
+      { label: "Struts and strut assemblies", href: "/category/suspension/struts" },
+      { label: "Control arms", href: "/category/suspension/control-arms" },
+      { label: "Suspension and steering parts", href: "/category/suspension" },
+    ],
+    related: ["wheel-bearing-noise", "oem-vs-aftermarket-parts"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "sticking-brake-caliper",
+    title: "Sticking Brake Caliper: Signs and Causes",
+    description:
+      "How to spot a sticking brake caliper, the usual causes from seized slide pins to a collapsed hose, and which parts to replace so the brake releases again.",
+    h1: "Sticking brake caliper: signs, causes and which parts to replace",
+    lede:
+      "When a caliper doesn't release, the pads keep rubbing on the rotor. The brake overheats, the vehicle pulls, and pads and rotors wear out early, so it's worth finding the real cause.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "Signs that a caliper is dragging",
+        paragraphs: ["One or more of these, usually on a single wheel, suggests a brake that isn't letting go."],
+        bullets: [
+          "The vehicle pulls to one side while driving or when the brakes are applied.",
+          "A hot, acrid smell after a drive, sometimes with smoke from one wheel.",
+          "One wheel is far hotter than the others after a short trip. Don't touch it; hold your hand near it or use an infrared thermometer.",
+          "Much more brake dust on one wheel than the other side.",
+          "The vehicle feels as if it is coasting against resistance, and fuel economy drops.",
+          "One pad on the caliper is worn much thinner than its partner.",
+        ],
+      },
+      {
+        heading: "Common causes",
+        paragraphs: [
+          "Most floating calipers slide on two guide pins. If the grease dries out or a torn rubber boot lets water in, the pins corrode and the caliper can no longer center itself. The inner pad then wears much faster than the outer one, which is a strong clue.",
+          "The piston itself can seize when its seal or dust boot fails and rust builds up on the bore. In that case the caliper may hold the pads against the rotor even after you lift your foot off the pedal.",
+          "A brake hose can break down inside while looking fine from the outside. A loose inner layer can act like a one-way valve, letting fluid reach the caliper but slowing its return. On rear calipers with an integrated parking brake, a seized parking brake mechanism or cable can cause the same drag.",
+        ],
+      },
+      {
+        heading: "What to replace",
+        paragraphs: [
+          "If only the slide pins are sticking, cleaning them and relubricating with a high-temperature grease meant for brake guide pins, plus new boots and hardware, may be enough. If the piston is seized or the caliper body is badly corroded, replace the caliper.",
+          "Calipers are side-specific. A loaded caliper comes with pads already fitted, while an unloaded one is the bare caliper, and many replacements are remanufactured units with a core charge. Pads and rotors that have overheated may be glazed or warped, so inspect them at the same time, and replace a suspect hose rather than reusing it.",
+          "Opening the hydraulic system means the brakes must be bled with fresh fluid of the grade shown on the master cylinder cap. Brakes are safety-critical, so if you're unsure about any step, have a qualified mechanic do or check the work.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model and trim",
+      "Which corner: front or rear, left or right",
+      "Whether you want a loaded or unloaded caliper, and pads, rotors or a hose with it",
+      "Rear calipers: manual or electronic parking brake",
+    ],
+    links: [
+      { label: "Brake calipers", href: "/category/brakes/brake-calipers" },
+      { label: "Brake pads", href: "/category/brakes/brake-pads" },
+      { label: "Brake rotors", href: "/category/brakes/brake-rotors" },
+      { label: "Brake parts", href: "/category/brakes" },
+    ],
+    related: ["brake-job-parts-checklist", "wheel-bearing-noise"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "fuel-pump-failure-symptoms",
+    title: "Fuel Pump Symptoms: Pump, Relay or Module?",
+    description:
+      "Symptoms of a failing fuel pump, how to rule out the relay, fuse and pump control module first, and what to know before ordering a pump or full module.",
+    h1: "Fuel pump symptoms: is it the pump, relay or module?",
+    lede:
+      "A weak or dead fuel pump can cause anything from a no-start to stalling at highway speed. Several cheaper parts can produce the same symptoms, so check them before buying a pump.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "Common symptoms",
+        paragraphs: ["Fuel delivery problems tend to show up when the engine needs the most fuel, or right at start-up."],
+        bullets: [
+          "The engine cranks normally but will not start, or starts only after several tries.",
+          "Sputtering, hesitation or loss of power under load, such as climbing a hill or merging.",
+          "Stalling that clears up after the vehicle cools down.",
+          "A loud whine from the fuel tank area.",
+          "Long cranking after the vehicle has been parked, which can also come from a leaking check valve or injector.",
+          "Trouble codes for low fuel pressure or a lean mixture, such as P0087 or P0171, although these also have other causes.",
+        ],
+      },
+      {
+        heading: "Rule out the simple things first",
+        paragraphs: [
+          "On many vehicles you can hear the pump run for a moment when the ignition is switched on without starting the engine. If there is no sound, check the fuel pump fuse and relay before anything else; swapping the relay with an identical one from another circuit is a common quick test.",
+          "Some vehicles, including many older Fords, have an inertia switch that cuts the pump after a jolt, and it can be reset by hand. Many newer vehicles run the pump through a separate fuel pump driver or control module, often mounted under the vehicle where corrosion attacks the connector. A failed module stops the pump just as surely as a failed pump.",
+          "The reliable test is a fuel pressure reading compared with the maker's specification. On vehicles with a serviceable inline fuel filter, a clogged filter can cause low pressure too.",
+        ],
+      },
+      {
+        heading: "Pump only or complete module?",
+        paragraphs: [
+          "Most modern pumps live inside the tank as part of a module assembly that also holds the fuel level sender, float, strainer and sometimes the pressure regulator. A complete module costs more but replaces all of those parts at once, while a pump-only kit has to be fitted into the old housing.",
+          "Direct-injection engines have a second, high-pressure pump mounted on the engine. It is a different part with its own symptoms and codes, so make sure the diagnosis points to the in-tank pump before you order.",
+          "Working on the fuel system involves flammable vapor. Relieve fuel pressure first, work in a ventilated area away from sparks, and leave the job to a qualified mechanic if you aren't equipped for it.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model, engine and fuel tank size if more than one was offered",
+      "Pump only or complete module assembly",
+      "Any trouble codes and fuel pressure readings",
+      "Whether the relay, fuse and pump control module have been checked",
+    ],
+    links: [
+      { label: "Fuel system parts", href: "/category/fuel-system" },
+      { label: "Electrical parts and relays", href: "/category/electrical" },
+      { label: "Filters and maintenance parts", href: "/category/filters-maintenance" },
+      { label: "Find your VIN and engine code", href: "/fitment" },
+    ],
+    related: ["car-wont-start-battery-alternator-starter", "engine-code-from-vin"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "engine-code-from-vin",
+    title: "How to Find Your Engine Code From the VIN",
+    description:
+      "Where the engine code sits in a US VIN, how to decode it with NHTSA's free decoder, and where to find the engine code when the VIN doesn't show it.",
+    h1: "How to find your engine code from the VIN",
+    lede:
+      "Many parts, from water pumps to gaskets and sensors, change with the engine. The engine code tells a parts specialist exactly which engine the vehicle was built with, and the VIN is usually the fastest way to find it.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "Why the engine code matters",
+        paragraphs: [
+          "The same model is often sold with two or three engines in a single year, and some engines of the same size differ in internal parts, emissions equipment or fuel injection. Displacement alone, such as 3.5L, can match more than one engine family, so the code removes the guesswork.",
+          "Getting it wrong is an expensive mistake. A timing kit, gasket set or sensor for the wrong engine may look almost identical in a photo and only show the difference when it is halfway installed, after the old part has already been removed.",
+        ],
+      },
+      {
+        heading: "Where the engine code is in a US VIN",
+        paragraphs: [
+          "Every vehicle built for the US market since the 1981 model year has a 17-character VIN. The first three characters identify the manufacturer, characters four through eight describe the vehicle, the ninth is a check digit and the tenth is the model year.",
+          "Many manufacturers selling in North America, including Ford, GM and Stellantis brands, use the eighth character for the engine. For example, two otherwise identical pickups may differ only in that character because one has the V6 and the other the V8. Other makers spread engine information across several characters or don't include a readable engine code at all.",
+        ],
+        bullets: [
+          "Characters 1 to 3: manufacturer and country (world manufacturer identifier).",
+          "Characters 4 to 8: model, body, restraint system and, for many makers, the engine.",
+          "Character 9: check digit used to catch typing errors.",
+          "Character 10: model year. Character 11: assembly plant. Characters 12 to 17: serial number.",
+        ],
+      },
+      {
+        heading: "Decoding it for free",
+        paragraphs: [
+          "The National Highway Traffic Safety Administration offers a free online VIN decoder that reads the information manufacturers submit, often including displacement, cylinder count and fuel type. Enter the full VIN from the dashboard plate or the driver's door jamb rather than from memory, because one wrong character changes the result.",
+        ],
+      },
+      {
+        heading: "When the VIN doesn't show it",
+        paragraphs: [
+          "Look under the hood for the emissions control information label, which names the engine family and displacement. Many European vehicles also carry a vehicle data sticker, often in the trunk, spare wheel well or service booklet, that lists the engine code separately.",
+          "The code is frequently stamped or printed on the engine block or a sticker on the valve cover too, though it can be hard to reach. If you can't find it, send us the VIN and a photo of the underhood label, and we will confirm the engine before quoting parts.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "The full 17-character VIN",
+      "A photo of the underhood emissions label, if the VIN is unclear",
+      "Displacement and fuel type as shown on the registration or label",
+      "The parts you need and any number on the old part",
+    ],
+    links: [
+      { label: "Find your VIN and engine code", href: "/fitment" },
+      { label: "Engine parts", href: "/category/engine" },
+      { label: "Ignition parts", href: "/category/ignition" },
+      { label: "Browse all parts categories", href: "/parts" },
+    ],
+    sources: [{ label: "NHTSA VIN Decoder", href: "https://vpic.nhtsa.dot.gov/decoder/" }],
+    related: ["parts-by-vin", "fuel-pump-failure-symptoms"],
     reviewStatus: "pending-mechanic-review",
   },
 ];

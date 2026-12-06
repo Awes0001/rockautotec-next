@@ -51,6 +51,16 @@ export default async function MakePage({ params }: Props) {
   const related = makeData.related.map((slug) => MAKES_BY_SLUG[slug]).filter(Boolean);
 
   const breadcrumbs = breadcrumbJsonLd([[`${makeName} parts`, `/make/${makeSlug}`]]);
+  const faqs = makeData.faqs ?? [];
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
 
   return (
     <div className="min-h-screen bg-white text-zinc-900">
@@ -213,6 +223,24 @@ export default async function MakePage({ params }: Props) {
             )}
           </aside>
         </section>
+
+        {/* ── Make-specific questions (lib/makes.ts `faqs`) ─────────────────── */}
+        {faqs.length > 0 && (
+          <section aria-labelledby="make-faqs">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }} />
+            <h2 id="make-faqs" className="text-xl sm:text-2xl font-bold text-zinc-900">
+              {makeName} parts questions
+            </h2>
+            <dl className="mt-4 grid gap-4 md:grid-cols-3">
+              {faqs.map((f) => (
+                <div key={f.q} className="rounded-xl border border-zinc-200 bg-white p-5">
+                  <dt className="text-sm font-bold text-zinc-900">{f.q}</dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-zinc-700">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
 
         {/* ── Recommended categories for this kind of vehicle ─────────────── */}
         <section aria-labelledby="make-categories">

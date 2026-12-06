@@ -67,7 +67,7 @@ test("makes: metadata and copy lengths", () => {
 test("makes: no sentence repeated across make pages", () => {
   const owner = new Map<string, string>();
   for (const m of MAKES) {
-    for (const s of m.intro.flatMap(sentences)) {
+    for (const s of [...m.intro, ...(m.faqs ?? []).map((f) => f.a)].flatMap(sentences)) {
       const prev = owner.get(s);
       assert.ok(!prev || prev === m.slug, `"${s}" appears on ${prev} and ${m.slug}`);
       owner.set(s, m.slug);
@@ -84,7 +84,7 @@ test("makes: related makes exist and aren't the make itself", () => {
 test("makes: no invented stock, price, shipping, guarantee or fitment claims", () => {
   const banned = /\$\s?\d|\bin stock\b|same[- ]day|free shipping|guarantee|fast shipping|lowest price|best price|warehouse|\bwe stock\b|ships? (today|within)|\b\d+[- ](business )?days?\b|interchangeable with|fits all|will fit|direct replacement for|most popular|best[- ]selling/i;
   for (const m of MAKES) {
-    const text = [m.description, ...m.intro, ...m.quoteTips].join(" ");
+    const text = [m.description, ...m.intro, ...m.quoteTips, ...(m.faqs ?? []).flatMap((f) => [f.q, f.a])].join(" ");
     assert.doesNotMatch(text, banned, `${m.name}: unsupported claim`);
   }
 });
@@ -106,4 +106,15 @@ test("make page template: one /search link, clean category links, quote-prefille
   assert.doesNotMatch(PAGE, /\/(category|parts)[^"`\s]*\?make=/, "no ?make= parameters on category or parts links");
   assert.match(PAGE, /quoteHref\(\{ name: "", make: makeName, model \}\)/, "model links prefill the quote form");
   assert.match(PAGE, /\{makeName\} parts\s*<\/h1>/, "H1 is \"<Make> parts\"");
+});
+
+test("makes: FAQs are complete and unique", () => {
+  for (const m of MAKES) {
+    const faqs = m.faqs ?? [];
+    assert.equal(new Set(faqs.map((f) => f.q)).size, faqs.length, `${m.name}: duplicate FAQ question`);
+    for (const f of faqs) {
+      assert.ok(f.q.endsWith("?"), `${m.name}: FAQ question must end with "?"`);
+      assert.ok(f.a.split(/\s+/).length >= 20, `${m.name}: FAQ answer too short: ${f.q}`);
+    }
+  }
 });
