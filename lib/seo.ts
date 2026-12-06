@@ -2,8 +2,7 @@ import { BUSINESS } from "@/lib/business";
 
 /** Absolute URL on the canonical production host (www). Paths must start with "/". */
 export function absoluteUrl(path: string): string {
-  const origin = BUSINESS.siteUrl.replace(/\/+$/, "");
-  return path === "/" ? `${origin}/` : `${origin}${path}`;
+  return path === "/" ? BUSINESS.siteUrl : `${BUSINESS.siteUrl}${path}`;
 }
 
 /**
