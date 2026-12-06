@@ -134,7 +134,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "What a VIN is",
         paragraphs: [
-          "Every car, truck and SUV built for the US market since the 1981 model year has a 17-character VIN in a format set by federal regulation (49 CFR Part 565). No two vehicles share one, and the letters I, O and Q are never used, so they can't be confused with the numbers 1 and 0.",
+          "Most road vehicles manufactured for sale in the US from the 1981 model year onward use a 17-character VIN under federal rules (49 CFR Part 565). The format is intended to identify an individual vehicle, and the letters I, O and Q are not used so they cannot be confused with 1 and 0.",
         ],
       },
       {
@@ -276,7 +276,7 @@ export const GUIDES: Guide[] = [
         bullets: [
           "Coolant level keeps dropping, with drips or a sweet smell: a leak from a hose, the radiator, the water pump or the heater core.",
           "Overheats in traffic or at idle but is fine at highway speed: not enough airflow, usually an electric fan that isn't switching on or a slipping fan clutch.",
-          "Temperature rises quickly after start-up and the upper radiator hose stays cool: a thermostat stuck closed.",
+          "The engine temperature rises quickly while the upper radiator hose remains cool: a thermostat stuck closed is one possibility, but low coolant or trapped air can cause similar symptoms. Do not touch a hot hose to check it.",
           "Overheats at all speeds with a full system: a weak water pump, a radiator clogged inside or blocked outside, or a radiator cap that no longer holds pressure.",
           "Overheating just after a coolant change: an air pocket in the system that needs bleeding.",
           "Coolant loss with no visible leak, white exhaust smoke with a sweet smell, or bubbles in the coolant tank: possible head gasket failure, which a shop can confirm with a pressure or combustion-gas test.",
@@ -327,7 +327,7 @@ export const GUIDES: Guide[] = [
         heading: "Listen when you turn the key",
         paragraphs: ["The sound the vehicle makes, or doesn't make, is the first clue."],
         bullets: [
-          "Rapid clicking and dim dash lights: the battery doesn't have enough charge to turn the starter.",
+          "Rapid clicking and dim dash lights: the battery may be too weak to turn the starter, or the battery terminals or cables may have a poor connection.",
           "A single loud click and no cranking, with bright dash lights: often the starter or its solenoid, or a poor connection at the starter.",
           "Slow, labored cranking: a weak battery, corroded or loose cables, or a starter drawing too much current.",
           "No sound at all: a fully dead battery, a blown fuse, a faulty ignition switch, or a transmission range switch that doesn't detect Park or Neutral.",
@@ -337,21 +337,21 @@ export const GUIDES: Guide[] = [
       {
         heading: "Simple checks with a multimeter",
         paragraphs: [
-          "With the engine off and the vehicle rested for a while, a fully charged 12-volt lead-acid battery reads about 12.6 volts; a noticeably lower reading means it is partly discharged. A voltage reading alone doesn't show how much power the battery can still deliver, so a load or conductance test is the better check, and many repair shops can do one.",
-          "With the engine running, the charging system normally holds the battery voltage clearly above its resting level. Many newer vehicles vary the charging voltage on purpose to save fuel, so compare the reading with the manufacturer's specification before condemning the alternator.",
+          "With the engine off and the vehicle rested for several hours, a fully charged 12-volt lead-acid battery often reads around 12.6 volts at room temperature. A lower reading may indicate partial discharge, but voltage alone does not show how much power the battery can still deliver; a load or conductance test is a better check, and many repair shops can do one.",
+          "With the engine running, the charging system usually measures above the battery's rested engine-off voltage. Many newer vehicles vary charging voltage deliberately, so compare the reading with the vehicle maker's test procedure before condemning the alternator.",
         ],
       },
       {
         heading: "Alternator or battery?",
         paragraphs: [
-          "A battery warning light while driving, headlights that dim at idle, or a battery that goes flat again soon after a jump start all point toward the charging system. A battery that is several years old and fails on a cold morning points toward the battery itself.",
+          "A battery warning light while driving, headlights that dim at idle, or a battery that goes flat again soon after a jump start all point toward the charging system. A battery that is several years old and struggles on a cold morning may have lost capacity, but test the battery and its connections before replacing it.",
           "If a new battery keeps going flat while the vehicle is parked, something may be drawing current with everything switched off, such as a module that stays awake or a light left on. That is a diagnosis for a shop, and replacing the alternator won't fix it.",
         ],
       },
       {
         heading: "Before you order",
         paragraphs: [
-          "Vehicles with start-stop usually need an AGM or EFB battery, and many newer vehicles need a replacement battery registered with a scan tool so the charging system knows it is new. Alternators are matched by amperage, pulley and connector, and starters by engine and transmission, so send the vehicle details and any numbers from the old unit.",
+          "Use the battery type specified for the vehicle; many start-stop systems call for an AGM or EFB battery. Some newer vehicles also require a replacement battery to be registered with a scan tool so the charging system recognizes it. Alternators are matched by amperage, pulley and connector, and starters by engine and transmission, so send the vehicle details and any numbers from the old unit.",
         ],
       },
     ],
