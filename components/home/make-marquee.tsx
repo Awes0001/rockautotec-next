@@ -28,7 +28,7 @@ function Tile({ m, hidden }: { m: ShowcaseMake; hidden?: boolean }) {
         className="flex h-[72px] w-[148px] items-center justify-center rounded-lg border border-zinc-200 bg-white px-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-600 hover:shadow-md sm:h-20 sm:w-[168px]"
       >
         {SHOW_MAKE_LOGOS && m.logo ? (
-          <Image src={`/images/makes/${m.slug}.webp`} alt={`${m.name} logo`} width={160} height={64} loading="eager" className="h-10 w-auto max-w-full object-contain sm:h-11" />
+          <Image src={`/images/makes/${m.slug}.webp`} alt={`${m.name} logo`} width={160} height={64} loading="lazy" className="h-10 w-auto max-w-full object-contain sm:h-11" />
         ) : (
           <span className="text-center font-display text-lg font-extrabold uppercase leading-none tracking-[0.06em] text-zinc-900 sm:text-xl">{m.name}</span>
         )}
