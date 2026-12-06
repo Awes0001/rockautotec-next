@@ -66,7 +66,7 @@ Five guides are live under `/guides`. The content is in `lib/guides.ts` and the 
 
 **Status:** items 1, 2, 4, 6 and 7 are published. Next:
 
-1. Item 5 (timing kits), after a mechanic has reviewed it.
+1. Item 5 (timing kits): published Dec 6, 2026 as `/guides/timing-belt-chain-kit`, pending mechanic review. Also published that day: `/guides/catalytic-converter-replacement` and `/guides/fleet-parts-by-vin`.
 2. Item 3 (expand `/fleet`), once account terms are decided.
 3. "Shocks vs struts" and "wheel bearing noise", which both appear in autocomplete. The shocks, struts and wheel-bearing landing pages partly answer them already, so extend those pages rather than adding near-duplicate guides.
 

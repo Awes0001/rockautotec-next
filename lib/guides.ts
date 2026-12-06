@@ -972,6 +972,206 @@ export const GUIDES: Guide[] = [
     related: ["discontinued-brand-parts", "oem-vs-aftermarket-parts"],
     reviewStatus: "pending-mechanic-review",
   },
+  {
+    slug: "catalytic-converter-replacement",
+    title: "Catalytic Converter Replacement Explained",
+    description:
+      "How to tell if a catalytic converter has really failed, OEM vs aftermarket options, federal and California rules, and what details a replacement quote needs.",
+    h1: "Catalytic converter replacement: what to know first",
+    lede:
+      "A converter is one of the few exhaust parts where the right choice depends on emissions paperwork as much as on fit. This guide covers diagnosis, the main replacement options and the rules that decide which one you can use.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "What the converter does",
+        paragraphs: [
+          "A catalytic converter uses a ceramic or metal honeycomb coated with precious metals to turn carbon monoxide, unburned fuel and nitrogen oxides into less harmful gases. Most gasoline vehicles built for the US market have at least one, and many V6 and V8 engines have one for each bank of cylinders, sometimes built into the exhaust manifold.",
+          "Oxygen sensors before and after the converter let the engine computer judge how well it is working. When the downstream sensor signal starts to look like the upstream one, the computer concludes the converter is no longer storing and releasing oxygen as it should.",
+        ],
+      },
+      {
+        heading: "Signs it may have failed, and what to rule out",
+        paragraphs: [
+          "Common signs are a check engine light with an efficiency code, a rattle from loose substrate inside the shell, a rotten-egg smell, sluggish acceleration from a clogged core, or a failed emissions inspection.",
+          "Before ordering, have a shop confirm the diagnosis. A lazy or failed oxygen sensor, an exhaust leak ahead of the downstream sensor, or an engine running rich can all mimic a dead converter. If the old unit melted or clogged, find out why: repeated misfires, oil consumption and coolant entering the combustion chamber are typical causes, and they will damage a new converter just as quickly.",
+        ],
+      },
+      {
+        heading: "OEM, direct-fit aftermarket or universal",
+        paragraphs: ["Replacement converters come in three broad forms, and each suits a different situation."],
+        bullets: [
+          "OEM: the vehicle maker's own part, matched to the original emissions certification. It is the straightforward choice while the factory emissions warranty still applies and is often the only option for some late-model vehicles.",
+          "Direct-fit aftermarket: built to bolt in where the original was, with the same flanges, sensor ports and hangers. It must be made for the specific vehicle and emissions certification, not just the engine size.",
+          "Universal: a converter body that an exhaust shop welds into the existing pipe. It suits older vehicles where a direct-fit unit isn't made, but it must still be approved for that vehicle where state rules require it.",
+        ],
+      },
+      {
+        heading: "Federal and California rules",
+        paragraphs: [
+          "The federal Clean Air Act prohibits removing or disabling emissions controls, and the EPA's tampering enforcement policy names catalysts among the exhaust controls covered. Replacing a converter with a straight pipe or test pipe on a road vehicle is therefore not a legal option anywhere in the US.",
+          "California has stricter rules. According to the California Air Resources Board, a new aftermarket converter must have an Executive Order exemption that lists the specific vehicles it can be installed on, and used converters cannot legally be sold or installed in the state. CARB's lookup uses the make, model, model year, engine size and the test group or engine family shown on the emissions label. Several other states follow California's standards, so check the rules where the vehicle is registered. This is general information, not legal advice.",
+        ],
+      },
+      {
+        heading: "Theft replacements",
+        paragraphs: [
+          "If the converter was stolen, the cut pipe on each side usually needs repair as well, and oxygen sensors are often damaged or missing. Photos of the underside show which sections are gone, and a police report number is useful for an insurance claim. Ask the shop about a shield or cage if the vehicle is a common theft target.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "The full VIN",
+      "The state where the vehicle is registered",
+      "A photo of the emissions label under the hood, showing the engine family or test group",
+      "Which converter you need (front, rear, left or right bank) and whether oxygen sensors are needed too",
+    ],
+    links: [
+      { label: "Exhaust parts", href: "/category/exhaust" },
+      { label: "Find your VIN and emissions details", href: "/fitment" },
+      { label: "Engine parts", href: "/category/engine" },
+      { label: "OEM vs aftermarket parts", href: "/guides/oem-vs-aftermarket-parts" },
+    ],
+    sources: [
+      { label: "CARB: Aftermarket Catalytic Converters", href: "https://ww2.arb.ca.gov/aftermarket-catalytic-converters" },
+      {
+        label: "EPA Enforcement Policy on Vehicle and Engine Tampering (2020)",
+        href: "https://www.epa.gov/sites/default/files/2020-12/documents/epatamperingpolicy-enforcementpolicyonvehicleandenginetampering.pdf",
+      },
+    ],
+    related: ["oem-vs-aftermarket-parts", "engine-code-from-vin"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "timing-belt-chain-kit",
+    title: "Timing Belt and Chain Kits: What's Included",
+    description:
+      "What comes in a timing belt kit or timing chain kit, why tensioners, guides and water pumps are often replaced together, and how to match the kit to the engine.",
+    h1: "Timing belt and chain kits: what's in the box and why",
+    lede:
+      "A timing job takes a lot of labor to reach a few inexpensive parts, so most shops replace everything that wears in the same area at once. Kits exist to make that easy, but their contents vary more than the names suggest.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "Belt or chain: how to tell which you have",
+        paragraphs: [
+          "The timing drive keeps the crankshaft and camshafts turning in step so the valves open at the right moment. A belt is made of reinforced rubber and runs dry behind a plastic cover; a chain is metal, runs in engine oil and sits behind a sealed metal cover bolted to the block.",
+          "The owner's manual or the maintenance schedule normally says whether the engine has a belt, because belts have a listed replacement interval. If the manual doesn't mention one, the engine most likely uses a chain. The engine code from the VIN settles it for a parts catalog.",
+        ],
+      },
+      {
+        heading: "Interference and non-interference engines",
+        paragraphs: [
+          "On an interference engine, the valves and pistons share space at different moments of the cycle. If the belt or chain breaks or jumps a tooth, the parts can collide, bending valves and sometimes damaging pistons. On a non-interference engine, a broken belt usually just stops the engine without internal damage.",
+          "Many modern engines are interference designs. That is why replacing a belt on schedule matters, and why a rattling chain at cold start deserves attention rather than waiting for it to get worse.",
+        ],
+      },
+      {
+        heading: "What a timing belt kit usually contains",
+        paragraphs: ["Kit contents differ by brand and engine. A typical belt kit includes some or all of these:"],
+        bullets: [
+          "The timing belt itself, matched to the tooth count and width of the engine.",
+          "A tensioner, either a spring-loaded mechanical one or a hydraulic tensioner with a separate pulley.",
+          "One or more idler pulleys that guide the belt around the drive.",
+          "In a kit sold with a water pump, the pump and its gasket, for engines where the belt drives the pump.",
+          "Sometimes the camshaft and crankshaft front seals, which are easy to reach once the belt is off.",
+        ],
+      },
+      {
+        heading: "What a timing chain kit usually contains",
+        paragraphs: [
+          "Chain kits normally include the chain or chains, the tensioner, the plastic or metal guides, and the sprockets on the crankshaft and camshafts. Some add the timing cover gasket and front seal; others leave them out, so check before assuming. Engines with variable valve timing may also need cam phasers, which are often sold separately.",
+          "Chains wear by stretching slightly as the pins and links wear. Common signs are a rattle at start-up, timing correlation codes between the crankshaft and camshaft sensors, and a check engine light with rough running. Low or old oil speeds up wear, so the oil service history is worth knowing before the job.",
+        ],
+      },
+      {
+        heading: "Matching the kit to the engine",
+        paragraphs: [
+          "The same model can be built with several engines in one year, and even one engine can change part-way through production. Use the full VIN and the engine code, and note whether the vehicle has the original engine. Shops often prefer a kit from one maker so every part is designed to work together.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "The full VIN and the engine code",
+      "Whether you need a belt or chain kit, and with or without water pump",
+      "Whether seals, cover gaskets or cam phasers should be included",
+      "Any brand your shop prefers",
+    ],
+    links: [
+      { label: "Engine parts", href: "/category/engine" },
+      { label: "Cooling system parts", href: "/category/cooling" },
+      { label: "Find your VIN and engine code", href: "/fitment" },
+    ],
+    related: ["engine-code-from-vin", "engine-overheating-parts-to-check"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "fleet-parts-by-vin",
+    title: "Ordering Fleet Parts by VIN",
+    description:
+      "How fleet managers and shops can keep a VIN list, standardize parts across a mixed fleet and send parts requests that are quick to match and easy to audit.",
+    h1: "Ordering fleet parts by VIN: a practical guide",
+    lede:
+      "A fleet of similar-looking vans or pickups can hide several engines, axle ratios and brake packages. Keeping each unit's VIN and build details on file turns parts ordering from guesswork into a quick lookup.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "Why the same model isn't always the same truck",
+        paragraphs: [
+          "Fleet vehicles are often bought in batches across several model years, from different dealers, with different option packages. Two vans with matching paint and badges can have different engines, wheelbases, roof heights, payload ratings or brake sizes, and a mid-year production change can split a single model year in two.",
+          "Upfitted vehicles add another layer. Service bodies, ladder racks, plows and liftgates can change the springs, alternators or wiring a truck uses, and the upfitter's parts are not listed in the vehicle maker's catalog.",
+        ],
+      },
+      {
+        heading: "Build a unit list once",
+        paragraphs: ["A simple spreadsheet with one row per vehicle saves time on every order. Useful columns include:"],
+        bullets: [
+          "Fleet unit number and the full 17-character VIN.",
+          "Year, make, model, body style, engine and transmission.",
+          "Gross vehicle weight rating and axle ratio, from the door-jamb label and the build sheet.",
+          "Upfitter name and equipment, such as a service body, plow or liftgate.",
+          "Notes on parts already replaced and the brand used, so the next order can match it.",
+        ],
+      },
+      {
+        heading: "Standardize where it makes sense",
+        paragraphs: [
+          "Choosing one brand and grade for common wear items, such as brake pads, filters and wiper blades, makes stock on the shelf easier to manage and gives drivers consistent braking feel across the fleet. Keep the choice tied to the duty cycle: delivery vans that stop constantly and highway units that rarely brake may justify different friction compounds.",
+          "Standardizing doesn't mean assuming interchangeability. Confirm each part against each VIN, especially for brakes, steering and suspension, where a close match is not good enough.",
+        ],
+      },
+      {
+        heading: "Sending a request that is easy to match",
+        paragraphs: [
+          "Group requests by unit, not by part. A line that reads unit number, VIN, part, position and quantity can be checked quickly and leaves a clear record for the maintenance file. Include your purchase order or work order reference so invoices can be matched to the repair later.",
+          "When the old part is already off the vehicle, photos of it and any numbers stamped on it help resolve versions the VIN alone can't separate. RockAutoTec checks each line against the VIN and returns an itemized quote listing fitment, price and availability for every part before anything is ordered.",
+        ],
+      },
+      {
+        heading: "Recalls and records",
+        paragraphs: [
+          "Check open safety recalls for each VIN on the NHTSA recall lookup or through the maker's fleet portal, because recall repairs are done by franchised dealers at no charge to the owner. Keeping receipts with the VIN and part details also helps with any warranty claim on the part itself.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "Unit number and full VIN for each vehicle",
+      "Part, position (front or rear, left or right) and quantity per unit",
+      "Upfit equipment that affects the part, if any",
+      "Your purchase order or work order reference",
+    ],
+    links: [
+      { label: "Fleet and commercial sourcing", href: "/fleet" },
+      { label: "Filters and maintenance parts", href: "/category/filters-maintenance" },
+      { label: "How we confirm fitment", href: "/fitment" },
+      { label: "Finding car parts by VIN", href: "/guides/parts-by-vin" },
+    ],
+    sources: [{ label: "NHTSA: Check for safety recalls", href: "https://www.nhtsa.gov/recalls" }],
+    related: ["parts-by-vin", "brake-job-parts-checklist"],
+    reviewStatus: "pending-mechanic-review",
+  },
 ];
 
 export const GUIDES_BY_SLUG: Record<string, Guide> = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));
