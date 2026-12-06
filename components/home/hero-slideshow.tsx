@@ -122,7 +122,7 @@ export default function HeroStage({
       {/* Controls */}
       <div className="absolute inset-x-0 top-[244px] z-40 sm:top-[364px] lg:bottom-28 lg:top-auto">
         <div className="container-site flex items-center justify-end gap-3">
-          <div className="mr-auto flex items-center gap-1.5 lg:mr-0" role="group" aria-label="Choose slide">
+          <div className="mr-auto flex items-center gap-2 lg:mr-0" role="group" aria-label="Choose slide">
             {slides.map((s, i) => (
               <button
                 key={s.src}
@@ -130,14 +130,14 @@ export default function HeroStage({
                 onClick={() => go(i)}
                 aria-label={`Show slide ${i + 1}: ${s.label}`}
                 aria-current={i === index ? "true" : undefined}
-                className="group flex h-6 items-center px-0.5"
+                className="group flex h-11 min-w-10 items-center justify-center px-1"
               >
                 <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-8 bg-brand-600" : "w-3 bg-white/70 group-hover:bg-white"}`} />
               </button>
             ))}
           </div>
           {count > 1 && !reducedMotion && (
-            <button type="button" onClick={() => setPaused((p) => !p)} className={`${arrow} !h-9 !w-9`} aria-label={paused ? "Play slideshow" : "Pause slideshow"}>
+            <button type="button" onClick={() => setPaused((p) => !p)} className={arrow} aria-label={paused ? "Play slideshow" : "Pause slideshow"}>
               {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
             </button>
           )}
