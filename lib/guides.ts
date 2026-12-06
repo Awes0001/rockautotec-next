@@ -849,6 +849,128 @@ export const GUIDES: Guide[] = [
     ],
     related: ["oem-vs-aftermarket-parts", "parts-by-vin"],
     reviewStatus: "pending-mechanic-review",
+  },  {
+    slug: "discontinued-brand-parts",
+    title: "Parts for Discontinued Car Brands",
+    description:
+      "How to find parts for Pontiac, Oldsmobile, Saturn, Mercury, Plymouth and other discontinued brands, using sister models, VINs and the original part numbers.",
+    h1: "Finding parts for discontinued car brands",
+    lede:
+      "Plenty of Pontiacs, Mercurys and Saturns are still on US roads even though the brands are gone. Most of them were built alongside models from brands that still exist, and that link is usually the key to finding parts.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "Why parts are still out there",
+        paragraphs: [
+          "When an automaker closes a brand, the vehicles it sold were usually engineered with other models in the same company. Engines, transmissions, brakes and suspension parts were often shared, so many mechanical parts continued to be made for the sister models. Body panels, trim, badges and lighting are the harder pieces, because they were unique to the closed brand.",
+        ],
+      },
+      {
+        heading: "Common sister-model pairs",
+        paragraphs: ["These examples show how the parts search can start from a related model. Each pair shares a platform and many mechanical parts, not every part, so the VIN still decides."],
+        bullets: [
+          "Mercury Grand Marquis and Ford Crown Victoria.",
+          "Mercury Mariner and Ford Escape.",
+          "Plymouth Neon and Dodge Neon.",
+          "Pontiac Vibe and Toyota Matrix, which were built in the same California plant.",
+          "Pontiac G6 and Chevrolet Malibu, built on a related GM platform.",
+          "Saturn Outlook, GMC Acadia, Buick Enclave and Chevrolet Traverse.",
+        ],
+      },
+      {
+        heading: "Easier and harder parts to find",
+        paragraphs: [
+          "Wear parts such as brake pads, rotors, filters, belts, spark plugs, shocks and wheel bearings are usually the easiest, because aftermarket brands list them by the original application and the sister models keep demand alive. Engine and transmission internals are often shared too.",
+          "Brand-specific parts are harder: grilles, headlights, tail lights, interior trim, emblems and some electronic modules. Modules may also need programming to the vehicle, which a dealer for the sister brand or an independent shop with the right tools can sometimes do.",
+        ],
+      },
+      {
+        heading: "When the brands ended",
+        paragraphs: [
+          "Knowing roughly when a brand stopped helps set expectations. Plymouth ended in the early 2000s and Oldsmobile shortly after. General Motors wound down Pontiac, Saturn and Hummer around 2010, and Ford ended Mercury around the same time. The newer the vehicle, the more likely its mechanical parts are still in regular production.",
+        ],
+      },
+      {
+        heading: "How to search for the right part",
+        paragraphs: [
+          "Start with the full VIN. It still decodes to the original model, engine and plant, and parts catalogs use it the same way they do for current brands. Next, look for numbers on the old part itself: GM, Ford and Chrysler part numbers often carried over to the sister model and can be cross-referenced to aftermarket brands.",
+          "For body and trim pieces, used parts from a recycler are often the only option, while new reproduction panels exist for some popular older models. A clear photo of the part and where it mounts helps a parts specialist tell the versions apart.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "The full 17-character VIN",
+      "Engine size and transmission type",
+      "Any part number stamped or printed on the old part",
+      "Photos of the part and where it fits on the vehicle",
+    ],
+    links: [
+      { label: "Find your VIN and engine code", href: "/fitment" },
+      { label: "Browse all parts categories", href: "/parts" },
+      { label: "Auto body parts", href: "/category/body-parts" },
+      { label: "OEM vs aftermarket parts", href: "/guides/oem-vs-aftermarket-parts" },
+    ],
+    related: ["classic-car-parts-nos-reproduction", "parts-by-vin"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "classic-car-parts-nos-reproduction",
+    title: "Classic Car Parts: NOS, Reproduction or Used",
+    description:
+      "What NOS, reproduction, rebuilt and used classic car parts are, the trade-offs of each, and what details help when sourcing parts for a restoration or repair.",
+    h1: "Classic car parts: NOS, reproduction, rebuilt or used?",
+    lede:
+      "Parts for older vehicles come from four main sources, and each one suits a different kind of project. Knowing the terms helps you compare quotes and decide what matters most for your car.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    sections: [
+      {
+        heading: "The four kinds of parts",
+        paragraphs: ["Sellers of vintage parts use these labels constantly, and they mean different things for fit, finish and value."],
+        bullets: [
+          "NOS (new old stock): original parts made years ago, never installed, often still in the period packaging. They give the most authentic result but can be scarce, and rubber or gaskets may have aged on the shelf.",
+          "Reproduction: newly made parts copied from the original design. Quality ranges from excellent licensed reproductions to rough copies, so fit and materials vary by maker.",
+          "Rebuilt or remanufactured: an original unit, such as a carburetor, brake booster or generator, restored with new wear parts. A core charge often applies.",
+          "Used or salvage: original parts removed from another vehicle. Good for trim and body pieces that are no longer made, but condition varies widely.",
+        ],
+      },
+      {
+        heading: "Which suits your project?",
+        paragraphs: [
+          "For a concours or show restoration, original or NOS parts with correct markings usually matter most. For a car that is driven regularly, quality reproduction or modern aftermarket parts often make more sense for wear items such as brakes, suspension bushings and seals, because newer materials can last longer.",
+          "Safety parts deserve extra care on any older vehicle. Brake hoses, wheel cylinders, master cylinders and tires age even when unused, so long-stored NOS rubber parts may not be the safest choice for a car you drive.",
+        ],
+      },
+      {
+        heading: "Upgrades that keep originality",
+        paragraphs: [
+          "Many owners fit modern parts that look period-correct but improve safety or reliability, such as dual-circuit brake master cylinders, electronic ignition hidden inside an original distributor cap, or radial tires in a classic sidewall style. Keeping the original parts in storage lets the car be returned to factory condition later.",
+          "If the car is insured on an agreed-value or collector policy, or judged at shows, check whether such changes affect its value or class before you buy.",
+        ],
+      },
+      {
+        heading: "Identifying the right part",
+        paragraphs: [
+          "Vehicles built before the 1981 model year use shorter serial numbers that differ by manufacturer, so the 17-character VIN rules don't apply. Body tags, cowl tags or trim tags on many older cars record the body style, paint, trim and build date, and engine and axle codes are often stamped on the parts themselves.",
+          "Mid-year production changes were common, so the build date can matter as much as the model year. Photos of the old part, its markings and any tags on the car make it much easier to find an exact match.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "Year, make, model, body style and engine",
+      "The serial number and any body or cowl tag details",
+      "Whether you want NOS, reproduction, rebuilt or used, if you have a preference",
+      "Photos of the part, its markings and where it mounts",
+    ],
+    links: [
+      { label: "Find your VIN and vehicle details", href: "/fitment" },
+      { label: "Browse all parts categories", href: "/parts" },
+      { label: "Engine parts", href: "/category/engine" },
+      { label: "Brake parts", href: "/category/brakes" },
+    ],
+    related: ["discontinued-brand-parts", "oem-vs-aftermarket-parts"],
+    reviewStatus: "pending-mechanic-review",
   },
 ];
 
