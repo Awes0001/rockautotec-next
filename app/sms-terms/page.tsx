@@ -19,8 +19,7 @@ export default function SmsTermsPage() {
       intro="How RockAutoTec LLC uses text messages, how to opt in and out, and how we keep records of your choice. These terms are also part of our Terms & Conditions."
       sections={[{ id: "sms-terms", label: "SMS Terms" }]}
     >
-      <div id="sms-terms" className="scroll-mt-32" />
-      <SmsTermsContent headingLevel="none" />
+      <SmsTermsContent headingLevel="h2" />
     </PolicyPage>
   );
 }
