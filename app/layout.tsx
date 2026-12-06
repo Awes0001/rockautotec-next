@@ -107,7 +107,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`scroll-smooth ${inter.variable} ${barlow.variable}`}>
       <head>
-        <meta name="google-site-verification" content="6f-b1Uzp7mBP59yrUZFaVrZyCnaIN8CT7vIAyEJr6qk" />
       </head>
       <body className="min-h-screen bg-white font-sans text-zinc-900 antialiased">
         <a
