@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mail, Phone, ShieldCheck } from "lucide-react";
+import { Mail, Phone, ShieldCheck, ExternalLink } from "lucide-react";
 import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog-meta";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
@@ -56,6 +56,13 @@ export default function Footer() {
                 <Mail className="h-4 w-4 text-brand-600" /> {BUSINESS.email}
               </a>
             </li>
+            {BUSINESS.socialProfiles.map((p) => (
+              <li key={p.url}>
+                <a href={p.url} target="_blank" rel="noopener noreferrer me" className="flex items-center gap-2 hover:text-zinc-900">
+                  <ExternalLink className="h-4 w-4 text-brand-600" /> RockAutoTec on {p.name}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
 

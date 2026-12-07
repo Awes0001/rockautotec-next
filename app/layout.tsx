@@ -83,6 +83,7 @@ const organizationJsonLd = {
       url: BUSINESS.siteUrl,
       telephone: BUSINESS.phoneE164,
       email: BUSINESS.email,
+      sameAs: BUSINESS.socialProfiles.map((p) => p.url),
       areaServed: { "@type": "Country", name: "United States" },
       contactPoint: {
         "@type": "ContactPoint",
