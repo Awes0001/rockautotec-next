@@ -12,8 +12,8 @@ export default function SmsTermsContent({ headingLevel = "h2" }: { headingLevel?
         {headingLevel === "h2" && <h2 id="sms-terms">SMS Terms</h2>}
         <h3>SMS Consent Communication</h3>
         <p>
-          Phone numbers obtained as part of the SMS consent process will not be shared with third parties for marketing
-          purposes.
+          No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.
+          Text messaging originator opt-in data and consent will not be shared with any third parties.
         </p>
         <h3>Types of SMS Communications</h3>
         <p>If you opt in, {BUSINESS.legalName} may send you text messages for:</p>
@@ -54,7 +54,8 @@ export default function SmsTermsContent({ headingLevel = "h2" }: { headingLevel?
         </p>
         <h3>Help</h3>
         <p>
-          Reply <strong>HELP</strong> or contact <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a>.
+          Reply <strong>HELP</strong> for assistance, or contact <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a>,{" "}
+          <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> or visit {BUSINESS.siteUrl}.
         </p>
         <h3>Privacy</h3>
         <p>

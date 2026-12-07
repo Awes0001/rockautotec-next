@@ -33,6 +33,7 @@ export default function TermsPage() {
   return (
     <PolicyPage
       path="/terms"
+      updated="December 7, 2026"
       title="Terms & Conditions"
       intro="The terms that apply to quotations, order requests, payments and text messages from RockAutoTec LLC."
       sections={SECTIONS}
