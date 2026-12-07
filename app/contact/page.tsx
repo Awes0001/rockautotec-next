@@ -71,6 +71,13 @@ export default function ContactPage() {
         </Link>
       </section>
 
+      <p className="container-site -mt-4 pb-8 text-sm text-zinc-600">
+        {BUSINESS.legalName} is a Wyoming limited liability company. Registered office (registered agent):{" "}
+        {BUSINESS.registeredOffice.street}, {BUSINESS.registeredOffice.city}, {BUSINESS.registeredOffice.region}{" "}
+        {BUSINESS.registeredOffice.postalCode}. This address is for legal correspondence only: it is not a store,
+        warehouse or pickup location. Please contact us by phone or email for anything about an order.
+      </p>
+
       <section className="container-site grid gap-10 pb-16 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <h2 className="h-display text-3xl text-zinc-900">Send us a message</h2>
