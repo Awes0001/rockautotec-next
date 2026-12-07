@@ -15,7 +15,8 @@ export const metadata: Metadata = {
 // This policy has its own date (the other policy pages share POLICIES_UPDATED in lib/business.ts).
 // December 3, 2026: quote-request attribution disclosure added to "Cookies & analytics".
 // December 6, 2026: Microsoft Clarity disclosure added to "Cookies & analytics".
-const PRIVACY_POLICY_UPDATED = "December 6, 2026";
+// December 7, 2026: carrier-required SMS non-sharing statements made unconditional (RingCentral/TCR resubmission).
+const PRIVACY_POLICY_UPDATED = "December 7, 2026";
 
 const SECTIONS = [
   { id: "scope", label: "Scope" },
@@ -90,8 +91,9 @@ export default function PrivacyPage() {
       <h2 id="sms">Phone numbers &amp; SMS consent</h2>
       <p>
         <strong>
-          Mobile opt-in, SMS consent, and phone numbers will not be shared with third parties and affiliates for
-          marketing purposes.
+          No mobile information will be shared with third parties or affiliates for marketing or promotional
+          purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.
+          SMS consent is not shared with third parties.
         </strong>
       </p>
       <p>
@@ -128,8 +130,10 @@ export default function PrivacyPage() {
         <li><strong>Business transfers</strong> — as part of a merger, acquisition or sale of assets, subject to this policy.</li>
       </ul>
       <p>
-        As stated above, mobile opt-in, SMS consent, and phone numbers are never shared with third parties or
-        affiliates for their marketing purposes.
+        <strong>
+          All of the above categories exclude text messaging originator opt-in data and consent; this information
+          will not be shared with any third parties or affiliates.
+        </strong>
       </p>
 
       <h2 id="payments">Payment information</h2>

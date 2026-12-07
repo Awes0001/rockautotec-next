@@ -15,6 +15,7 @@ export default function SmsTermsPage() {
   return (
     <PolicyPage
       path="/sms-terms"
+      updated="December 7, 2026"
       title="SMS Terms & Conditions"
       intro="How RockAutoTec LLC uses text messages, how to opt in and out, and how we keep records of your choice. These terms are also part of our Terms & Conditions."
       sections={[{ id: "sms-terms", label: "SMS Terms" }]}
