@@ -98,7 +98,11 @@ export default function Footer() {
 
       <div className="border-t border-zinc-200 bg-surface">
         <div className="container-site flex flex-col gap-3 py-5 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {BUSINESS.legalName}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {BUSINESS.legalName}. All rights reserved. Registered office (registered
+            agent): {BUSINESS.registeredOffice.street}, {BUSINESS.registeredOffice.city},{" "}
+            {BUSINESS.registeredOffice.region} {BUSINESS.registeredOffice.postalCode}. Not a store or pickup location.
+          </p>
           <p className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-brand-600" />
             We never request card numbers by web form, email or text. Payments are processed by our payment provider.
