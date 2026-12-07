@@ -8,6 +8,10 @@ export const BUSINESS = {
   phoneE164: "+18444083004",
   email: "support@rockautotec.com",
   siteUrl: "https://www.rockautotec.com",
+  /** Official profiles (schema.org sameAs and footer links). Add a profile only once it exists. */
+  socialProfiles: [
+    { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61597425954780" },
+  ],
 } as const;
 
 /** Policy pages are dated so customers can tell which version applied to their order. */
