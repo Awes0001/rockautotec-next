@@ -44,7 +44,8 @@ export default function PrivacyPage() {
     >
       <h2 id="scope">Scope</h2>
       <p>
-        This Privacy Policy explains how {BUSINESS.legalName} (&ldquo;RockAutoTec,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;)
+        This Privacy Policy explains how {BUSINESS.legalName}, doing business as Rock Auto Tec (&ldquo;RockAutoTec,&rdquo;
+        &ldquo;Rock Auto Tec,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;),
         handles personal information collected through rockautotec.com, by phone, by email, by text message, and
         when we prepare quotations and process order requests. It applies to customers and prospective customers in
         the United States.
@@ -91,8 +92,8 @@ export default function PrivacyPage() {
       <h2 id="sms">Phone numbers &amp; SMS consent</h2>
       <p>
         <strong>
-          No mobile information will be shared with third parties or affiliates for marketing or promotional
-          purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.
+          Rock Auto Tec (RockAutoTec LLC) does not share mobile information. No mobile information will be shared
+          with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.
           SMS consent is not shared with third parties.
         </strong>
       </p>

@@ -16,7 +16,7 @@ export default function SmsTermsContent({ headingLevel = "h2" }: { headingLevel?
           Text messaging originator opt-in data and consent will not be shared with any third parties.
         </p>
         <h3>Types of SMS Communications</h3>
-        <p>If you opt in, {BUSINESS.legalName} may send you text messages for:</p>
+        <p>If you opt in, Rock Auto Tec ({BUSINESS.legalName}) may send you text messages for:</p>
         <ul>
           <li>Customer care.</li>
           <li>Delivery notifications.</li>
