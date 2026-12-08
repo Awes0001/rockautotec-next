@@ -1172,6 +1172,195 @@ export const GUIDES: Guide[] = [
     related: ["parts-by-vin", "brake-job-parts-checklist"],
     reviewStatus: "pending-mechanic-review",
   },
+  {
+    slug: "oem-vs-aftermarket-spark-plugs",
+    title: "OEM vs Aftermarket Spark Plugs",
+    description:
+      "How dealer and aftermarket spark plugs compare, which specifications must match the engine, and why a plug change can bring on a misfire or a hard start.",
+    h1: "OEM vs aftermarket spark plugs: what has to match",
+    lede:
+      "A spark plug looks like a simple part, yet the wrong one can cause misfires, poor fuel economy or, in rare cases, engine damage. Whether you buy a dealer box or an independent brand matters less than matching the plug the engine was designed around.",
+    published: "2026-12-08",
+    updated: "2026-12-08",
+    sections: [
+      {
+        heading: "Who actually makes the plug",
+        paragraphs: [
+          "Vehicle makers don't usually manufacture their own spark plugs. The plug in a dealer-branded box is generally built by one of the large ignition manufacturers to the vehicle maker's specification, and the same manufacturer often sells a closely related plug under its own name.",
+          "That means the useful question is not OEM or aftermarket, but whether the replacement has the same design and specification as the original. A plug from the original supplier in the matching type is usually the closest substitute. A plug from another maker can work well too, provided every specification lines up.",
+        ],
+      },
+      {
+        heading: "The specifications that must match",
+        paragraphs: ["Before comparing brands, check that the replacement agrees with the original on each of these points:"],
+        bullets: [
+          "Thread diameter and reach, so the firing tip sits at the right depth in the combustion chamber.",
+          "Seat type: a flat seat with a crush gasket or a tapered seat with no gasket. The two are not interchangeable.",
+          "Hex size, which decides the socket and sometimes whether the plug clears the well in the cylinder head.",
+          "Heat range, meaning how quickly the tip sheds heat. Brands use different numbering, and on some scales a higher number means a colder plug while on others it means a hotter one, so compare through a cross-reference rather than by the number alone.",
+          "Electrode material and design, such as copper core, single platinum, double platinum or iridium.",
+          "The gap the engine maker specifies.",
+        ],
+      },
+      {
+        heading: "Why electrode material matters",
+        paragraphs: [
+          "Precious-metal electrodes erode slowly, which is why engines built with iridium or platinum plugs have long service intervals. Fitting a copper-core plug in their place will run, but it wears much sooner and the original interval no longer applies.",
+          "Some engines use a waste-spark system, where one coil fires two cylinders at once and half the plugs fire with reversed polarity. These engines are often specified with double-platinum or iridium plugs because both electrodes wear. A plug with precious metal on only the center electrode can wear unevenly in that setup.",
+        ],
+      },
+      {
+        heading: "Misfires or hard starts after a plug change",
+        paragraphs: [
+          "When an engine runs worse right after new plugs, the usual suspects are the gap, a cracked insulator, a coil boot that was torn on removal, or a plug type the engine doesn't like. Turbocharged and direct-injection engines tend to be the most sensitive to heat range and gap.",
+          "Many fine-wire plugs come pre-gapped. Check the gap with a wire gauge, and don't pry against the thin center electrode, which can break. Tighten to the torque the plug maker lists, and follow its advice on thread compound, since some makers recommend against anti-seize on plated threads because it changes the effective torque.",
+          "A few engines are known for plugs that seize in aluminum heads or break during removal. On those, look up the vehicle maker's service information before starting, and let the engine cool fully first.",
+        ],
+      },
+      {
+        heading: "Coils, boots and wires at the same time",
+        paragraphs: [
+          "Coil boots harden with heat and can crack or stick to the old plug. If a boot tears, replace it rather than reusing it, because a damaged boot lets the spark track to the cylinder head. On older engines with plug wires, check the wires for cracks or burn marks before reconnecting them.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "The full VIN, which identifies the engine",
+      "The plug type or number printed on one of the old plugs, if you have one",
+      "Whether you also need coils, coil boots or plug wires",
+      "Any misfire code, for example one that names a single cylinder",
+    ],
+    links: [
+      { label: "Spark plugs and ignition parts", href: "/category/ignition" },
+      { label: "Find your VIN and engine code", href: "/fitment" },
+      { label: "Engine parts", href: "/category/engine" },
+    ],
+    related: ["oem-vs-aftermarket-parts", "engine-code-from-vin"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "squealing-serpentine-belt-tensioner",
+    title: "Squealing Alternator Belt: Belt or Tensioner?",
+    description:
+      "How to tell whether a squealing or chirping alternator belt needs a new belt, tensioner, idler or alternator pulley, and what to check before ordering parts.",
+    h1: "Squealing alternator belt: belt, tensioner or pulley?",
+    lede:
+      "Most cars and trucks drive the alternator with a single ribbed belt, often called the serpentine or accessory belt. When it squeals, chirps or rumbles, the belt itself is only one possible cause, and fitting a new belt on a worn tensioner often brings the noise straight back.",
+    published: "2026-12-08",
+    updated: "2026-12-08",
+    sections: [
+      {
+        heading: "What the belt drives",
+        paragraphs: [
+          "Depending on the engine, the same belt can turn the alternator, the A/C compressor, a hydraulic power steering pump and the water pump. Older engines often use two or three separate V-belts instead, each with its own adjuster.",
+          "If the belt breaks, the battery stops charging and hydraulic steering loses its assist. On engines where the belt also drives the water pump, the engine can overheat quickly, so stop driving once the temperature gauge starts to climb.",
+        ],
+      },
+      {
+        heading: "Match the noise to the likely cause",
+        paragraphs: ["The kind of noise, and when it happens, narrows down the part:"],
+        bullets: [
+          "A loud squeal at cold start, with the steering at full lock or when the A/C engages usually means the belt is slipping. A worn belt, a weak tensioner or fluid on the belt are the common reasons.",
+          "A short, repeated chirp at idle often points to a pulley that is slightly out of line with the others.",
+          "A steady rumble, growl or grinding that changes with engine speed is more likely a worn bearing in the tensioner, an idler pulley or the alternator.",
+          "A rattle or vibration that comes and goes near idle can come from a failing one-way clutch pulley on the alternator, which many newer engines use to smooth out the belt drive.",
+        ],
+      },
+      {
+        heading: "Checks before you order",
+        paragraphs: [
+          "With the engine off and the key removed, look at the ribbed side of the belt. Cracks across the ribs, missing chunks, a shiny glazed surface or fraying edges all mean replacement. Modern belts made from EPDM rubber often wear without cracking, so a belt wear gauge that sits in the grooves gives a better answer than the eye.",
+          "Look for oil, coolant or power steering fluid on the belt and pulleys. Contamination makes a new belt slip too, so the leak has to be fixed first. Belt dressing sprays may quiet the noise for a while, but they hide the cause and can attract dirt.",
+          "With the belt removed, spin each idler and the tensioner pulley by hand. A good pulley turns smoothly and quietly; roughness, a gritty feel or side-to-side play means the bearing is worn. Many tensioners have marks that show whether the arm is within its working range, and an arm that bounces hard with the engine running suggests a weak damper.",
+        ],
+      },
+      {
+        heading: "Doing the job",
+        paragraphs: [
+          "Photograph the belt routing, or find the diagram on the label under the hood, before taking anything off. Some engines use a stretch-fit belt with no tensioner, which needs a special installation tool, so check the service information first. Keep hands, tools and loose clothing clear of the belt whenever the engine is running.",
+          "Because the tensioner spring and the belt wear together, many shops replace the belt, tensioner and idlers in one visit. That avoids paying for the same labor twice if an old pulley fails soon after.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "The full VIN, or year, make, model and engine",
+      "Whether the vehicle has A/C and hydraulic or electric power steering",
+      "The length and rib count printed on the old belt, if still legible",
+      "Which parts you want: belt only, or belt with tensioner, idlers or alternator pulley",
+    ],
+    links: [
+      { label: "Engine parts", href: "/category/engine" },
+      { label: "Filters and maintenance parts", href: "/category/filters-maintenance" },
+      { label: "Alternators", href: "/category/electrical/alternators" },
+    ],
+    related: ["car-wont-start-battery-alternator-starter", "engine-overheating-parts-to-check"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "oem-part-number-lookup",
+    title: "OEM Part Number Lookup and Supersessions",
+    description:
+      "Where to find an OEM part number, what casting and supplier numbers are, and what to do when a number is superseded or no longer available from the maker.",
+    h1: "OEM part number lookup: finding, reading and replacing numbers",
+    lede:
+      "A factory part number is the most exact way to describe a part, but only when it is the right number. Old parts carry several kinds of markings, and the maker's catalog keeps changing numbers over the years, so a lookup is worth doing carefully.",
+    published: "2026-12-08",
+    updated: "2026-12-08",
+    sections: [
+      {
+        heading: "Part numbers, casting numbers and supplier numbers",
+        paragraphs: [
+          "A single old part can carry three or four different numbers, and only one of them is the service part number the vehicle maker sells it under. Knowing which is which avoids most lookup mistakes.",
+        ],
+        bullets: [
+          "Service part number: the number the vehicle maker uses to sell the part through its dealers. It may be on a label or tag, but it is often not printed on the part at all.",
+          "Casting or forging number: cast into metal parts such as housings, brackets and manifolds. It identifies the raw casting, which can be machined into several different finished parts.",
+          "Supplier number: the code the company that built the part uses internally. It can help identify an OE-supplier version but may not match anything in the vehicle maker's catalog.",
+          "Date and plant codes: show when and where the part was made, not what it is.",
+        ],
+      },
+      {
+        heading: "Looking a number up by VIN",
+        paragraphs: [
+          "Dealer parts counters and the vehicle makers' online parts catalogs look parts up by VIN and show exploded diagrams with a callout for each component. The VIN filters out most of the options that don't apply, though some catalogs still list two or three candidates split by production date, trim or factory option code.",
+          "When a diagram offers several numbers for the same position, the deciding detail is often printed on the vehicle itself: the build date on the door-jamb label, the option codes on a glovebox or trunk sticker, or the transmission and axle codes. Left and right on US catalogs refer to the driver's side and the passenger's side as you sit in the vehicle.",
+        ],
+      },
+      {
+        heading: "When a number has been superseded",
+        paragraphs: [
+          "Makers replace part numbers over time, after a design update, a change of supplier or a combination of several older versions into one. The old number then points to a new one, and a lookup on the old number should return the current replacement.",
+          "Not every supersession is a straight swap. Sometimes the new part needs a different bracket, connector or bolt, and the maker sells it as a kit or lists extra parts with it. Some updated parts fit older vehicles but not the reverse. Read any notes attached to the supersession before ordering.",
+        ],
+      },
+      {
+        heading: "Electronic modules need more than a number",
+        paragraphs: [
+          "Control modules often carry a hardware number and a separate software or calibration number. Two modules with the same hardware number can still need different software, and many must be programmed to the vehicle, and sometimes to its immobilizer, after fitting. Photograph every label on the old module before it leaves the vehicle.",
+        ],
+      },
+      {
+        heading: "When the maker no longer supplies the part",
+        paragraphs: [
+          "Dealer systems mark discontinued parts as no longer available. The usual routes from there are an aftermarket part listed against the original number, a remanufactured unit built from a returned core, unused old stock, or a tested used part. Which route is sensible depends on whether the part affects safety and how hard it is to verify.",
+          "RockAutoTec checks the number you send against the VIN and returns a quote that states the fitment, price and availability of each option it finds before anything is ordered.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "The full VIN",
+      "Every number on the old part, with a photo of each label or stamping",
+      "Which side or position the part fits, as seen from the driver's seat",
+      "Whether an aftermarket, remanufactured or used alternative is acceptable",
+    ],
+    links: [
+      { label: "Auto body parts", href: "/category/body-parts" },
+      { label: "How we confirm fitment", href: "/fitment" },
+      { label: "Finding car parts by VIN", href: "/guides/parts-by-vin" },
+    ],
+    related: ["parts-by-vin", "discontinued-brand-parts"],
+    reviewStatus: "pending-mechanic-review",
+  },
 ];
 
 export const GUIDES_BY_SLUG: Record<string, Guide> = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));
