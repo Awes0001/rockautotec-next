@@ -241,6 +241,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
       { label: "Guide: engine overheating, which parts to check", href: "/guides/engine-overheating-parts-to-check" },
       { label: "Guide: find your engine code from the VIN", href: "/guides/engine-code-from-vin" },
       { label: "Guide: timing belt and chain kits", href: "/guides/timing-belt-chain-kit" },
+      { label: "Guide: squealing belt, belt or tensioner?", href: "/guides/squealing-serpentine-belt-tensioner" },
     ],
     related: ["Cooling", "Ignition", "Filters & Maintenance"],
   },
@@ -411,6 +412,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
     links: [
       { label: "Starters: when the engine won't crank", href: "/category/electrical/starters" },
       { label: "Guide: battery, alternator or starter?", href: "/guides/car-wont-start-battery-alternator-starter" },
+      { label: "Guide: OEM vs aftermarket spark plugs", href: "/guides/oem-vs-aftermarket-spark-plugs" },
       { label: "Returns of electrical parts", href: "/returns#exclusions" },
     ],
   },
@@ -514,6 +516,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
       { label: "Freight shipping for large parts", href: "/shipping#costs" },
       { label: "Non-returnable parts", href: "/returns#exclusions" },
       { label: "Guide: OEM vs aftermarket parts", href: "/guides/oem-vs-aftermarket-parts" },
+      { label: "Guide: OEM part number lookup", href: "/guides/oem-part-number-lookup" },
     ],
   },
   "Tires & Wheels": {

@@ -16,7 +16,7 @@ Record the source and date next to any figure you add.
 | Make-level parts | "ford parts online", "toyota parts online", "honda parts oem", "bmw parts catalog", "tesla parts online" | Make page | `/make/[make]` (26) |
 | Category | "brake pads and rotors", "truck parts online", "aftermarket parts for trucks" | Category page | `/category/[slug]` (16) |
 | Part type | "brake calipers", "struts", "control arms", "wheel bearing hub assembly", "alternator", "radiator hose", "cv axle assembly" | Part-type landing page | `/category/[slug]/[type]` (12) |
-| Research / how-to | "oem vs aftermarket parts", "how to find vin number on car", "brake calipers sticking", "wheel bearing noise", "struts vs shocks", "fuel pump symptoms" | Guide | `/guides/[slug]` (18) |
+| Research / how-to | "oem vs aftermarket parts", "how to find vin number on car", "brake calipers sticking", "wheel bearing noise", "struts vs shocks", "fuel pump symptoms" | Guide | `/guides/[slug]` (21) |
 | Lookup by VIN or part number | "car parts by vin number", "auto parts by vin number search", "part number lookup by vin", "vin number parts finder" | Guide + quote form | `/guides/parts-by-vin`, `/fitment`, home page quote form |
 | Business buyers | "fleet parts", "fleet parts online", "fleet parts and service" | Service page | `/fleet` |
 | Transactional with "near me" | "brake pads near me", "truck parts near me", "ford parts near me" | none | Not targeted. RockAutoTec has no public store, so "near me" queries expect a local business it can't honestly claim to be. |
@@ -64,6 +64,9 @@ The primary target is the phrase the title and H1 are built around. Secondary ph
 | `/guides/catalytic-converter-replacement` | catalytic converter replacement | oem vs aftermarket catalytic converter, CARB legal catalytic converter |
 | `/guides/timing-belt-chain-kit` | timing chain kit what's included | timing belt kit, timing belt kit with water pump, interference engine |
 | `/guides/fleet-parts-by-vin` | fleet parts by VIN | fleet parts specialist, fleet parts online |
+| `/guides/oem-vs-aftermarket-spark-plugs` | oem vs aftermarket spark plugs | spark plug heat range, misfire after spark plug change |
+| `/guides/squealing-serpentine-belt-tensioner` | alternator belt squeal | alternator belt, alternator pulley, serpentine belt tensioner |
+| `/guides/oem-part-number-lookup` | part number lookup | part number lookup gm / toyota / honda / chevy, superseded part number |
 | `/fleet` | fleet parts supplier | fleet parts online, parts sourcing for repair shops |
 
 ## Rules
@@ -77,3 +80,5 @@ The primary target is the phrase the title and H1 are built around. Secondary ph
 **Note (Dec 6, 2026):** the two discontinued/classic guides target the niche in `content-plan.md`; their keywords are not from the autocomplete file and have no recorded volumes yet. Check them in Search Console after indexing.
 
 **Note (Dec 6, 2026, weekly run):** Search Console returned no queries in positions 8–50 for the last 3 months, so topics came from autocomplete and `content-plan.md`. "catalytic converter replacement" and "oem vs aftermarket catalytic converter" are in the autocomplete file; "timing chain kit what's included" is item 5 of the content plan; "fleet parts specialist" / "fleet parts online" are in the autocomplete file. `/fleet` keeps "fleet parts supplier"; the guide targets the how-to intent. No volumes recorded.
+
+**Note (Dec 8, 2026, weekly run):** Search Console (last 3 months, positions 8–50) again showed only misspelled brand queries ("rockauto", "rock auto", "rocjauto"), so topics came from the autocomplete file: "oem vs aftermarket spark plugs" (seed "oem vs aftermarket"), "alternator belt" and "alternator pulley" (seed "alternator"), and "part number lookup" with its make variants (seed "part number lookup"). `/guides/parts-by-vin` keeps "part number lookup by vin"; the new lookup guide targets the general and make-specific forms plus supersessions. No volumes recorded.
