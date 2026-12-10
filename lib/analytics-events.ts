@@ -11,6 +11,9 @@
  */
 export const GA4_ID = "G-QMTF5JVRYW";
 
+/** Google Tag Manager container requested by the Google Ads team (December 10, 2026). */
+export const GTM_ID = "GTM-TRVCP2XP";
+
 /** Microsoft Clarity project (heatmaps and session recordings), created December 6, 2026. */
 export const CLARITY_ID = "zouart642s";
 
