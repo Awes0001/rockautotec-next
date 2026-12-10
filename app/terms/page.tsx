@@ -8,7 +8,7 @@ import SmsTermsContent from "@/components/sms-terms-content";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Terms & Conditions and SMS Terms",
-    description: "Terms for RockAutoTec quotations, order requests, payments, shipping and returns, plus our SMS Terms: message types, frequency, fees, opt-in, STOP and HELP.",
+    description: "Terms for Elite Enterprizes quotations, order requests, payments, shipping and returns, plus our SMS Terms: message types, frequency, opt-in, STOP and HELP.",
     path: "/terms",
   }),
 };
@@ -35,13 +35,13 @@ export default function TermsPage() {
       path="/terms"
       updated="December 7, 2026"
       title="Terms & Conditions"
-      intro="The terms that apply to quotations, order requests, payments and text messages from RockAutoTec LLC."
+      intro="The terms that apply to quotations, order requests, payments and text messages from Elite Enterprizes, a brand name used by RockAutoTec LLC."
       sections={SECTIONS}
     >
       <h2 id="agreement">Agreement</h2>
       <p>
         These Terms &amp; Conditions (&ldquo;Terms&rdquo;) apply when you use rockautotec.com, request or accept a
-        quotation, place an order request, or communicate with {BUSINESS.legalName} (&ldquo;RockAutoTec,&rdquo;
+        quotation, place an order request, or communicate with {BUSINESS.legalName}, doing business as Elite Enterprizes (formerly RockAutoTec) (&ldquo;Elite Enterprizes,&rdquo;
         &ldquo;we,&rdquo; &ldquo;us&rdquo;). Our <Link href="/privacy">Privacy Policy</Link>,{" "}
         <Link href="/shipping">Shipping Policy</Link>, <Link href="/returns">Return &amp; Replacement Policy</Link>, <Link href="/refunds">Refund Policy</Link>,{" "}
         <Link href="/warranty">Warranty Policy</Link> and <Link href="/fitment#guarantee">Fitment Guarantee</Link> form
@@ -51,7 +51,7 @@ export default function TermsPage() {
 
       <h2 id="how-we-sell">How ordering works</h2>
       <p>
-        RockAutoTec is a parts sourcing business. We do not sell from a fixed online price list. The catalog on our
+        Elite Enterprizes is a parts sourcing business. We do not sell from a fixed online price list. The catalog on our
         website describes parts we can source; price, availability, the exact part number and fitment are confirmed
         for your vehicle in an individual quotation. Parts are generally shipped directly from our suppliers and
         distributors.
@@ -104,8 +104,8 @@ export default function TermsPage() {
 
       <h2 id="payment">Payment</h2>
       <ul>
-        <li>Payment is collected by authorized RockAutoTec staff through our payment provider after you submit an order request.</li>
-        <li>We will never ask you to send a card number, CVV code or expiry date by email, text message or web form. If anyone does so claiming to be RockAutoTec, do not respond and call us at {BUSINESS.phoneDisplay}.</li>
+        <li>Payment is collected by authorized Elite Enterprizes staff through our payment provider after you submit an order request.</li>
+        <li>We will never ask you to send a card number, CVV code or expiry date by email, text message or web form. If anyone does so claiming to be Elite Enterprizes, do not respond and call us at {BUSINESS.phoneDisplay}.</li>
         <li>Your order is marked paid only after our staff independently verify the transaction with the payment provider.</li>
         <li>Prices are in US dollars. Sales tax is charged where required by law and itemized in your quotation.</li>
       </ul>
@@ -144,7 +144,7 @@ export default function TermsPage() {
 
       <h2 id="liability">Limitation of liability</h2>
       <p>
-        To the fullest extent permitted by law, RockAutoTec&apos;s total liability for any claim arising from a part or
+        To the fullest extent permitted by law, Elite Enterprizes&apos; total liability for any claim arising from a part or
         order is limited to the amount you paid for that part, and we are not liable for indirect, incidental or
         consequential damages such as labor, installation or removal costs, towing, rental vehicles, lost profits or
         downtime, except where we were negligent in a way the law does not allow us to exclude. Parts should be
@@ -156,7 +156,7 @@ export default function TermsPage() {
       <p>
         You agree not to misuse the website, including by submitting false information, attempting to access
         quotations or accounts that are not yours, interfering with its security, or scraping it in bulk. Brand names
-        shown on the site are trademarks of their owners, used only to identify parts we can source; RockAutoTec is
+        shown on the site are trademarks of their owners, used only to identify parts we can source; Elite Enterprizes is
         not affiliated with or endorsed by those manufacturers unless stated.
       </p>
 
@@ -166,8 +166,8 @@ export default function TermsPage() {
       <p>
         If any part of these Terms is found unenforceable, the rest remains in effect. We may update these Terms by
         posting a new version with a new &ldquo;Last updated&rdquo; date; the version in effect when you accepted a
-        quotation applies to that order. Questions: <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> or{" "}
-        <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>.
+        quotation applies to that order. Questions: <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> or our{" "}
+        <Link href="/contact#message">contact form</Link>.
       </p>
     </PolicyPage>
   );

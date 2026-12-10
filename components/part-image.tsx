@@ -63,7 +63,7 @@ export default function PartImage({
       )}
       {showLabel && (
         <p aria-hidden="true" className="absolute bottom-2 right-3 hidden text-[9px] sm:block font-bold uppercase tracking-[0.16em] text-zinc-400">
-          Rock<span className="text-brand-600">AutoTec</span>
+          Elite <span className="text-brand-600">Enterprizes</span>
         </p>
       )}
     </div>

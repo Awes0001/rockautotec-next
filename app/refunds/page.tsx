@@ -8,7 +8,7 @@ import { POLICY } from "@/lib/policy";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Refund Policy",
-    description: "When RockAutoTec issues refunds, how much, how long it takes and how refunds are verified and returned to the original payment method.",
+    description: "When Elite Enterprizes issues refunds, how much, how long it takes and how refunds are verified and returned to the original payment method.",
     path: "/refunds",
   }),
 };
@@ -29,7 +29,7 @@ export default function RefundsPage() {
     <PolicyPage
       path="/refunds"
       title="Refund Policy"
-      intro="How and when refunds are issued for RockAutoTec orders, and how we confirm them."
+      intro="How and when refunds are issued for Elite Enterprizes orders, and how we confirm them."
       sections={SECTIONS}
     >
       <h2 id="when">When a refund is due</h2>
@@ -65,7 +65,7 @@ export default function RefundsPage() {
 
       <h2 id="cancellations">Cancellations</h2>
       <p>
-        You can cancel at no cost before your order ships by calling {BUSINESS.phoneDisplay} or emailing {BUSINESS.email}. Once an
+        You can cancel at no cost before your order ships by calling {BUSINESS.phoneDisplay} or using our <Link href="/contact#message">contact form</Link>. Once an
         order has been handed to the carrier it can no longer be cancelled, and the <Link href="/returns">Return &amp; Replacement
         Policy</Link> applies instead. Special-order and made-to-order parts may not be cancellable once ordered from the
         supplier; when that applies it is stated in your quotation.

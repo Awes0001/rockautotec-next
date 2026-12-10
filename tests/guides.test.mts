@@ -18,7 +18,7 @@ test("guides: unique slugs, titles, descriptions and H1s with sensible lengths",
   }
   for (const g of GUIDES) {
     assert.match(g.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
-    assert.ok(`${g.title} | RockAutoTec`.length <= 60, `${g.slug}: title ${g.title.length + 14} chars`);
+    assert.ok(`${g.title} | Elite Enterprizes`.length <= 60, `${g.slug}: title ${g.title.length + 20} chars`);
     assert.ok(g.description.length >= 120 && g.description.length <= 160, `${g.slug}: description ${g.description.length} chars`);
     assert.match(g.published, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(g.updated >= g.published);

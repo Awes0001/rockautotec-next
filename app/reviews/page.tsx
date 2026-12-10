@@ -8,7 +8,7 @@ import { listApprovedReviews, reviewSummary } from "@/lib/server/reviews";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Customer Reviews",
-    description: "Reviews from RockAutoTec customers, published after staff moderation, and a form to share your own experience of a quote or order with us.",
+    description: "Reviews from Elite Enterprizes customers, published after staff moderation, and a form to share your own experience of a quote or order with us.",
     path: "/reviews",
   }),
 };

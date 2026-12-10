@@ -17,7 +17,7 @@ import { PART_TYPE_PAGES } from "../part-type-content.ts";
 export type KnowledgeDoc = { id: string; title: string; url: string; text: string; kind: "policy" | "guide" | "part-type" | "make-faq" };
 
 const PHONE = "1-844-408-3004";
-const EMAIL = "support@rockautotec.com";
+const CONTACT_FORM = "the contact form on our website";
 
 export const POLICY_DOCS: KnowledgeDoc[] = [
   {
@@ -25,7 +25,7 @@ export const POLICY_DOCS: KnowledgeDoc[] = [
     kind: "policy",
     title: "How ordering works",
     url: "/fitment",
-    text: `RockAutoTec sources parts by quotation instead of selling from a stocked shelf. Tell us the part you need and your vehicle's year, make, model, trim and engine, or better, the 17-character VIN. A specialist checks fitment and sends an itemized quotation with the part, price, shipping and expected timeline before you pay anything.`,
+    text: `Elite Enterprizes sources parts by quotation instead of selling from a stocked shelf. Tell us the part you need and your vehicle's year, make, model, trim and engine, or better, the 17-character VIN. A specialist checks fitment and sends an itemized quotation with the part, price, shipping and expected timeline before you pay anything.`,
   },
   {
     id: "fitment",
@@ -46,28 +46,28 @@ export const POLICY_DOCS: KnowledgeDoc[] = [
     kind: "policy",
     title: "Late, lost or damaged packages",
     url: "/shipping",
-    text: `If a package is late, stuck, or marked delivered but not received, contact us at ${PHONE} or ${EMAIL}. We review the tracking, check the address and open a carrier inquiry, normally after ${POLICY.carrierTraceDays} business days without a tracking update, or immediately for a package marked delivered that you did not receive. If the package is confirmed lost or cannot be located, we ship a replacement or issue a refund for the affected items. Report damaged, missing or incorrect items within ${POLICY.reportIssueDays} calendar days after delivery with photos of the part, labels and packaging.`,
+    text: `If a package is late, stuck, or marked delivered but not received, contact us at ${PHONE} or through ${CONTACT_FORM}. We review the tracking, check the address and open a carrier inquiry, normally after ${POLICY.carrierTraceDays} business days without a tracking update, or immediately for a package marked delivered that you did not receive. If the package is confirmed lost or cannot be located, we ship a replacement or issue a refund for the affected items. Report damaged, missing or incorrect items within ${POLICY.reportIssueDays} calendar days after delivery with photos of the part, labels and packaging.`,
   },
   {
     id: "returns",
     kind: "policy",
     title: "Returns and RMA",
     url: "/returns",
-    text: `Every return needs an RMA number from us before anything is sent back. Contact us at ${PHONE} or ${EMAIL} with your order number, the part, the reason and photos where relevant. Wrong parts sent by us and parts damaged in transit must be reported within ${POLICY.reportIssueDays} calendar days after delivery; we pay return shipping. A change-of-mind return can be requested within ${POLICY.returnWindowDays} days of delivery; return shipping is paid by you and a restocking fee of up to ${POLICY.maxRestockingFeePercent}% may apply if it was stated in your quotation. Returned parts must be unused, uninstalled and in the original undamaged packaging. Ship an authorized return back within ${POLICY.rmaShipBackDays} days of receiving the RMA.`,
+    text: `Every return needs an RMA number from us before anything is sent back. Contact us at ${PHONE} or through ${CONTACT_FORM} with your order number, the part, the reason and photos where relevant. Wrong parts sent by us and parts damaged in transit must be reported within ${POLICY.reportIssueDays} calendar days after delivery; we pay return shipping. A change-of-mind return can be requested within ${POLICY.returnWindowDays} days of delivery; return shipping is paid by you and a restocking fee of up to ${POLICY.maxRestockingFeePercent}% may apply if it was stated in your quotation. Returned parts must be unused, uninstalled and in the original undamaged packaging. Ship an authorized return back within ${POLICY.rmaShipBackDays} days of receiving the RMA.`,
   },
   {
     id: "warranty",
     kind: "policy",
     title: "Warranty",
     url: "/warranty",
-    text: `New and remanufactured parts sourced by RockAutoTec carry the warranty provided by their manufacturer or remanufacturer. Warranty length and terms vary by brand and part and are stated in your quotation or available on request. Manufacturer warranties generally cover defects in materials and workmanship, not labor, installation, normal wear items or damage from improper installation. To make a claim, contact us with your order number and a description of the problem; we handle the claim with the supplier and manufacturer.`,
+    text: `New and remanufactured parts sourced by Elite Enterprizes carry the warranty provided by their manufacturer or remanufacturer. Warranty length and terms vary by brand and part and are stated in your quotation or available on request. Manufacturer warranties generally cover defects in materials and workmanship, not labor, installation, normal wear items or damage from improper installation. To make a claim, contact us with your order number and a description of the problem; we handle the claim with the supplier and manufacturer.`,
   },
   {
     id: "refunds",
     kind: "policy",
     title: "Refunds and cancellations",
     url: "/refunds",
-    text: `You can cancel at no cost before your order ships by calling ${PHONE} or emailing ${EMAIL}. Once an order has been handed to the carrier it can no longer be cancelled and the return policy applies. We issue approved refunds within ${POLICY.refundIssueDays} business days of approving them; for returns, after the part has been received and inspected. Refunds go to the original payment method through our payment provider; your bank then controls when the credit appears.`,
+    text: `You can cancel at no cost before your order ships by calling ${PHONE} or using ${CONTACT_FORM}. Once an order has been handed to the carrier it can no longer be cancelled and the return policy applies. We issue approved refunds within ${POLICY.refundIssueDays} business days of approving them; for returns, after the part has been received and inspected. Refunds go to the original payment method through our payment provider; your bank then controls when the credit appears.`,
   },
   {
     id: "order-status",
@@ -93,16 +93,16 @@ export const POLICY_DOCS: KnowledgeDoc[] = [
   {
     id: "company",
     kind: "policy",
-    title: "About RockAutoTec",
+    title: "About Elite Enterprizes",
     url: "/about",
-    text: `RockAutoTec LLC is a Wyoming limited liability company that sources OEM and aftermarket auto parts for mechanics, repair shops, fleet buyers and vehicle owners across the United States. We work by phone, email and online quote requests, and we do not run a retail store or a pickup counter. Parts usually ship directly from the supplier to you.`,
+    text: `Elite Enterprizes is a brand name used by RockAutoTec LLC, a Wyoming limited liability company. It sources OEM and aftermarket auto parts for mechanics, repair shops, fleet buyers and vehicle owners across the United States. We work by phone and online quote requests, and we do not run a retail store or a pickup counter. Parts usually ship directly from the supplier to you.`,
   },
   {
     id: "contact",
     kind: "policy",
     title: "Contact a specialist",
     url: "/contact",
-    text: `Call a parts specialist at ${PHONE}, email ${EMAIL}, or send a quote request on our website. We aim to reply to emails and messages within ${POLICY.responseTarget}.`,
+    text: `Call a parts specialist at ${PHONE}, or send a quote request or a message on our website. We aim to reply to emails and messages within ${POLICY.responseTarget}.`,
   },
 ];
 
@@ -136,4 +136,4 @@ export function buildKnowledge(): KnowledgeDoc[] {
   return [...POLICY_DOCS, ...guideDocs(), ...partTypeDocs(), ...makeFaqDocs()];
 }
 
-export const CONTACT = { phone: PHONE, phoneTel: "tel:+18444083004", email: EMAIL };
+export const CONTACT = { phone: PHONE, phoneTel: "tel:+18444083004" };

@@ -270,7 +270,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
                 <p>
                   Not sure what your vehicle has? See our <Link href="/fitment" className="font-semibold text-brand-700 underline">fitment help</Link> page
                   for where to find your VIN, or read how <Link href="/fleet" className="font-semibold text-brand-700 underline">repair shops and fleets</Link> use
-                  RockAutoTec.
+                  Elite Enterprizes.
                 </p>
               </div>
             </div>

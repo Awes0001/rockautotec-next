@@ -103,7 +103,7 @@ export default function QuoteAcceptanceForm({
             I accept this quotation and the <Link href="/terms" target="_blank" className="font-semibold text-brand-700 underline">Terms &amp; Conditions</Link>,{" "}
             <Link href="/returns" target="_blank" className="font-semibold text-brand-700 underline">Return Policy</Link> and{" "}
             <Link href="/shipping" target="_blank" className="font-semibold text-brand-700 underline">Shipping Policy</Link>. I understand this submits an order
-            request and that the order is confirmed only after RockAutoTec verifies my payment.
+            request and that the order is confirmed only after Elite Enterprizes verifies my payment.
           </span>
         </label>
       </fieldset>

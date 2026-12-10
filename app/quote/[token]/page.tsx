@@ -36,7 +36,7 @@ export default async function CustomerQuotePage({ params, searchParams }: Props)
     <div className="bg-zinc-50 py-10">
       <div className="container-site max-w-5xl">
         <p className="eyebrow">Quotation {quote.quoteNumber}</p>
-        <h1 className="h-display mt-1 text-4xl text-zinc-900">Your RockAutoTec quote</h1>
+        <h1 className="h-display mt-1 text-4xl text-zinc-900">Your Elite Enterprizes quote</h1>
         <p className="mt-2 text-sm text-zinc-600">Prepared for {quote.customer.firstName} {quote.customer.lastName}. This link is private — please don&apos;t share it.</p>
 
         {quote.status === "accepted" && (
@@ -46,7 +46,7 @@ export default async function CustomerQuotePage({ params, searchParams }: Props)
             </p>
             <p className="mt-2 text-sm text-amber-900">
               {submitted ? "Thank you! " : ""}Your order request number is <strong className="font-mono">{quote.orderNumber}</strong>. This
-              is not a confirmed order yet: a RockAutoTec specialist will review fitment, availability and shipping and contact you to
+              is not a confirmed order yet: an Elite Enterprizes specialist will review fitment, availability and shipping and contact you to
               arrange payment. We confirm your order by email once payment is verified.
             </p>
             <p className="mt-3 text-sm">

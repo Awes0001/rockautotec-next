@@ -1,6 +1,6 @@
 // Homepage copy, kept in one place so every customer-facing claim can be reviewed.
 //
-// Only statements supported by how RockAutoTec actually works today are used here:
+// Only statements supported by how Elite Enterprizes actually works today are used here:
 // quotes are individual and itemized, specialists review vehicle details, payment is
 // arranged by staff (never card numbers online) and orders are confirmed only after
 // payment is verified. Unconfirmed claims from the design mockups (guarantees,
@@ -14,7 +14,7 @@ export const HERO = {
   titleAccent: "Real parts.",
   subline: "For trucks, cars, SUVs, luxury & performance vehicles.",
   intro:
-    "Tell us the part and your vehicle. A RockAutoTec parts specialist checks fitment and sends you an itemized quotation before you pay.",
+    "Tell us the part and your vehicle. A Elite Enterprizes parts specialist checks fitment and sends you an itemized quotation before you pay.",
   facts: [
     { title: "Fitment checked", text: "against your VIN or vehicle details" },
     { title: "Itemized quote", text: "part, shipping and tax before you pay" },
@@ -314,5 +314,5 @@ export const SOURCING_PANEL = {
   title: "Authentic Parts Sourcing",
   text: "We source OEM and aftermarket parts through supplier and distributor channels. Every request is checked against your vehicle details, and the exact part and brand are stated in your quotation before you pay.",
   trademarkNote:
-    "Vehicle and parts brand names are trademarks of their owners and are used only to identify the vehicles and parts we can source. RockAutoTec is not affiliated with or endorsed by these manufacturers.",
+    "Vehicle and parts brand names are trademarks of their owners and are used only to identify the vehicles and parts we can source. Elite Enterprizes is not affiliated with or endorsed by these manufacturers.",
 };

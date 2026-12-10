@@ -11,7 +11,7 @@ import ContactForm from "@/components/contact-form";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Contact Us",
-    description: "Contact RockAutoTec by phone at 1-844-408-3004, by email, or send a message about a quote, order, return or fitment question.",
+    description: "Contact Elite Enterprizes by phone at 1-844-408-3004, by email, or send a message about a quote, order, return or fitment question.",
     path: "/contact",
   }),
 };
@@ -42,7 +42,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        title="Contact RockAutoTec"
+        title="Contact Elite Enterprizes"
         eyebrow="We're here to help"
         description="The fastest way to a price or an answer is a phone call with a parts specialist. You can also email us or send a message below."
         crumbs={[{ label: "Contact" }]}
@@ -54,10 +54,10 @@ export default function ContactPage() {
           <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Call</p>
           <p className="font-bold text-zinc-900">{BUSINESS.phoneDisplay}</p>
         </a>
-        <a href={`mailto:${BUSINESS.email}`} className="card p-5 hover:border-brand-600">
+        <a href="#message" className="card p-5 hover:border-brand-600">
           <Mail className="h-6 w-6 text-brand-600" />
-          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Email</p>
-          <p className="break-all font-bold text-zinc-900">{BUSINESS.email}</p>
+          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Message</p>
+          <p className="font-bold text-zinc-900">Send us a message</p>
         </a>
         <Link href={quoteHref({ name: "" })} className="card p-5 hover:border-brand-600">
           <FileText className="h-6 w-6 text-brand-600" />
@@ -72,14 +72,12 @@ export default function ContactPage() {
       </section>
 
       <p className="container-site -mt-4 pb-8 text-sm text-zinc-600">
-        {BUSINESS.legalName} is a Wyoming limited liability company. Registered office (registered agent):{" "}
-        {BUSINESS.registeredOffice.street}, {BUSINESS.registeredOffice.city}, {BUSINESS.registeredOffice.region}{" "}
-        {BUSINESS.registeredOffice.postalCode}. This address is for legal correspondence only: it is not a store,
-        warehouse or pickup location. Please contact us by phone or email for anything about an order.
+        {BUSINESS.identityLine} We do not run a store, warehouse or pickup location. Please contact us by phone or
+        with the form below for anything about an order.
       </p>
 
       <section className="container-site grid gap-10 pb-16 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <div id="message" className="scroll-mt-40 lg:col-span-2">
           <h2 className="h-display text-3xl text-zinc-900">Send us a message</h2>
           <p className="mb-5 mt-2 text-sm text-zinc-600">We reply by email or phone. Include your order number if your message is about an existing order.</p>
           <ContactForm subjects={SUBJECTS} />
@@ -120,8 +118,8 @@ export default function ContactPage() {
             <li className="panel p-5">
               <p className="font-display text-sm font-bold uppercase tracking-wide text-brand-700">Step 1 · Contact us</p>
               <p className="mt-2 text-sm text-zinc-700">
-                Call <a href={BUSINESS.phoneTel} className="font-semibold text-zinc-900">{BUSINESS.phoneDisplay}</a> or email{" "}
-                <a href={`mailto:${BUSINESS.email}`} className="break-all font-semibold text-zinc-900">{BUSINESS.email}</a> with your
+                Call <a href={BUSINESS.phoneTel} className="font-semibold text-zinc-900">{BUSINESS.phoneDisplay}</a> or send a{" "}
+                <a href="#message" className="font-semibold text-zinc-900 underline">message</a> with your
                 order number, what happened and photos where relevant. You will receive a reference for your issue.
               </p>
               <p className="mt-2 text-xs text-zinc-500">We aim to reply within {POLICY.responseTarget} {HOURS_TEXT}.</p>

@@ -6,7 +6,7 @@ import { HERO_IMAGES, MAKE_LOGO_CREDITS, PART_PHOTO_CREDITS, VEHICLE_PHOTO_CREDI
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Photo Credits",
-    description: "Sources, photographers and licenses for the photographs and logos used on the RockAutoTec website.",
+    description: "Sources, photographers and licenses for the photographs and logos used on the Elite Enterprizes website.",
     path: "/credits",
   }),
 };
@@ -65,7 +65,7 @@ export default function CreditsPage() {
           <h2 className="section-title">Vehicle make photos</h2>
           <p className="mt-2 max-w-3xl">
             From Wikimedia Commons (quality-reviewed images). Photos were cropped and resized; CC BY-SA versions are shared
-            under the same license. Vehicles are shown as examples of each make; RockAutoTec is not affiliated with or
+            under the same license. Vehicles are shown as examples of each make; Elite Enterprizes is not affiliated with or
             endorsed by any vehicle manufacturer.
           </p>
           <CreditTable rows={VEHICLE_PHOTO_CREDITS} />
@@ -82,7 +82,7 @@ export default function CreditsPage() {
           <h2 className="section-title">Vehicle make logos</h2>
           <p className="mt-2 max-w-3xl">
             From Wikimedia Commons. These logos are trademarks of their owners. They are shown only to identify the vehicle
-            make you are shopping for; RockAutoTec is not affiliated with or endorsed by any vehicle manufacturer.
+            make you are shopping for; Elite Enterprizes is not affiliated with or endorsed by any vehicle manufacturer.
           </p>
           <CreditTable rows={MAKE_LOGO_CREDITS} />
         </div>
@@ -95,7 +95,7 @@ export default function CreditsPage() {
             <a href="https://unsplash.com/license" className="text-brand-700 underline" rel="noopener noreferrer" target="_blank">Unsplash License</a>
             ), which allow commercial use without attribution; each source is listed in{" "}
             <a href="/images/CREDITS.md" className="text-brand-700 underline">our image credits file</a>. People in these photos are not
-            RockAutoTec staff and do not endorse RockAutoTec.
+            Elite Enterprizes staff and do not endorse Elite Enterprizes.
           </p>
         </div>
       </section>

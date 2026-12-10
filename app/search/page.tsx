@@ -17,7 +17,7 @@ type Props = {
 
 export const metadata: Metadata = {
   title: "Search Parts",
-  description: "Search RockAutoTec's parts catalog by part, brand or category, or find parts for your vehicle.",
+  description: "Search Elite Enterprizes' parts catalog by part, brand or category, or find parts for your vehicle.",
   robots: { index: false, follow: true },
 };
 

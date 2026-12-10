@@ -296,12 +296,10 @@ test("assistant: everyday words are not read as model names", () => {
   assert.deepEqual(extractVehicle("I drive a Ford Edge"), { make: "Ford", model: "Edge" });
 });
 
-test("widget: uses the owner-supplied logo at its square proportions and the approved label", () => {
+test("widget: Elite Enterprizes branding and the approved label", () => {
   const widget = readFileSync(new URL("../components/support-assistant.tsx", import.meta.url), "utf8");
-  assert.match(widget, /\/brand\/rockautotec-logo-96\.png/);
+  assert.match(widget, /BrandMonogram/);
   assert.match(widget, /Need Help Finding a Part\?/);
-  assert.match(widget, /RockAutoTec Support/);
-  // The logo file is square, so equal width and height keeps its proportions.
-  const png = readFileSync(new URL("../public/brand/rockautotec-logo-96.png", import.meta.url));
-  assert.equal(png.readUInt32BE(16), png.readUInt32BE(20));
+  assert.match(widget, /Elite Enterprizes Support/);
+  assert.doesNotMatch(widget, /RockAutoTec|rockautotec-logo/);
 });

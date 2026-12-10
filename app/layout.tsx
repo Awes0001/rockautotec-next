@@ -41,11 +41,11 @@ export const metadata: Metadata = {
     google: "6f-b1Uzp7mBP59yrUZFaVrZyCnaIN8CT7vIAyEJr6qk",
   },
   title: {
-    default: "RockAutoTec — OEM & Aftermarket Auto Parts Sourcing",
-    template: "%s | RockAutoTec",
+    default: "Elite Enterprizes — OEM & Aftermarket Auto Parts Sourcing",
+    template: "%s | Elite Enterprizes",
   },
   description: DESCRIPTION,
-  applicationName: "RockAutoTec",
+  applicationName: "Elite Enterprizes",
   authors: [{ name: BUSINESS.legalName }],
   creator: BUSINESS.legalName,
   publisher: BUSINESS.legalName,
@@ -54,14 +54,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: BUSINESS.siteUrl,
-    siteName: "RockAutoTec",
-    title: "RockAutoTec — OEM & Aftermarket Auto Parts Sourcing",
+    siteName: "Elite Enterprizes",
+    title: "Elite Enterprizes — OEM & Aftermarket Auto Parts Sourcing",
     description: DESCRIPTION,
     images: [DEFAULT_SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "RockAutoTec — OEM & Aftermarket Auto Parts Sourcing",
+    title: "Elite Enterprizes — OEM & Aftermarket Auto Parts Sourcing",
     description: DESCRIPTION,
     images: [DEFAULT_SHARE_IMAGE.url],
   },
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
 };
 
 // Organization, not AutoPartsStore: AutoPartsStore is a LocalBusiness (a physical store with a public
-// address and opening hours). RockAutoTec is a remote sourcing business with no public storefront, so
+// address and opening hours). Elite Enterprizes is a remote sourcing business with no public storefront, so
 // only facts shown on the site are stated here: name, legal name, website, phone and email.
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -83,15 +83,14 @@ const organizationJsonLd = {
       "@id": `${BUSINESS.siteUrl}/#organization`,
       name: BUSINESS.name,
       legalName: BUSINESS.legalName,
+      alternateName: BUSINESS.formerName,
       url: BUSINESS.siteUrl,
       telephone: BUSINESS.phoneE164,
-      email: BUSINESS.email,
       sameAs: BUSINESS.socialProfiles.map((p) => p.url),
       areaServed: { "@type": "Country", name: "United States" },
       contactPoint: {
         "@type": "ContactPoint",
         telephone: BUSINESS.phoneE164,
-        email: BUSINESS.email,
         contactType: "sales",
         areaServed: "US",
         availableLanguage: "English",

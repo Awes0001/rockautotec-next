@@ -7,7 +7,7 @@ export const REVIEW_MIN_BODY = 20;
 export const REVIEWS_MIN_TO_SHOW = 1;
 
 export const REVIEW_CONSENT_TEXT =
-  "I agree that RockAutoTec may publish my first name and last initial, my rating, my review and the vehicle/part I mention. My email and order number are never published.";
+  "I agree that Elite Enterprizes may publish my first name and last initial, my rating, my review and the vehicle/part I mention. My email and order number are never published.";
 
 /** Public name: first name plus last initial ("Maria G."). Never the full surname or email. */
 export function displayName(firstName: string, lastName: string): string {

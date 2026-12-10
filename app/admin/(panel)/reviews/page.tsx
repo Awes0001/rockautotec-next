@@ -36,7 +36,7 @@ export default async function ReviewsAdminPage({ searchParams }: { searchParams:
       <div className="mb-5 max-w-3xl space-y-2 text-sm text-zinc-600">
         <p>
           Reviews are published only after approval. Approve genuine reviews whether they are positive or critical; reject spam,
-          abuse, personal data or reviews that are not about RockAutoTec. Never edit a customer&apos;s words or write reviews on
+          abuse, personal data or reviews that are not about Elite Enterprizes. Never edit a customer&apos;s words or write reviews on
           a customer&apos;s behalf.
         </p>
         <p>

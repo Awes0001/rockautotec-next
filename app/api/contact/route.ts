@@ -107,7 +107,7 @@ export async function POST(request: Request) {
 
   if (!email.sent && !reference) {
     return NextResponse.json(
-      { error: "We couldn't send your message. Please email support@rockautotec.com or call 1-844-408-3004." },
+      { error: "We couldn't send your message. Please call 1-844-408-3004." },
       { status: 502 }
     );
   }

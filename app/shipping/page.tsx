@@ -8,7 +8,7 @@ import { HOURS_TEXT, POLICY } from "@/lib/policy";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Shipping Policy",
-    description: "How RockAutoTec ships: supplier-direct fulfillment, processing and transit estimates, carriers, tracking, and delayed, lost or damaged packages.",
+    description: "How Elite Enterprizes ships: supplier-direct fulfillment, processing and transit estimates, carriers, tracking, and delayed, lost or damaged packages.",
     path: "/shipping",
   }),
 };
@@ -37,7 +37,7 @@ export default function ShippingPage() {
     >
       <h2 id="fulfillment">Supplier-direct fulfillment</h2>
       <p>
-        {BUSINESS.legalName} is a parts sourcing business. We do not hold inventory in our own warehouse. After your
+        {BUSINESS.name} is a parts sourcing business. We do not hold inventory in our own warehouse. After your
         order is confirmed, the part is shipped directly to you by one of our suppliers or distributors. Because parts
         can ship from different supplier locations, a multi-part order may arrive in more than one package, on
         different days and with different tracking numbers.
@@ -90,7 +90,7 @@ export default function ShippingPage() {
       <h2 id="investigation">Delivery problem investigations</h2>
       <p>If a package is late, stuck, marked delivered but not received, or shows an incorrect tracking update, we follow this process:</p>
       <ol>
-        <li><strong>Report it to us</strong> by phone at {BUSINESS.phoneDisplay} or by email at {BUSINESS.email}. We record the report and give you a reference.</li>
+        <li><strong>Report it to us</strong> by phone at {BUSINESS.phoneDisplay} or through our <Link href="/contact#message">contact form</Link>. We record the report and give you a reference.</li>
         <li><strong>Initial checks:</strong> we review the tracking history, confirm the shipping address, and ask you to check with neighbors, building management and any secure delivery locations.</li>
         <li><strong>Carrier inquiry:</strong> if the issue is not resolved, we open an inquiry or trace with the carrier — normally after {POLICY.carrierTraceDays} business days without a tracking update, or immediately for a package marked delivered that you did not receive.</li>
         <li><strong>Evidence:</strong> we retain the tracking history, carrier responses, delivery scans, any proof-of-delivery or GPS data the carrier provides, and our communications with you.</li>

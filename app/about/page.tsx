@@ -9,8 +9,8 @@ import PageHero from "@/components/page-hero";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "About RockAutoTec",
-    description: "RockAutoTec LLC is a US-focused OEM and aftermarket auto parts sourcing company serving mechanics, repair shops, fleets and vehicle owners.",
+    title: "About Us",
+    description: "Elite Enterprizes is a US-focused OEM and aftermarket auto parts sourcing company serving mechanics, repair shops, fleets and vehicle owners.",
     path: "/about",
   }),
 };
@@ -26,9 +26,9 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        title="About RockAutoTec"
+        title="About Elite Enterprizes"
         eyebrow="Who we are"
-        description={`${BUSINESS.legalName} sources OEM and aftermarket auto parts for mechanics, repair shops, fleet buyers and vehicle owners across the United States.`}
+        description={`${BUSINESS.name} sources OEM and aftermarket auto parts for mechanics, repair shops, fleet buyers and vehicle owners across the United States.`}
         crumbs={[{ label: "About" }]}
         path="/about"
       />
@@ -37,7 +37,7 @@ export default function AboutPage() {
           <h2 className="h-display text-4xl text-zinc-900">A sourcing desk, not a warehouse shelf</h2>
           <p className="mt-4 text-zinc-700">
             Finding the right part is often harder than buying it. Fitment varies by trim, engine and production date,
-            and the best source changes from week to week. RockAutoTec works the other way around from a typical
+            and the best source changes from week to week. Elite Enterprizes works the other way around from a typical
             online store: you tell us what you need and what you drive, and we find the correct part from our network
             of suppliers and distributors and quote it to you individually.
           </p>
@@ -86,17 +86,12 @@ export default function AboutPage() {
         <div>
           <h2 className="h-display text-3xl text-zinc-900">Company details</h2>
           <p className="mt-4 text-zinc-700">
-            {BUSINESS.legalName} is a Wyoming limited liability company. We work by phone, email and online quote
-            requests, and we do not run a retail store or a pickup counter.
-          </p>
-          <p className="mt-4 text-zinc-700">
-            Our registered office is {BUSINESS.registeredOffice.street}, {BUSINESS.registeredOffice.city},{" "}
-            {BUSINESS.registeredOffice.region} {BUSINESS.registeredOffice.postalCode}. It is the address of our registered
-            agent, used for legal notices only, and is not a store or pickup location.
+            {BUSINESS.identityLine} We work by phone and online quote requests, and we do not run a retail store or a
+            pickup counter.
           </p>
           <p className="mt-4 text-zinc-700">
             Reach a specialist at <a href={BUSINESS.phoneTel} className="font-semibold text-brand-700 underline">{BUSINESS.phoneDisplay}</a>{" "}
-            or <a href={`mailto:${BUSINESS.email}`} className="font-semibold text-brand-700 underline">{BUSINESS.email}</a>, or see{" "}
+            or see{" "}
             <Link href="/contact" className="font-semibold text-brand-700 underline">all contact options</Link>.
           </p>
         </div>

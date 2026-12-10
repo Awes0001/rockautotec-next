@@ -69,7 +69,7 @@ test("part-type pages: unique slugs, titles, descriptions and h1s", () => {
     assert.equal(new Set(values).size, values.length, `duplicate ${key}`);
   }
   for (const p of PART_TYPE_PAGES) {
-    assert.ok(p.title.length <= 50, `${p.slug}: title too long for "| RockAutoTec" suffix (${p.title.length})`);
+    assert.ok(p.title.length <= 40, `${p.slug}: title too long for the "| Elite Enterprizes" suffix (${p.title.length})`);
     assert.ok(p.description.length >= 120 && p.description.length <= 160, `${p.slug}: description length ${p.description.length}`);
   }
 });
@@ -135,7 +135,7 @@ test("category pages: titles fit, descriptions aren't truncated, H1s are unique 
   const entries = Object.entries(CATEGORY_SEO);
   assert.deepEqual(entries.map(([c]) => c).sort(), Object.keys(CATEGORY_SLUGS).sort(), "one entry per catalog category");
   for (const [category, seo] of entries) {
-    assert.ok(seo.title.length <= 45, `${category}: title ${seo.title.length} chars (max 45 before "| RockAutoTec")`);
+    assert.ok(seo.title.length <= 40, `${category}: title ${seo.title.length} chars (max 40 before "| Elite Enterprizes")`);
     assert.ok(seo.description.length >= 120 && seo.description.length <= 160, `${category}: description ${seo.description.length} chars`);
     assert.ok(seo.h1.length > 0 && seo.h1.length <= 40, `${category}: h1 length`);
     assert.doesNotMatch(seo.h1, /\bparts parts\b|^brakes parts$/i, `${category}: awkward h1 "${seo.h1}"`);

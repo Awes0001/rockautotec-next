@@ -16,7 +16,7 @@ export default function SmsTermsContent({ headingLevel = "h2" }: { headingLevel?
           Text messaging originator opt-in data and consent will not be shared with any third parties.
         </p>
         <h3>Types of SMS Communications</h3>
-        <p>If you opt in, Rock Auto Tec ({BUSINESS.legalName}) may send you text messages for:</p>
+        <p>If you opt in, Elite Enterprizes ({BUSINESS.legalName}) may send you text messages for:</p>
         <ul>
           <li>Customer care.</li>
           <li>Delivery notifications.</li>
@@ -38,13 +38,13 @@ export default function SmsTermsContent({ headingLevel = "h2" }: { headingLevel?
             After you opt in online, we&apos;ll send one text asking you to reply YES to confirm; we won&apos;t send other
             messages until you do.
           </li>
-          <li>Verbal consent during a phone call with a RockAutoTec representative, recorded by the representative with the date and time.</li>
+          <li>Verbal consent during a phone call with an Elite Enterprizes representative, recorded by the representative with the date and time.</li>
         </ul>
         <h3>Opt-Out</h3>
         <p>
           Reply <strong>STOP</strong> to any SMS message to opt out. You will receive one confirmation message and no
-          further messages unless you opt in again. Customers may also contact RockAutoTec directly at{" "}
-          <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> or <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> to opt out.
+          further messages unless you opt in again. Customers may also contact Elite Enterprizes directly at{" "}
+          <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> to opt out.
         </p>
         <h3>Consent Records</h3>
         <p>
@@ -54,8 +54,8 @@ export default function SmsTermsContent({ headingLevel = "h2" }: { headingLevel?
         </p>
         <h3>Help</h3>
         <p>
-          Reply <strong>HELP</strong> for assistance, or contact <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a>,{" "}
-          <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> or visit {BUSINESS.siteUrl}.
+          Reply <strong>HELP</strong> for assistance, or call <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> or visit{" "}
+          {BUSINESS.siteUrl}.
         </p>
         <h3>Privacy</h3>
         <p>

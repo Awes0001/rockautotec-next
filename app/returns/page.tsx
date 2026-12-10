@@ -8,7 +8,7 @@ import { POLICY } from "@/lib/policy";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Return & Replacement Policy",
-    description: "RockAutoTec returns: how to get an RMA, deadlines, condition rules, wrong, damaged or defective parts, change-of-mind returns and exclusions.",
+    description: "Elite Enterprizes returns: how to get an RMA, deadlines, condition rules, wrong, damaged or defective parts, change-of-mind returns and exclusions.",
     path: "/returns",
   }),
 };
@@ -58,7 +58,7 @@ export default function ReturnsPage() {
 
       <h2 id="rma">Return Merchandise Authorization (RMA) required</h2>
       <ol>
-        <li>Contact us at {BUSINESS.phoneDisplay} or {BUSINESS.email} with your order number, the part, the reason for the return and photos where relevant.</li>
+        <li>Contact us at {BUSINESS.phoneDisplay} or through our <Link href="/contact#message">contact form</Link> with your order number, the part, the reason for the return and photos where relevant.</li>
         <li>We review the request and, if it is eligible, issue an <strong>RMA number</strong> with written return instructions — including the return address, which may be a supplier location rather than our office.</li>
         <li>Ship the part back within <strong>{POLICY.rmaShipBackDays} days</strong> of receiving the RMA, using a trackable service, with the RMA number clearly marked on the package. Where we pay for return shipping, we will send you a prepaid label.</li>
         <li>When the part arrives, it is inspected. We tell you the outcome and, where a refund is due, issue it under our <Link href="/refunds">Refund Policy</Link>.</li>

@@ -41,7 +41,7 @@ export default function PolicyPage({
             <a href={BUSINESS.phoneTel} className="mt-2 flex items-center gap-2 font-semibold text-white">
               <Phone className="h-4 w-4 text-brand-500" /> {BUSINESS.phoneDisplay}
             </a>
-            <a href={`mailto:${BUSINESS.email}`} className="mt-1 block break-all hover:text-white">{BUSINESS.email}</a>
+            <Link href="/contact#message" className="mt-1 block hover:text-white">Send us a message</Link>
           </div>
         </aside>
         <article className="policy max-w-3xl">

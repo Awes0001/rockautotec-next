@@ -7,7 +7,7 @@ import { BUSINESS } from "@/lib/business";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Warranty Policy",
-    description: "How manufacturer warranties apply to parts sourced by RockAutoTec, what is excluded, and how we help you make a warranty claim.",
+    description: "How manufacturer warranties apply to parts sourced by Elite Enterprizes, what is excluded, and how we help you make a warranty claim.",
     path: "/warranty",
   }),
 };
@@ -30,13 +30,13 @@ export default function WarrantyPage() {
     >
       <h2 id="coverage">Coverage</h2>
       <p>
-        New and remanufactured parts sourced by RockAutoTec carry the warranty provided by their manufacturer or
+        New and remanufactured parts sourced by Elite Enterprizes carry the warranty provided by their manufacturer or
         remanufacturer. Warranty length and terms vary by brand and part; the applicable warranty is stated in your
         quotation or is available from us on request before you accept. Manufacturer warranties generally cover
         defects in materials and workmanship under normal use.
       </p>
       <p>
-        RockAutoTec does not provide its own additional warranty unless one is expressly stated in your quotation.
+        Elite Enterprizes does not provide its own additional warranty unless one is expressly stated in your quotation.
         We act as your point of contact and handle the claim with the supplier and manufacturer on your behalf. Using
         a qualified repair facility of your choice does not void a manufacturer&apos;s warranty, though the
         manufacturer may decline a claim for damage caused by improper installation.
@@ -54,7 +54,7 @@ export default function WarrantyPage() {
 
       <h2 id="claims">Making a claim</h2>
       <ol>
-        <li>Contact us at <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> or <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> with your order number and a description of the problem.</li>
+        <li>Contact us at <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> or through our <Link href="/contact#message">contact form</Link> with your order number and a description of the problem.</li>
         <li>Provide photos and, where requested, a written diagnosis from a licensed repair facility showing the part failed.</li>
         <li>We obtain a warranty authorization from the supplier or manufacturer and send you return instructions. Do not send parts back without them.</li>
         <li>The manufacturer inspects the part and decides the claim under its warranty terms. We keep you updated and pass on the outcome.</li>
@@ -71,7 +71,7 @@ export default function WarrantyPage() {
 
       <h2 id="limits">Limits</h2>
       <p>
-        To the extent permitted by law, RockAutoTec makes no warranties of its own beyond those stated in your
+        To the extent permitted by law, Elite Enterprizes makes no warranties of its own beyond those stated in your
         quotation, and our liability for a defective part is limited as described in our{" "}
         <Link href="/terms#liability">Terms &amp; Conditions</Link>. Some states do not allow limitations on implied
         warranties or the exclusion of incidental or consequential damages, so these limits may not apply to you, and

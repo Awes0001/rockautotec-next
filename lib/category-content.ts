@@ -6,13 +6,13 @@ import type { Category } from "@/lib/catalog";
  * Rules for this file (see docs/seo/content-plan.md):
  * - General, verifiable automotive fitment knowledge only. No prices, stock, delivery times,
  *   OEM numbers, ratings or company history.
- * - Describe RockAutoTec only as it actually works: a sourcing service that confirms fitment,
+ * - Describe Elite Enterprizes only as it actually works: a sourcing service that confirms fitment,
  *   price and availability in an individual quote. No inventory or "in stock" claims.
  */
 
 export interface CategorySeo {
   /** Natural search phrase used in the <title>, e.g. "Brake Parts". At most 45 characters, so the
-   *  "| RockAutoTec" suffix still fits in Google's title width. */
+   *  "| Elite Enterprizes" suffix still fits in Google's title width. */
   title: string;
   /** Visible page heading (the page's only <h1>). */
   h1: string;
@@ -83,7 +83,7 @@ export const CATEGORY_SEO: Record<Category, CategorySeo> = {
     description: "Spark plugs, ignition coils, plug wires, crank and cam sensors, ignition switches and glow plugs, checked against your engine code and quoted individually.",
   },
   Exhaust: {
-    title: "Exhaust Parts — Mufflers, Pipes & Manifolds",
+    title: "Exhaust Parts — Mufflers & Manifolds",
     h1: "Exhaust parts",
     description: "Catalytic converters, mufflers, pipes, manifolds, gaskets and clamps, matched to your engine, wheelbase and emissions label and quoted individually.",
   },
@@ -93,22 +93,22 @@ export const CATEGORY_SEO: Record<Category, CategorySeo> = {
     description: "Headlight, tail light and fog light assemblies, bulbs, headlight switches and DRL modules, matched to your trim and headlight type and quoted individually.",
   },
   "Body Parts": {
-    title: "Auto Body Parts — Panels, Bumpers & Mirrors",
+    title: "Auto Body Parts — Bumpers & Mirrors",
     h1: "Auto body parts",
     description: "Fenders, bumper covers, grilles, side mirrors, door handles, hood struts, wipers and floor liners, matched to your trim and options and quoted individually.",
   },
   "Tires & Wheels": {
-    title: "Tire & Wheel Parts — Wheels, TPMS & Hardware",
+    title: "Wheel Parts — Wheels, TPMS & Hardware",
     h1: "Tire & wheel parts",
     description: "Tires, alloy wheels, TPMS sensors, lug nuts, wheel locks and valve stems. Size, bolt pattern and sensor type are checked for your vehicle before we quote.",
   },
   Performance: {
-    title: "Performance Parts — Intakes, Exhausts & More",
+    title: "Performance Parts — Intakes & Exhausts",
     h1: "Performance parts",
     description: "Cold air intakes, cat-back exhausts, performance brake pads, lowering springs, clutches and tuners, checked for your engine and transmission before we quote.",
   },
   "Towing & Hauling": {
-    title: "Towing & Hauling Parts — Hitches & Wiring",
+    title: "Towing Parts — Hitches & Wiring",
     h1: "Towing & hauling parts",
     description: "Trailer hitches, ball mounts, trailer wiring, brake controllers, towing mirrors and tonneau covers for trucks and SUVs, matched to your vehicle and quoted.",
   },
@@ -118,7 +118,7 @@ export const CATEGORY_SEO: Record<Category, CategorySeo> = {
     description: "A/C compressors, condensers, evaporators, heater cores, blower motors and HVAC controls, matched to your refrigerant type and climate system before we quote.",
   },
   Drivetrain: {
-    title: "Drivetrain Parts — CV Axles & Differentials",
+    title: "Drivetrain Parts — CV Axles & Diffs",
     h1: "Drivetrain parts",
     description: "CV axles, differential parts, drive shafts, transfer case parts and drivetrain fluids, checked against your drivetrain and axle details before we quote.",
   },

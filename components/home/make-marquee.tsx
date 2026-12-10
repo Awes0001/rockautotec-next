@@ -62,7 +62,7 @@ export default function MakeMarquee() {
         </ul>
       </div>
       <p className="container-site mt-2 text-[10px] leading-snug text-zinc-700">
-        Makes are shown to help you find parts for your vehicle. Names and logos are trademarks of their owners; RockAutoTec is
+        Makes are shown to help you find parts for your vehicle. Names and logos are trademarks of their owners; Elite Enterprizes is
         not affiliated with or endorsed by any vehicle manufacturer.
       </p>
     </section>

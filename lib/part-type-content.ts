@@ -7,7 +7,7 @@ import type { Category } from "./catalog";
  * - General, checkable fitment and repair knowledge only. No part numbers, prices, stock, mileage
  *   figures, guarantees or claims about which manufacturer makes what.
  * - Every sentence is written for its own page; no brand-swapped or shared paragraphs.
- * - `confirmedBrands` lists only brands the owner has confirmed RockAutoTec sources for that part
+ * - `confirmedBrands` lists only brands the owner has confirmed Elite Enterprizes sources for that part
  *   type. While it is empty, the page shows "Brand options are confirmed in your quote." and no
  *   brand listings.
  * - Slugs are permanent: ?type= views on category pages 308-redirect to them.
@@ -30,7 +30,7 @@ export interface PartTypePage {
   categorySlug: string;
   /** Exact catalog partType this page covers. */
   partType: string;
-  /** <title> (the site template appends "| RockAutoTec"). */
+  /** <title> (the site template appends "| Elite Enterprizes"). */
   title: string;
   description: string;
   h1: string;
@@ -143,9 +143,9 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     category: "Brakes",
     categorySlug: "brakes",
     partType: "Brake Calipers",
-    title: "Brake Calipers — Front Caliper Replacement",
+    title: "Front Brake Calipers — Replacement",
     description:
-      "Request front brake calipers for your vehicle. Caliper design, piston count and side vary by brake package, so RockAutoTec checks your VIN before quoting.",
+      "Request front brake calipers for your vehicle. Caliper design, piston count and side vary by brake package, so Elite Enterprizes checks your VIN before quoting.",
     h1: "Brake calipers",
     lede: "Front brake calipers for the left or right side, matched to your brake package.",
     sections: [
@@ -314,7 +314,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Ball Joints",
     title: "Ball Joints — Front Upper Ball Joints",
     description:
-      "Request front upper ball joints. Press-in or bolt-on design and position vary by vehicle and drive type, so RockAutoTec checks your VIN before quoting.",
+      "Request front upper ball joints. Press-in or bolt-on design and position vary by vehicle and drive type, so Elite Enterprizes checks your VIN before quoting.",
     h1: "Ball joints",
     lede: "Front upper ball joints, matched to your suspension design.",
     sections: [
@@ -356,7 +356,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Wheel Bearings",
     title: "Wheel Bearing & Hub Assemblies",
     description:
-      "Request wheel bearing and hub assemblies. Hub design depends on axle position, drive type and ABS sensor — RockAutoTec confirms the correct unit before quoting.",
+      "Request wheel bearing and hub assemblies. Hub design depends on axle position, drive type and ABS sensor, so we confirm the correct unit before quoting.",
     h1: "Wheel bearing & hub assemblies",
     lede: "Wheel bearing and hub assemblies for the front or rear axle.",
     sections: [
@@ -440,7 +440,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     partType: "Starters",
     title: "Starter Motors — Remanufactured Starters",
     description:
-      "Request remanufactured starter motors. Starters vary by engine, transmission and mounting — RockAutoTec confirms the right unit before quoting.",
+      "Request remanufactured starter motors. Starters vary by engine, transmission and mounting — Elite Enterprizes confirms the right unit before quoting.",
     h1: "Starter motors",
     lede: "Remanufactured starter motors matched to your engine and transmission.",
     sections: [

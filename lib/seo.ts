@@ -29,10 +29,10 @@ export function jsonLdString(data: unknown): string {
 
 /** Default share image (Open Graph and Twitter), also used by the root layout. */
 export const DEFAULT_SHARE_IMAGE = {
-  url: "/images/hero-performance-garage.webp",
-  width: 1600,
-  height: 1067,
-  alt: "Performance car in a workshop garage",
+  url: "/images/og-elite-enterprizes.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Elite Enterprizes: OEM and aftermarket auto parts sourced by VIN",
 };
 
 /**
@@ -42,7 +42,7 @@ export const DEFAULT_SHARE_IMAGE = {
  * every indexable page so the shared card always matches the page.
  */
 export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }) {
-  const shareTitle = `${title} | RockAutoTec`;
+  const shareTitle = `${title} | Elite Enterprizes`;
   return {
     title,
     description,
@@ -50,7 +50,7 @@ export function pageMetadata({ title, description, path }: { title: string; desc
     openGraph: {
       type: "website" as const,
       locale: "en_US",
-      siteName: "RockAutoTec",
+      siteName: "Elite Enterprizes",
       url: path,
       title: shareTitle,
       description,

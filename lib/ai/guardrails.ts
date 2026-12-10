@@ -1,5 +1,5 @@
 /**
- * Checks that AI-written text makes no claim RockAutoTec cannot back up. Used on every model output
+ * Checks that AI-written text makes no claim Elite Enterprizes cannot back up. Used on every model output
  * (support answers, catalog drafts, SEO suggestions); text that fails is discarded, never shown or
  * saved as a draft. Pure, unit-tested.
  *
