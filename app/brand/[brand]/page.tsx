@@ -11,6 +11,7 @@ import Pagination, { PAGE_SIZE, pageFrom } from "@/components/pagination";
 import { interleaveBy } from "@/lib/interleave";
 import { photosFirst, uniqueImages } from "@/lib/part-images";
 import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
+import { BRAND_NOTES } from "@/lib/brand-content";
 
 type Props = { params: Promise<{ brand: string }>; searchParams: Promise<{ category?: string; page?: string }> };
 
@@ -53,6 +54,8 @@ export default async function BrandPage({ params, searchParams }: Props) {
     return `/brand/${slug}${q ? `?${q}` : ""}`;
   };
 
+  // Buying notes only on indexable brand pages (those with owner-confirmed part lines).
+  const note = all.length > 0 ? BRAND_NOTES[slug] : undefined;
   const breadcrumbs = breadcrumbJsonLd([[`${name} parts`, `/brand/${slug}`]]);
 
   return (
@@ -104,6 +107,14 @@ export default async function BrandPage({ params, searchParams }: Props) {
           {pageParts.map((p) => <ListingCard key={p.id} part={p} />)}
         </div>
         <Pagination page={page} total={parts.length} hrefFor={hrefFor} />
+        {note && (
+          <div className="mt-12 max-w-3xl">
+            <h2 className="text-xl font-bold text-zinc-900 sm:text-2xl">{note.heading}</h2>
+            {note.paragraphs.map((text) => (
+              <p key={text} className="mt-3 text-sm leading-relaxed text-zinc-700 sm:text-base">{text}</p>
+            ))}
+          </div>
+        )}
         </>
         )}
       </section>
