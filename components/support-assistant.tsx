@@ -55,6 +55,27 @@ export default function SupportAssistant() {
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
+  // While a page form (quote request, contact) is on screen the launcher steps aside so it never sits
+  // on top of a form field; it comes back when the form scrolls away.
+  const [formInView, setFormInView] = useState(false);
+
+  useEffect(() => {
+    const forms = [...document.querySelectorAll("main form")];
+    if (forms.length === 0 || typeof IntersectionObserver === "undefined") return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      setFormInView(visible.size > 0);
+    });
+    forms.forEach((f) => observer.observe(f));
+    return () => {
+      observer.disconnect();
+      setFormInView(false);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
@@ -124,7 +145,7 @@ export default function SupportAssistant() {
 
   return (
     <div className="print:hidden">
-      {!open && (
+      {!open && !formInView && (
         <button
           ref={launcherRef}
           type="button"
