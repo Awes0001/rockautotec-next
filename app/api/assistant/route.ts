@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import { readAiFlags, readLlmConfig } from "@/lib/ai/config";
 import { chat } from "@/lib/ai/llm";
 import { passesGuardrails } from "@/lib/ai/guardrails";
-import { answer, type AssistantReply, type Vehicle } from "@/lib/support/assistant";
+import { answer, containsVin, type AssistantReply, type Vehicle } from "@/lib/support/assistant";
+import { PART_TYPE_PAGES } from "@/lib/part-type-content";
+import { MAKES } from "@/lib/makes";
 import { isDatabaseConfigured } from "@/lib/server/db";
 import { rateLimit } from "@/lib/server/rate-limit";
 import { requestMeta } from "@/lib/server/request";
@@ -56,6 +58,12 @@ function cleanVehicle(value: unknown): Vehicle {
     const s = clean(v[key], 40);
     if (s && /^[\w .\-/]+$/.test(s)) out[key] = s;
   }
+  // Only values the assistant itself could have produced are kept.
+  if (out.year && !/^(19[5-9]\d|20[0-3]\d)$/.test(out.year)) delete out.year;
+  if (out.make && !MAKES.some((m) => m.name === out.make)) {
+    delete out.make;
+    delete out.model;
+  }
   return out;
 }
 
@@ -75,6 +83,8 @@ export async function POST(request: Request) {
   const message = clean(body.message, 500);
   if (message.length < 2) return NextResponse.json({ error: "Please type a question." }, { status: 400 });
   const vehicle = cleanVehicle(body.vehicle);
+  const contextPart = clean((body.context as Record<string, unknown> | undefined)?.part, 60);
+  const part = PART_TYPE_PAGES.some((p) => p.partType === contextPart) ? contextPart : undefined;
 
   const { ip } = await requestMeta();
   if (!(await allowed(ip))) {
@@ -82,11 +92,11 @@ export async function POST(request: Request) {
   }
 
   const started = Date.now();
-  const cacheKey = JSON.stringify([message.toLowerCase(), vehicle]);
+  const cacheKey = JSON.stringify([message.toLowerCase(), vehicle, part ?? ""]);
   const cached = CACHE.get(cacheKey);
   if (cached && Date.now() - cached.at < CACHE_MS) return NextResponse.json(cached.reply);
 
-  const reply = answer(message, vehicle);
+  const reply = answer(message, vehicle, { part });
   const { grounding, ...publicPart } = reply;
   let out: PublicReply = { ...publicPart, rephrased: false };
   let llmOutcome = "off";
@@ -116,8 +126,8 @@ export async function POST(request: Request) {
   }
 
   console.info(JSON.stringify({ evt: "assistant", intent: reply.intent, escalate: reply.escalate, llm: llmOutcome, ms: Date.now() - started }));
-  // Never keep a message that contained a card number, even in memory.
-  if (reply.intent !== "card-number") {
+  // Never keep a message that contained a card number or a VIN, even in memory.
+  if (reply.intent !== "card-number" && !containsVin(message)) {
     if (CACHE.size >= CACHE_MAX) CACHE.delete(CACHE.keys().next().value as string);
     CACHE.set(cacheKey, { at: Date.now(), reply: out });
   }
