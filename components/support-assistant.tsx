@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import BrandMonogram from "@/components/brand-monogram";
 import { usePathname } from "next/navigation";
 import { Send, X } from "lucide-react";
 
@@ -23,15 +23,6 @@ type Turn = { role: "user"; text: string } | { role: "assistant"; reply: Reply }
 
 const PHONE = "1-844-408-3004";
 
-/** Official RockAutoTec logo (owner-supplied, square, white background), shown at its own 1:1 proportions. */
-function BrandLogo({ size }: { size: number }) {
-  return (
-    // A rounded square, not a circle, so no corner of the logo is clipped.
-    <span className="flex shrink-0 items-center justify-center rounded-lg bg-white p-0.5 ring-1 ring-black/5" style={{ width: size, height: size }}>
-      <Image src="/brand/rockautotec-logo-96.png" alt="" width={size} height={size} className="h-full w-full object-contain" />
-    </span>
-  );
-}
 const QUICK = [
   "Will a part fit my vehicle?",
   "How do I get a price?",
@@ -159,7 +150,7 @@ export default function SupportAssistant() {
           aria-haspopup="dialog"
           className="fixed bottom-[calc(6.25rem+env(safe-area-inset-bottom))] left-3 z-40 flex min-h-12 items-center gap-2.5 rounded-full bg-navy-900 py-1.5 pl-2 pr-4 text-[15px] font-bold text-white shadow-[0_10px_30px_rgba(15,23,42,0.35)] ring-2 ring-brand-600 transition-colors hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500 lg:bottom-6 lg:left-6"
         >
-          <BrandLogo size={36} />
+          <BrandMonogram size={36} />
           <span>Need Help Finding a Part?</span>
         </button>
       )}
@@ -172,16 +163,16 @@ export default function SupportAssistant() {
         >
           <header className="flex items-start justify-between gap-3 bg-navy-900 px-4 py-3 text-white border-b-4 border-brand-600">
             <div className="flex min-w-0 gap-3">
-              <BrandLogo size={40} />
+              <BrandMonogram size={40} />
               <div className="min-w-0">
-              <p id="assistant-title" className="text-sm font-bold">RockAutoTec Support</p>
+              <p id="assistant-title" className="text-sm font-bold">Elite Enterprizes Support</p>
               <p className="mt-0.5 text-[11px] leading-snug text-white/80">
                 Automated, rule-based helper. Answers come only from pages on this website, not from a live AI model.
                 A specialist confirms fitment, price and availability.
               </p>
               </div>
             </div>
-            <button type="button" onClick={close} aria-label="Close RockAutoTec Support" className="rounded p-2 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <button type="button" onClick={close} aria-label="Close Elite Enterprizes Support" className="rounded p-2 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
               <X className="h-4 w-4" />
             </button>
           </header>

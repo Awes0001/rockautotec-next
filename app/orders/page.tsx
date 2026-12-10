@@ -7,7 +7,7 @@ import OrderLookup from "@/components/order-lookup";
 
 export const metadata: Metadata = {
   title: "Order Status",
-  description: "Check the status of a RockAutoTec order using your order number and email address.",
+  description: "Check the status of an Elite Enterprizes order using your order number and email address.",
   robots: { index: false, follow: true },
 };
 

@@ -120,7 +120,7 @@ export async function POST(request: Request) {
         {
           role: "system",
           content:
-            "You are RockAutoTec's website assistant. Rewrite ANSWER as a friendly reply to QUESTION in at most 3 short sentences, using only facts stated in PASSAGE. Never add prices, stock, delivery dates or times, part numbers, brand claims or promises that a part will fit. If PASSAGE does not answer QUESTION, reply exactly NO_ANSWER.",
+            "You are Elite Enterprizes' website assistant. Rewrite ANSWER as a friendly reply to QUESTION in at most 3 short sentences, using only facts stated in PASSAGE. Never add prices, stock, delivery dates or times, part numbers, brand claims or promises that a part will fit. If PASSAGE does not answer QUESTION, reply exactly NO_ANSWER.",
         },
         { role: "user", content: `QUESTION: ${message}\n\nANSWER: ${reply.text}\n\nPASSAGE: ${grounding}` },
       ],

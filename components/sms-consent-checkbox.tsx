@@ -21,7 +21,7 @@ export default function SmsConsentCheckbox({ id = "sms-consent" }: { id?: string
         />
         <span>
           <span className="font-semibold text-zinc-800">Optional: </span>
-          By checking this box, you agree to receive text messages from Rock Auto Tec (RockAutoTec LLC) related
+          By checking this box, you agree to receive text messages from Elite Enterprizes (RockAutoTec LLC) related
           to customer care, order updates, delivery notifications, and conversational support. Message frequency
           may vary. Message and data rates may apply. Reply STOP to opt out at any time. Reply HELP for help or
           visit www.rockautotec.com. Consent is not a condition of purchase. View our{" "}

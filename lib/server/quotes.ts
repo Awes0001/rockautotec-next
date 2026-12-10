@@ -251,7 +251,7 @@ export async function issueQuoteLink(
       from quotes q join customers c on c.id = q.customer_id where q.id = ${id}`;
     const sent = await sendEmail({
       to: [c.email],
-      subject: `Your RockAutoTec quotation ${result.quoteNumber}`,
+      subject: `Your Elite Enterprizes quotation ${result.quoteNumber}`,
       text: [
         `Hi ${c.first_name},`,
         "",
@@ -563,7 +563,7 @@ async function notifyOrderSubmitted(number: string): Promise<void> {
         `We received your order request ${number} for ${o.quantity} × ${o.part_name} (quoted total ${formatCents(o.total_cents)}).`,
         "Status: Order Request Submitted — Payment Pending.",
         "",
-        "This is not an order confirmation yet. A RockAutoTec team member will review fitment, availability and shipping, then contact you to arrange payment. Your order is confirmed only after payment has been verified.",
+        "This is not an order confirmation yet. A Elite Enterprizes team member will review fitment, availability and shipping, then contact you to arrange payment. Your order is confirmed only after payment has been verified.",
         "We will never ask for your card number by email or text.",
         "",
         `Check status any time: ${lookup}`,

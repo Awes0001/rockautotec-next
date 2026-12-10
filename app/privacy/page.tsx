@@ -7,7 +7,7 @@ import { BUSINESS } from "@/lib/business";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Privacy Policy",
-    description: "How RockAutoTec LLC collects, uses, protects and shares personal information, including phone numbers, SMS consent, analytics data and your privacy choices.",
+    description: "How Elite Enterprizes collects, uses, protects and shares personal information, including phone numbers, SMS consent, analytics data and your privacy choices.",
     path: "/privacy",
   }),
 };
@@ -38,14 +38,14 @@ export default function PrivacyPage() {
     <PolicyPage
       path="/privacy"
       title="Privacy Policy"
-      intro="How RockAutoTec LLC collects, uses, protects and shares your information — including your phone number and SMS consent."
+      intro="How Elite Enterprizes (RockAutoTec LLC) collects, uses, protects and shares your information — including your phone number and SMS consent."
       sections={SECTIONS}
       updated={PRIVACY_POLICY_UPDATED}
     >
       <h2 id="scope">Scope</h2>
       <p>
-        This Privacy Policy explains how {BUSINESS.legalName}, doing business as Rock Auto Tec (&ldquo;RockAutoTec,&rdquo;
-        &ldquo;Rock Auto Tec,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;),
+        This Privacy Policy explains how {BUSINESS.legalName}, doing business as Elite Enterprizes (formerly RockAutoTec) (&ldquo;Elite Enterprizes,&rdquo;
+        &ldquo;we,&rdquo; &ldquo;us&rdquo;),
         handles personal information collected through rockautotec.com, by phone, by email, by text message, and
         when we prepare quotations and process order requests. It applies to customers and prospective customers in
         the United States.
@@ -92,14 +92,14 @@ export default function PrivacyPage() {
       <h2 id="sms">Phone numbers &amp; SMS consent</h2>
       <p>
         <strong>
-          Rock Auto Tec (RockAutoTec LLC) does not share mobile information. No mobile information will be shared
+          Elite Enterprizes (RockAutoTec LLC) does not share mobile information. No mobile information will be shared
           with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.
           SMS consent is not shared with third parties.
         </strong>
       </p>
       <p>
         We collect SMS consent only when you give it: by ticking the separate, optional SMS checkbox on one of our
-        online forms, or by agreeing verbally during a phone call with a RockAutoTec representative, who records your
+        online forms, or by agreeing verbally during a phone call with an Elite Enterprizes representative, who records your
         consent, the date and time, and their name. The checkbox is never pre-selected, and consent is not a condition
         of purchase.
       </p>
@@ -112,7 +112,7 @@ export default function PrivacyPage() {
       </p>
       <p>
         You can opt out at any time by replying <strong>STOP</strong> to any message, or by contacting us at{" "}
-        <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> or <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>.
+        <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a>.
         Reply <strong>HELP</strong> for help.
       </p>
       <p>
@@ -139,8 +139,8 @@ export default function PrivacyPage() {
 
       <h2 id="payments">Payment information</h2>
       <p>
-        Payments are collected by authorized RockAutoTec staff through our payment provider. Card data is entered
-        into and processed by the payment provider&apos;s systems; RockAutoTec does not store card numbers, CVV codes or
+        Payments are collected by authorized Elite Enterprizes staff through our payment provider. Card data is entered
+        into and processed by the payment provider&apos;s systems; Elite Enterprizes does not store card numbers, CVV codes or
         expiry dates. We keep only the information needed to reconcile your payment, such as the amount, date and the
         provider&apos;s transaction reference. Card data is protected by the payment provider that processes it, under the
         security requirements that apply to card processing, including the Payment Card Industry Data Security Standard
@@ -196,8 +196,8 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        To make a request, email <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> or call{" "}
-        <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a>. We will verify your identity before acting on a request.
+        To make a request, call <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> or send a request through our{" "}
+        <Link href="/contact#message">contact form</Link>. We will verify your identity before acting on a request.
       </p>
 
       <h2 id="children">Children</h2>
@@ -209,8 +209,8 @@ export default function PrivacyPage() {
         affect SMS consent will not be applied to consent you gave earlier without notice.
       </p>
       <p>
-        {BUSINESS.legalName} · <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> ·{" "}
-        <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+        {BUSINESS.name} ({BUSINESS.legalName}) · <a href={BUSINESS.phoneTel}>{BUSINESS.phoneDisplay}</a> ·{" "}
+        <Link href="/contact#message">contact form</Link>
       </p>
     </PolicyPage>
   );

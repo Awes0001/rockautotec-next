@@ -4,7 +4,7 @@ import { FileText, Lock, Package } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Sign In",
-  description: "Check an order or request a quote — RockAutoTec customers don't need an account.",
+  description: "Check an order or request a quote — Elite Enterprizes customers don't need an account.",
   robots: { index: false },
 };
 
@@ -15,7 +15,7 @@ export default function LoginPage() {
         <p className="eyebrow">Customer access</p>
         <h1 className="h-display mt-2 text-4xl sm:text-5xl">No account needed</h1>
         <p className="mt-4 text-zinc-600">
-          RockAutoTec quotes every order individually, so customers don&apos;t need to create an account. Use your
+          Elite Enterprizes quotes every order individually, so customers don&apos;t need to create an account. Use your
           order number and email to check an order, or send us a quote request.
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -31,7 +31,7 @@ export default function LoginPage() {
           </Link>
         </div>
         <p className="mt-8 flex items-center gap-2 text-sm text-zinc-500">
-          <Lock className="h-4 w-4" /> RockAutoTec staff:{" "}
+          <Lock className="h-4 w-4" /> Elite Enterprizes staff:{" "}
           {/* Plain link on purpose: a full page load keeps Google tags and Clarity off the staff dashboard
               (they are only skipped when /admin is loaded directly, not after client-side navigation). */}
           <a href="/admin/login" className="font-semibold text-brand-700 underline">sign in to the dashboard</a>

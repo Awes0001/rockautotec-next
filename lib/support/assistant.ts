@@ -298,15 +298,15 @@ export function answer(message: string, known: Vehicle = {}, context: { part?: s
     case "location": {
       const d = doc("company");
       return { ...base, intent, escalate: false, sources: [{ title: d.title, url: d.url }, { title: "Shipping", url: "/shipping" }], actions: [quote, CALL], grounding: d.text,
-        text: "We work by phone, email and online quote requests, and we do not run a retail store or a pickup counter. Parts usually ship directly from the supplier to you." };
+        text: "We work by phone and online quote requests, and we do not run a retail store or a pickup counter. Parts usually ship directly from the supplier to you." };
     }
     case "diagnosis":
       return { ...base, intent, escalate: true, actions: [CALL, quote],
         text: "I can't diagnose a warning light or fault here. If a repair shop or scan tool has given you a trouble code or a diagnosis, send it with your vehicle details and the part, and a specialist will help you find the right part." };
     case "service": {
       const d = doc("warranty");
-      return { ...base, intent, escalate: false, sources: [{ title: "About RockAutoTec", url: "/about" }, { title: d.title, url: d.url }], actions: [quote, CALL], grounding: d.text,
-        text: "RockAutoTec sources and supplies parts; this chat can't book installation. A qualified repair facility of your choice can fit them, and using one does not void a manufacturer's warranty." };
+      return { ...base, intent, escalate: false, sources: [{ title: "About Elite Enterprizes", url: "/about" }, { title: d.title, url: d.url }], actions: [quote, CALL], grounding: d.text,
+        text: "Elite Enterprizes sources and supplies parts; this chat can't book installation. A qualified repair facility of your choice can fit them, and using one does not void a manufacturer's warranty." };
     }
     case "quote-time": {
       const d = doc("contact");
@@ -321,7 +321,7 @@ export function answer(message: string, known: Vehicle = {}, context: { part?: s
     case "supplier": {
       const d = doc("how-quotes-work");
       return { ...base, intent, escalate: false, sources: [{ title: d.title, url: d.url }], actions: [quote, CALL], grounding: d.text,
-        text: "RockAutoTec is an independent sourcing company. We source parts from a network of suppliers and distributors, and parts usually ship directly from the supplier to you. We don't name suppliers here; the brand and part for your vehicle are shown in your quotation." };
+        text: "Elite Enterprizes is an independent sourcing company. We source parts from a network of suppliers and distributors, and parts usually ship directly from the supplier to you. We don't name suppliers here; the brand and part for your vehicle are shown in your quotation." };
     }
     case "vin":
       return { ...base, intent, escalate: true, actions: [quote, CALL],
@@ -336,8 +336,8 @@ export function answer(message: string, known: Vehicle = {}, context: { part?: s
       return { ...base, intent, escalate: false, actions: [quote, CALL],
         text: "Hi! I can answer questions about ordering, fitment checks, shipping, returns and warranty, and point you to our parts guides. For a specific part, tell me the part and your vehicle's year, make and model." };
     case "human":
-      return { ...base, intent, escalate: true, actions: [CALL, { label: "Email us", href: `mailto:${CONTACT.email}` }, quote],
-        text: `A parts specialist can help. Call ${CONTACT.phone} or email ${CONTACT.email}, or send a quote request and we'll get back to you.` };
+      return { ...base, intent, escalate: true, actions: [CALL, { label: "Send a message", href: "/contact#message" }, quote],
+        text: `A parts specialist can help. Call ${CONTACT.phone}, send us a message, or send a quote request and we'll get back to you.` };
     case "order-status": {
       const d = doc("order-status");
       return { ...base, intent, escalate: true, sources: [{ title: d.title, url: d.url }], actions: [{ label: "Check order status", href: "/orders" }, CALL], grounding: d.text,

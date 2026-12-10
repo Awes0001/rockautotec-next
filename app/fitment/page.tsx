@@ -10,7 +10,7 @@ import { quoteHref } from "@/lib/quote";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Fitment Help & Fitment Guarantee",
-    description: "How RockAutoTec confirms part fitment using your VIN and vehicle details, where to find your VIN, and the terms of our Fitment Guarantee.",
+    description: "How Elite Enterprizes confirms part fitment using your VIN and vehicle details, where to find your VIN, and the terms of our Fitment Guarantee.",
     path: "/fitment",
   }),
 };
@@ -34,7 +34,7 @@ export default function FitmentPage() {
       <h2 id="how">How we confirm fitment</h2>
       <p>
         Many parts vary within the same model year by trim, engine, drivetrain, production date or factory options.
-        Before quoting, a RockAutoTec specialist checks the part against the vehicle details you give us — ideally
+        Before quoting, an Elite Enterprizes specialist checks the part against the vehicle details you give us — ideally
         your 17-character VIN. The vehicle (and VIN, if provided) we quoted for is shown on your quotation so you can
         check it before accepting. If we need your VIN to confirm fitment, the quotation asks for it and can&apos;t be
         accepted without it.

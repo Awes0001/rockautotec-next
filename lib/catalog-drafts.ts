@@ -34,12 +34,12 @@ export function draftFor(input: DraftInput): CatalogDraft {
   const one = singular(partType).toLowerCase();
   const many = partType.toLowerCase();
   const title = `${brand} ${partType} | Sourced by VIN`.slice(0, 60);
-  let metaDescription = `Request ${brand} ${many} through RockAutoTec. A specialist checks the right ${brand} ${one} for your vehicle's VIN and confirms price and availability in a quote.`;
+  let metaDescription = `Request ${brand} ${many} through Elite Enterprizes. A specialist checks the right ${brand} ${one} for your vehicle's VIN and confirms price and availability in a quote.`;
   if (metaDescription.length > 160) metaDescription = `Request ${brand} ${many} by VIN. A specialist confirms the right ${brand} ${one}, price and availability in your quote.`;
   const description = [
-    `${brand} ${many} are one of the ${category.toLowerCase()} part lines RockAutoTec sources on request. Send the year, make, model, trim and engine, or the 17-character VIN, and a specialist identifies the ${brand} ${one} listed for that exact vehicle.`,
+    `${brand} ${many} are one of the ${category.toLowerCase()} part lines Elite Enterprizes sources on request. Send the year, make, model, trim and engine, or the 17-character VIN, and a specialist identifies the ${brand} ${one} listed for that exact vehicle.`,
     `Price and availability are confirmed in an itemized quotation before you pay anything. If ${brand} lists more than one version for your vehicle, the quotation explains the difference so you can choose.`,
-    `${brand} is a trademark of ${manufacturer}. RockAutoTec is an independent sourcing company and is not affiliated with the manufacturer.`,
+    `${brand} is a trademark of ${manufacturer}. Elite Enterprizes is an independent sourcing company and is not affiliated with the manufacturer.`,
   ];
   const faqs = [
     { q: `How do I get the right ${brand} ${one} for my vehicle?`, a: `Send your VIN with the quote request. A specialist matches the ${brand} ${one} listed for your exact vehicle before quoting.` },

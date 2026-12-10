@@ -37,7 +37,7 @@ function partTypeDestination(product: Product, vehicle: { year?: string; make?: 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = findProduct((await params).id);
   if (!product) return { title: "Part not found", robots: { index: false } };
-  const description = `Request a quote for the ${product.name}. ${product.partType} from ${product.brand}, sourced by RockAutoTec with fitment confirmed for your vehicle before purchase.`;
+  const description = `Request a quote for the ${product.name}. ${product.partType} from ${product.brand}, sourced by Elite Enterprizes with fitment confirmed for your vehicle before purchase.`;
   return {
     title: `${product.name} — ${product.partType}`,
     description,
@@ -119,7 +119,7 @@ export default async function PartPage({ params, searchParams }: Props) {
             <div><dt className="text-zinc-500">Category</dt><dd className="font-semibold text-zinc-900">{product.category}</dd></div>
             <div><dt className="text-zinc-500">Condition</dt><dd className="font-semibold text-zinc-900">{product.condition}</dd></div>
             <div className="col-span-2 sm:col-span-3"><dt className="text-zinc-500">Manufacturer</dt><dd className="font-semibold text-zinc-900">{product.manufacturer}</dd></div>
-            <div className="col-span-2 sm:col-span-3"><dt className="text-zinc-500">RockAutoTec listing ref.</dt><dd className="font-mono text-zinc-900">{product.sku}</dd></div>
+            <div className="col-span-2 sm:col-span-3"><dt className="text-zinc-500">Elite Enterprizes listing ref.</dt><dd className="font-mono text-zinc-900">{product.sku}</dd></div>
           </dl>
 
           <div className="panel mt-6 border-t-4 !border-t-brand-600 p-5">
@@ -150,7 +150,7 @@ export default async function PartPage({ params, searchParams }: Props) {
             <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-brand-600" /> <span>Covered by our <Link href="/returns" className="font-semibold text-brand-700 underline">Returns</Link> and <Link href="/warranty" className="font-semibold text-brand-700 underline">Warranty</Link> policies.</span></li>
           </ul>
           <p className="mt-6 text-xs text-zinc-500">
-            {product.brand} is a trademark of {product.manufacturer}. RockAutoTec is an independent parts sourcing company
+            {product.brand} is a trademark of {product.manufacturer}. Elite Enterprizes is an independent parts sourcing company
             and is not affiliated with or endorsed by the manufacturer. Photos are representative of the part type.
           </p>
         </div>

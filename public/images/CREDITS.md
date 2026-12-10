@@ -8,7 +8,7 @@ or part number.
 
 ## Unsplash (Unsplash License — free commercial use, no attribution required)
 
-- hero-performance-garage.webp — https://unsplash.com/photos/Md96gU7RgGU
+- hero-performance-garage.webp — https://unsplash.com/photos/Md96gU7RgGU (also used, cropped with the Elite Enterprizes wordmark added, as og-elite-enterprizes.jpg)
 - brakes-red-caliper.webp — https://unsplash.com/photos/N8_-S1Ta7Gs
 - engine-bay-red.webp — https://unsplash.com/photos/nBUggeT6qqg
 - engine-v8-air-cleaner.webp — https://unsplash.com/photos/EWfwYi-qcNw

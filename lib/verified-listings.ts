@@ -3,7 +3,7 @@
  * to visitors only when its "Brand > Part type" key is in this set.
  *
  * The catalog generates every part type for every brand, and many of those combinations are not
- * products the brand makes or RockAutoTec sources. Until the owner provides supplier-confirmed data,
+ * products the brand makes or Elite Enterprizes sources. Until the owner provides supplier-confirmed data,
  * this set is EMPTY: no brand listings are shown anywhere, unverified /part/[id] URLs redirect
  * (temporarily) to the part type, and part types are offered without brand names.
  *

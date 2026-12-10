@@ -5,7 +5,7 @@
  * - General, checkable automotive knowledge. Legal and regulatory statements cite their official
  *   source in `sources` (FTC, eCFR) and are worded as general information, not legal advice.
  * - No prices, stock, delivery times, guarantees, part numbers, mileage intervals, ratings or
- *   product rankings. RockAutoTec is described only as it works: a sourcing service that confirms
+ *   product rankings. Elite Enterprizes is described only as it works: a sourcing service that confirms
  *   fitment, price and availability in an individual quote.
  * - Every sentence is written for its own guide; nothing is copied from category or part-type pages.
  * - `reviewStatus` is internal. Never claim on the page that a mechanic has reviewed a guide until
@@ -24,7 +24,7 @@ export interface GuideSection {
 export interface Guide {
   /** Permanent URL segment: /guides/<slug>. */
   slug: string;
-  /** <title> (the site template appends "| RockAutoTec"); at most 47 characters. */
+  /** <title> (the site template appends "| Elite Enterprizes"); at most 47 characters. */
   title: string;
   /** Meta description, 120–160 characters. */
   description: string;
@@ -314,7 +314,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "car-wont-start-battery-alternator-starter",
-    title: "Won't Start? Battery, Alternator or Starter",
+    title: "No Start: Battery, Alternator or Starter",
     description:
       "How to tell if a no-start is the battery, alternator or starter: what clicking, slow cranking and warning lights mean, and checks to do before buying parts.",
     h1: "Car won't start: battery, alternator or starter?",
@@ -548,7 +548,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "fuel-pump-failure-symptoms",
-    title: "Fuel Pump Symptoms: Pump, Relay or Module?",
+    title: "Fuel Pump Failure Symptoms and Causes",
     description:
       "Symptoms of a failing fuel pump, how to rule out the relay, fuse and pump control module first, and what to know before ordering a pump or full module.",
     h1: "Fuel pump symptoms: is it the pump, relay or module?",
@@ -603,7 +603,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "engine-code-from-vin",
-    title: "How to Find Your Engine Code From the VIN",
+    title: "Find Your Engine Code From the VIN",
     description:
       "Where the engine code sits in a US VIN, how to decode it with NHTSA's free decoder, and where to find the engine code when the VIN doesn't show it.",
     h1: "How to find your engine code from the VIN",
@@ -663,7 +663,7 @@ export const GUIDES: Guide[] = [
     reviewStatus: "pending-mechanic-review",
   },  {
     slug: "cv-axle-clicking-noise",
-    title: "CV Axle Clicking: Signs and What to Replace",
+    title: "CV Axle Clicking Noise: What to Replace",
     description:
       "What a clicking CV joint sounds like, how a torn boot leads to failure, how to check the axle, and whether to replace the boot, the joint or the whole CV axle.",
     h1: "CV axle clicking: signs, checks and what to replace",
@@ -916,7 +916,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "classic-car-parts-nos-reproduction",
-    title: "Classic Car Parts: NOS, Reproduction or Used",
+    title: "Classic Car Parts: NOS vs Reproduction",
     description:
       "What NOS, reproduction, rebuilt and used classic car parts are, the trade-offs of each, and what details help when sourcing parts for a restoration or repair.",
     h1: "Classic car parts: NOS, reproduction, rebuilt or used?",
@@ -974,7 +974,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "catalytic-converter-replacement",
-    title: "Catalytic Converter Replacement Explained",
+    title: "Catalytic Converter Replacement Guide",
     description:
       "How to tell if a catalytic converter has really failed, OEM vs aftermarket options, federal and California rules, and what details a replacement quote needs.",
     h1: "Catalytic converter replacement: what to know first",
@@ -1044,7 +1044,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "timing-belt-chain-kit",
-    title: "Timing Belt and Chain Kits: What's Included",
+    title: "Timing Belt & Chain Kits: What's Inside",
     description:
       "What comes in a timing belt kit or timing chain kit, why tensioners, guides and water pumps are often replaced together, and how to match the kit to the engine.",
     h1: "Timing belt and chain kits: what's in the box and why",
@@ -1146,7 +1146,7 @@ export const GUIDES: Guide[] = [
         heading: "Sending a request that is easy to match",
         paragraphs: [
           "Group requests by unit, not by part. A line that reads unit number, VIN, part, position and quantity can be checked quickly and leaves a clear record for the maintenance file. Include your purchase order or work order reference so invoices can be matched to the repair later.",
-          "When the old part is already off the vehicle, photos of it and any numbers stamped on it help resolve versions the VIN alone can't separate. RockAutoTec checks each line against the VIN and returns an itemized quote listing fitment, price and availability for every part before anything is ordered.",
+          "When the old part is already off the vehicle, photos of it and any numbers stamped on it help resolve versions the VIN alone can't separate. Elite Enterprizes checks each line against the VIN and returns an itemized quote listing fitment, price and availability for every part before anything is ordered.",
         ],
       },
       {
@@ -1240,7 +1240,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "squealing-serpentine-belt-tensioner",
-    title: "Squealing Alternator Belt: Belt or Tensioner?",
+    title: "Squealing Belt: Belt or Tensioner?",
     description:
       "How to tell whether a squealing or chirping alternator belt needs a new belt, tensioner, idler or alternator pulley, and what to check before ordering parts.",
     h1: "Squealing alternator belt: belt, tensioner or pulley?",
@@ -1343,7 +1343,7 @@ export const GUIDES: Guide[] = [
         heading: "When the maker no longer supplies the part",
         paragraphs: [
           "Dealer systems mark discontinued parts as no longer available. The usual routes from there are an aftermarket part listed against the original number, a remanufactured unit built from a returned core, unused old stock, or a tested used part. Which route is sensible depends on whether the part affects safety and how hard it is to verify.",
-          "RockAutoTec checks the number you send against the VIN and returns a quote that states the fitment, price and availability of each option it finds before anything is ordered.",
+          "Elite Enterprizes checks the number you send against the VIN and returns a quote that states the fitment, price and availability of each option it finds before anything is ordered.",
         ],
       },
     ],

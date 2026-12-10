@@ -175,7 +175,8 @@ test("SMS double opt-in: only an unambiguous YES confirms", () => {
   assert.match(SMS_CONFIRMATION_REQUEST, /Reply YES/);
   assert.match(SMS_CONFIRMATION_REQUEST, /STOP/);
   assert.match(SMS_CONFIRMATION_REQUEST, /HELP/);
-  assert.match(SMS_CONFIRMATION_REQUEST, /RockAutoTec LLC/);
+  // Messages identify the sender by the public brand (see docs/rebrand-elite-enterprizes.md for the TCR update).
+  assert.match(SMS_CONFIRMATION_REQUEST, /^Elite Enterprizes:/);
   assert.equal(smsStatusLabel("pending_confirmation").tone, "amber");
   assert.match(smsStatusLabel("pending_confirmation").label, /do not text/);
   assert.equal(smsStatusLabel("opted_in").label, "Opted in");

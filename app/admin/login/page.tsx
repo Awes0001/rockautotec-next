@@ -19,7 +19,7 @@ export default async function AdminLoginPage() {
       <div className="card w-full max-w-sm p-7">
         <Logo />
         <h1 className="mt-6 font-display text-2xl font-bold uppercase text-zinc-900">Staff sign in</h1>
-        <p className="mb-5 mt-1 text-sm text-zinc-600">Authorized RockAutoTec staff only. Activity is logged.</p>
+        <p className="mb-5 mt-1 text-sm text-zinc-600">Authorized Elite Enterprizes staff only. Activity is logged.</p>
         {configured ? (
           <LoginForm />
         ) : (

@@ -56,7 +56,7 @@ export default async function GuidePage({ params }: Props) {
         path={path}
       >
         <p className="mt-4 text-xs text-zinc-500">
-          By the RockAutoTec parts team · Published <time dateTime={guide.published}>{formatGuideDate(guide.published)}</time>
+          By the Elite Enterprizes parts team · Published <time dateTime={guide.published}>{formatGuideDate(guide.published)}</time>
           {guide.updated !== guide.published && (
             <> · Updated <time dateTime={guide.updated}>{formatGuideDate(guide.updated)}</time></>
           )}

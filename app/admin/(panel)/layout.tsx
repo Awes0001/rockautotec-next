@@ -10,7 +10,7 @@ import { can, ROLE_LABELS, type Permission } from "@/lib/roles";
 import { logoutAction } from "@/app/admin/actions";
 
 export const metadata: Metadata = {
-  title: { default: "Dashboard", template: "%s · RockAutoTec Admin" },
+  title: { default: "Dashboard", template: "%s · Elite Enterprizes Admin" },
   robots: { index: false, follow: false },
 };
 
@@ -37,7 +37,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <aside className="bg-ink text-zinc-300 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
         <div className="flex items-center justify-between px-5 py-4 lg:block">
           <Link href="/admin" className="font-display text-xl font-extrabold uppercase text-white">
-            Rock<span className="text-brand-500">AutoTec</span> <span className="text-xs text-zinc-500">Admin</span>
+            Elite <span className="text-brand-500">Enterprizes</span> <span className="text-xs text-zinc-500">Admin</span>
           </Link>
         </div>
         <nav aria-label="Admin" className="flex gap-1 overflow-x-auto px-3 pb-3 lg:block lg:space-y-0.5 lg:overflow-visible">

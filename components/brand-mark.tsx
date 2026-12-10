@@ -1,7 +1,7 @@
 /**
  * Neutral brand badge: the brand NAME set in our own typography. Deliberately not an imitation
  * of the manufacturer's logo — official logos are used only with the brand owner's permission
- * (see docs/owner-confirmations.md). Brand names identify the parts we can source; RockAutoTec is
+ * (see docs/owner-confirmations.md). Brand names identify the parts we can source; Elite Enterprizes is
  * not affiliated with or endorsed by these manufacturers.
  */
 export default function BrandMark({ name, size = "sm", className = "" }: { name: string; size?: "sm" | "md" | "lg"; className?: string }) {

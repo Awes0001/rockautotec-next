@@ -2,7 +2,7 @@ import { partTypeImage } from "./part-images";
 import { isVerifiedBrandPartType } from "./verified-listings";
 /**
  * lib/catalog.ts
- * Single source of truth for the RockAutoTec parts catalog.
+ * Single source of truth for the Elite Enterprizes parts catalog.
  * Sourcing listings are generated deterministically from part-type templates
  * × brands we source. They describe what can be sourced; price, availability
  * and vehicle fitment are confirmed per customer in an individual quotation.
@@ -244,7 +244,7 @@ export interface Product {
   name: string;
   brand: Brand;
   manufacturer: string;
-  /** RockAutoTec internal listing reference — not a manufacturer or OEM part number. */
+  /** Elite Enterprizes internal listing reference — not a manufacturer or OEM part number. */
   sku: string;
   category: Category;
   /** Doubles as "Subcategory" — e.g. category "Brakes", partType "Brake Pads". */

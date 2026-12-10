@@ -46,7 +46,7 @@ export async function POST(request: Request) {
 
   if (!isDatabaseConfigured()) {
     return NextResponse.json(
-      { error: "Reviews can't be received right now. Please email support@rockautotec.com." },
+      { error: "Reviews can't be received right now. Please call 1-844-408-3004." },
       { status: 503 }
     );
   }
@@ -70,6 +70,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, verified });
   } catch (err) {
     console.error("Review could not be stored:", err instanceof Error ? err.message : err);
-    return NextResponse.json({ error: "We couldn't save your review. Please try again or email support@rockautotec.com." }, { status: 500 });
+    return NextResponse.json({ error: "We couldn't save your review. Please try again or call 1-844-408-3004." }, { status: 500 });
   }
 }

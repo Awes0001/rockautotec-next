@@ -2,17 +2,17 @@
 // text changes, bump SMS_CONSENT_VERSION so each stored consent record shows
 // exactly which wording the customer agreed to.
 
-export const SMS_CONSENT_VERSION = "2026-12-07";
+export const SMS_CONSENT_VERSION = "2026-12-10";
 
 export const SMS_CONSENT_TEXT =
-  "By checking this box, you agree to receive text messages from Rock Auto Tec (RockAutoTec LLC) related to " +
+  "By checking this box, you agree to receive text messages from Elite Enterprizes (RockAutoTec LLC) related to " +
   "customer care, order updates, delivery notifications, and conversational support. Message " +
   "frequency may vary. Message and data rates may apply. Reply STOP to opt out at any time. Reply HELP " +
   "for help or visit www.rockautotec.com. " +
   "Consent is not a condition of purchase. View our Privacy Policy and SMS Terms.";
 
 export const VERBAL_CONSENT_SCRIPT =
-  "May RockAutoTec LLC send you text messages about customer care, order updates, delivery " +
+  "May Elite Enterprizes (RockAutoTec LLC) send you text messages about customer care, order updates, delivery " +
   "notifications, and replies to your questions? Message frequency varies and message and data " +
   "rates may apply. You can reply STOP at any time to opt out, or HELP for help. Agreeing is not " +
   "a condition of purchase.";
@@ -24,7 +24,7 @@ export const VERBAL_CONSENT_SCRIPT =
  * verified reply. Nothing else may be texted to a pending number.
  */
 export const SMS_CONFIRMATION_REQUEST =
-  "RockAutoTec LLC: Reply YES to confirm you want texts about customer care, order updates and " +
+  "Elite Enterprizes: Reply YES to confirm you want texts about customer care, order updates and " +
   "delivery notifications. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt " +
   "out, HELP for help.";
 

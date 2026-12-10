@@ -15,7 +15,7 @@ export interface EmailMessage {
 export type { EmailResult };
 
 // An empty EMAIL_FROM (e.g. a blank variable in the hosting dashboard) falls back to the default sender.
-const FROM = process.env.EMAIL_FROM?.trim() || "RockAutoTec <orders@rockautotec.com>";
+const FROM = process.env.EMAIL_FROM?.trim() || "Elite Enterprizes <orders@rockautotec.com>";
 
 /** Where internal notifications go. Each team can be pointed at its own inbox. */
 export const NOTIFY = {
@@ -38,11 +38,10 @@ export function emailLayout(title: string, bodyHtml: string): string {
   return `<!doctype html><html><body style="margin:0;background:#f4f4f5;font-family:Arial,Helvetica,sans-serif;color:#18181b">
 <table width="100%" cellpadding="0" cellspacing="0" style="padding:24px 12px"><tr><td align="center">
 <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #e4e4e7;border-radius:8px;overflow:hidden">
-<tr><td style="background:#111111;padding:18px 24px;color:#ffffff;font-size:20px;font-weight:bold">Rock<span style="color:#e10600">AutoTec</span></td></tr>
+<tr><td style="background:#111111;padding:18px 24px;color:#ffffff;font-size:20px;font-weight:bold;letter-spacing:1px">ELITE <span style="color:#e10600">ENTERPRIZES</span></td></tr>
 <tr><td style="padding:24px"><h1 style="margin:0 0 16px;font-size:20px">${escapeHtml(title)}</h1>${bodyHtml}</td></tr>
 <tr><td style="padding:16px 24px;border-top:1px solid #e4e4e7;font-size:12px;color:#71717a">
-${escapeHtml(BUSINESS.legalName)} · <a href="${BUSINESS.phoneTel}" style="color:#e10600">${BUSINESS.phoneDisplay}</a> ·
-<a href="mailto:${BUSINESS.email}" style="color:#e10600">${BUSINESS.email}</a></td></tr>
+${escapeHtml(BUSINESS.identityLine)} · <a href="${BUSINESS.phoneTel}" style="color:#e10600">${BUSINESS.phoneDisplay}</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
 

@@ -18,7 +18,7 @@ export default function QuoteFlowRedirect({
     <div className="min-h-screen bg-white flex flex-col items-center justify-center px-4 text-center">
       <h1 className="text-2xl sm:text-3xl font-bold text-zinc-900 mb-3">{heading}</h1>
       <p className="text-zinc-600 text-sm sm:text-base max-w-md mb-8 leading-relaxed">
-        RockAutoTec confirms pricing and part availability by phone or quote request.
+        Elite Enterprizes confirms pricing and part availability by phone or quote request.
         We do not collect card details or place orders online. Call us or send a quote
         request and a specialist will follow up.
       </p>

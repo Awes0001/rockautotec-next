@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mail, Phone, ShieldCheck, ExternalLink } from "lucide-react";
+import { Phone, ShieldCheck, ExternalLink } from "lucide-react";
 import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog-meta";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
@@ -15,7 +15,7 @@ const HELP_LINKS: [string, string][] = [
   ["Parts Guides", "/guides"],
   ["Fleet & Commercial", "/fleet"],
   ["Contact Us", "/contact"],
-  ["About RockAutoTec", "/about"],
+  ["About Elite Enterprizes", "/about"],
   ["Customer Reviews", "/reviews"],
 ];
 
@@ -42,7 +42,7 @@ export default function Footer() {
         <div className="lg:col-span-4">
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed">
-            {BUSINESS.legalName} sources OEM and aftermarket auto parts for mechanics, repair shops, fleets and
+            {BUSINESS.name} sources OEM and aftermarket auto parts for mechanics, repair shops, fleets and
             vehicle owners across the United States. Every order is quoted individually after fitment is checked.
           </p>
           <ul className="mt-5 space-y-2 text-sm">
@@ -51,15 +51,10 @@ export default function Footer() {
                 <Phone className="h-4 w-4" /> Call support · {BUSINESS.phoneDisplay}
               </a>
             </li>
-            <li>
-              <a href={`mailto:${BUSINESS.email}`} className="flex items-center gap-2 hover:text-zinc-900">
-                <Mail className="h-4 w-4 text-brand-600" /> {BUSINESS.email}
-              </a>
-            </li>
             {BUSINESS.socialProfiles.map((p) => (
               <li key={p.url}>
                 <a href={p.url} target="_blank" rel="noopener noreferrer me" className="flex items-center gap-2 hover:text-zinc-900">
-                  <ExternalLink className="h-4 w-4 text-brand-600" /> RockAutoTec on {p.name}
+                  <ExternalLink className="h-4 w-4 text-brand-600" /> Follow us on {p.name}
                 </a>
               </li>
             ))}
@@ -97,11 +92,10 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-zinc-200 bg-surface">
-        <div className="container-site flex flex-col gap-3 py-5 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+        {/* Extra bottom space so the floating help and call buttons never cover this line. */}
+        <div className="container-site flex flex-col gap-3 pt-5 pb-24 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {BUSINESS.legalName}. All rights reserved. Registered office (registered
-            agent): {BUSINESS.registeredOffice.street}, {BUSINESS.registeredOffice.city},{" "}
-            {BUSINESS.registeredOffice.region} {BUSINESS.registeredOffice.postalCode}. Not a store or pickup location.
+            © {new Date().getFullYear()} {BUSINESS.name}. {BUSINESS.identityLine} All rights reserved.
           </p>
           <p className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-brand-600" />

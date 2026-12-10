@@ -93,7 +93,7 @@ function AvailabilityRequestForm() {
       setSuccess(true);
       setMessage(
         result.reference
-          ? `Request ${result.reference} received. A RockAutoTec specialist will contact you shortly with your quote.`
+          ? `Request ${result.reference} received. A Elite Enterprizes specialist will contact you shortly with your quote.`
           : "Your request has been submitted! Our team will contact you shortly."
       );
       form.reset();
