@@ -146,3 +146,12 @@ export async function POST(request: Request) {
     headers: { "Server-Timing": `limit;dur=${limitMs}, answer;dur=${Date.now() - started}, total;dur=${Date.now() - t0}` },
   });
 }
+
+/**
+ * Warm-up: the widget calls this when the chat opens so the first answer is not slowed by a cold
+ * server start. No database, no content; 204 when the assistant is on, 404 when it is off.
+ */
+export async function GET() {
+  if (!readAiFlags(process.env).supportAssistant) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}

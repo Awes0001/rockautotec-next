@@ -50,6 +50,7 @@ export default function SupportAssistant() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [slow, setSlow] = useState(false);
   const [vehicle, setVehicle] = useState<Vehicle>({});
   const [part, setPart] = useState<string | undefined>();
   const listRef = useRef<HTMLDivElement>(null);
@@ -84,6 +85,8 @@ export default function SupportAssistant() {
   useEffect(() => {
     if (!open) return;
     inputRef.current?.focus();
+    // Wake the answer service while the customer reads and types (no data is sent).
+    fetch("/api/assistant", { method: "GET", cache: "no-store" }).catch(() => {});
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setOpen(false);
@@ -109,6 +112,7 @@ export default function SupportAssistant() {
     setBusy(true);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
+    const slowTimer = setTimeout(() => setSlow(true), 4000);
     try {
       const res = await fetch("/api/assistant", {
         method: "POST",
@@ -139,6 +143,8 @@ export default function SupportAssistant() {
       setTurns((t) => [...t, { role: "error", text }]);
     } finally {
       clearTimeout(timer);
+      clearTimeout(slowTimer);
+      setSlow(false);
       setBusy(false);
     }
   }
@@ -240,7 +246,7 @@ export default function SupportAssistant() {
                 </div>
               ),
             )}
-            {busy && <p className="text-xs text-zinc-500">Looking that up…</p>}
+            {busy && <p className="text-xs text-zinc-500">{slow ? "Still looking, this can take a few seconds…" : "Looking that up…"}</p>}
           </div>
           <form
             onSubmit={(e) => {
