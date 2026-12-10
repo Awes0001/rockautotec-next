@@ -7,3 +7,6 @@ next-env.d.ts
 # Local snapshots and backups (kept on disk, never committed)
 .checkpoints/
 *.backup-*
+
+# Generated audit and draft reports (local only)
+reports/

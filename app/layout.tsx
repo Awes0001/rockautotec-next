@@ -14,6 +14,8 @@ import CallTracker from "@/components/call-tracker";
 import EngagementTracker from "@/components/engagement-tracker";
 import AttributionTracker from "@/components/attribution-tracker";
 import { BUSINESS } from "@/lib/business";
+import SupportAssistant from "@/components/support-assistant";
+import { readAiFlags } from "@/lib/ai/config";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const barlow = Barlow_Condensed({
@@ -139,6 +141,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileCallBar />
         <FloatingCall />
+        {/* Off unless AI_SUPPORT_ASSISTANT=on (lib/ai/config.ts); with the flag off nothing is rendered or loaded. */}
+        {readAiFlags(process.env).supportAssistant && <SupportAssistant />}
 
         <script
           type="application/ld+json"
