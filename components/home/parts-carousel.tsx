@@ -38,7 +38,7 @@ export default function PartsCarousel() {
       intervalMs={3400}
       className="bg-white pb-10 pt-2 sm:pb-12"
     >
-      {PARTS.map((p, i) => (
+      {PARTS.map((p) => (
         <Link
           key={`${p.category}-${p.partType}`}
           href={p.href}

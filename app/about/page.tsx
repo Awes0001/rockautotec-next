@@ -68,6 +68,39 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <section className="container-site grid gap-10 py-14 lg:grid-cols-2">
+        <div>
+          <h2 className="h-display text-3xl text-zinc-900">Who we help</h2>
+          <p className="mt-4 text-zinc-700">
+            Independent mechanics and repair shops use us when a part is hard to pin down or a usual source has run
+            out. Fleet managers send several vehicles at once and get one itemized quote. Vehicle owners come to us for
+            a repair they are doing themselves, or for a classic or discontinued part that ordinary online stores no
+            longer list.
+          </p>
+          <p className="mt-4 text-zinc-700">
+            Every request starts the same way: the part you need and the vehicle it is for. A VIN is the most reliable
+            way to confirm fitment, because it shows the engine, trim and production details that a make and model
+            alone can miss.
+          </p>
+        </div>
+        <div>
+          <h2 className="h-display text-3xl text-zinc-900">Company details</h2>
+          <p className="mt-4 text-zinc-700">
+            {BUSINESS.legalName} is a Wyoming limited liability company. We work by phone, email and online quote
+            requests, and we do not run a retail store or a pickup counter.
+          </p>
+          <p className="mt-4 text-zinc-700">
+            Our registered office is {BUSINESS.registeredOffice.street}, {BUSINESS.registeredOffice.city},{" "}
+            {BUSINESS.registeredOffice.region} {BUSINESS.registeredOffice.postalCode}. It is the address of our registered
+            agent, used for legal notices only, and is not a store or pickup location.
+          </p>
+          <p className="mt-4 text-zinc-700">
+            Reach a specialist at <a href={BUSINESS.phoneTel} className="font-semibold text-brand-700 underline">{BUSINESS.phoneDisplay}</a>{" "}
+            or <a href={`mailto:${BUSINESS.email}`} className="font-semibold text-brand-700 underline">{BUSINESS.email}</a>, or see{" "}
+            <Link href="/contact" className="font-semibold text-brand-700 underline">all contact options</Link>.
+          </p>
+        </div>
+      </section>
     </>
   );
 }

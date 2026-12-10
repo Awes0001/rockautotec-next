@@ -32,7 +32,9 @@ export default function LoginPage() {
         </div>
         <p className="mt-8 flex items-center gap-2 text-sm text-zinc-500">
           <Lock className="h-4 w-4" /> RockAutoTec staff:{" "}
-          <Link href="/admin/login" className="font-semibold text-brand-700 underline">sign in to the dashboard</Link>
+          {/* Plain link on purpose: a full page load keeps Google tags and Clarity off the staff dashboard
+              (they are only skipped when /admin is loaded directly, not after client-side navigation). */}
+          <a href="/admin/login" className="font-semibold text-brand-700 underline">sign in to the dashboard</a>
         </p>
       </div>
     </section>
