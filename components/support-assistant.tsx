@@ -151,7 +151,7 @@ export default function SupportAssistant() {
           type="button"
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
-          className="fixed bottom-[calc(6.25rem+env(safe-area-inset-bottom))] left-3 z-40 flex min-h-12 items-center gap-2.5 rounded-full bg-[#5c1190] py-1.5 pl-2 pr-4 text-[15px] font-bold text-white shadow-[0_10px_28px_rgba(92,17,144,0.4)] ring-2 ring-white transition-colors hover:bg-[#4a0d75] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e9d5ff] lg:bottom-6 lg:left-6"
+          className="fixed bottom-[calc(6.25rem+env(safe-area-inset-bottom))] left-3 z-40 flex min-h-12 items-center gap-2.5 rounded-full bg-navy-900 py-1.5 pl-2 pr-4 text-[15px] font-bold text-white shadow-[0_10px_30px_rgba(15,23,42,0.35)] ring-2 ring-brand-600 transition-colors hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500 lg:bottom-6 lg:left-6"
         >
           <BrandLogo size={36} />
           <span>Need Help Finding a Part?</span>
@@ -164,7 +164,7 @@ export default function SupportAssistant() {
           aria-labelledby="assistant-title"
           className="fixed inset-x-2 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-50 flex max-h-[min(70vh,560px)] flex-col overflow-hidden rounded-xl bg-white shadow-[0_18px_50px_rgba(15,23,42,0.3)] ring-1 ring-zinc-200 sm:left-4 sm:right-auto sm:w-[390px] lg:bottom-6 lg:left-6"
         >
-          <header className="flex items-start justify-between gap-3 bg-[#3b0a5e] px-4 py-3 text-white">
+          <header className="flex items-start justify-between gap-3 bg-navy-900 px-4 py-3 text-white border-b-4 border-brand-600">
             <div className="flex min-w-0 gap-3">
               <BrandLogo size={40} />
               <div className="min-w-0">
