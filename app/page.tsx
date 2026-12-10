@@ -26,7 +26,7 @@ export const revalidate = 300;
  */
 export default function HomePage() {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col" data-home-page="">
       <HomeHero />
       <SearchStrip />
       <MakeMarquee />

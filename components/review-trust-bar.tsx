@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ChevronRight, Star } from "lucide-react";
 
 /**
@@ -9,12 +6,14 @@ import { ChevronRight, Star } from "lucide-react";
  * The five stars are decoration only (aria-hidden): no rating, score or review count is shown or
  * implied. Real figures appear only on /reviews, calculated from staff-approved genuine reviews.
  * One line at every width — the text shortens on small phones instead of wrapping.
+ *
+ * Server-rendered on every page but hidden by default; CSS shows it only when the homepage's
+ * [data-home-page] marker is in the document (see globals.css). Deciding this with usePathname in
+ * the root layout made the server HTML and the browser disagree (React hydration error #418).
  */
 export default function ReviewTrustBar() {
-  const pathname = usePathname();
-  if (pathname !== "/") return null;
   return (
-    <div className="border-b border-zinc-200 bg-gradient-to-b from-white to-surface">
+    <div className="review-trust-bar hidden border-b border-zinc-200 bg-gradient-to-b from-white to-surface">
       <Link
         href="/reviews"
         className="group container-site flex h-9 items-center justify-center gap-2 whitespace-nowrap text-[13px] max-[379px]:gap-1.5 max-[379px]:text-[12px] sm:h-10 sm:gap-3 sm:text-sm"
