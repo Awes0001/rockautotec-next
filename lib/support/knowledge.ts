@@ -84,6 +84,20 @@ export const POLICY_DOCS: KnowledgeDoc[] = [
     text: `There are no card forms on our website, and we will never ask for your card number, CVV or expiry date by message or email. Staff verify every payment with our payment provider before an order is confirmed.`,
   },
   {
+    id: "find-vin",
+    kind: "policy",
+    title: "Finding your VIN",
+    url: "/fitment",
+    text: `You can find your VIN on the driver-side dashboard, visible through the bottom of the windshield, on the sticker inside the driver's door jamb, or on your vehicle registration, title or insurance card. A VIN is 17 characters and never contains the letters I, O or Q.`,
+  },
+  {
+    id: "company",
+    kind: "policy",
+    title: "About RockAutoTec",
+    url: "/about",
+    text: `RockAutoTec LLC is a Wyoming limited liability company that sources OEM and aftermarket auto parts for mechanics, repair shops, fleet buyers and vehicle owners across the United States. We work by phone, email and online quote requests, and we do not run a retail store or a pickup counter. Parts usually ship directly from the supplier to you.`,
+  },
+  {
     id: "contact",
     kind: "policy",
     title: "Contact a specialist",
