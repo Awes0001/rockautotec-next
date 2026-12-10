@@ -34,7 +34,13 @@ type PublicReply = Omit<AssistantReply, "grounding"> & { rephrased: boolean };
 async function allowed(ip: string): Promise<boolean> {
   if (isDatabaseConfigured()) {
     try {
-      return await rateLimit(`assistant:${ip}`, 30, 10 * 60);
+      // The database can take seconds to wake (serverless Postgres); a customer should not wait for
+      // it, so after 1.5 s the per-instance limiter below decides instead.
+      const result = await Promise.race([
+        rateLimit(`assistant:${ip}`, 30, 10 * 60),
+        new Promise<"slow">((resolve) => setTimeout(() => resolve("slow"), 1500)),
+      ]);
+      if (result !== "slow") return result;
     } catch {
       // Fall through to the local limiter if the database is unavailable.
     }
