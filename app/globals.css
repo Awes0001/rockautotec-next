@@ -171,3 +171,8 @@ body {
   [aria-roledescription="slide"][aria-hidden="false"] { opacity: 1 !important; transform: none !important; }
   article, li { break-inside: avoid; }
 }
+
+/* Homepage-only review bar above the header (components/review-trust-bar.tsx). */
+body:has([data-home-page]) .review-trust-bar {
+  display: block;
+}
