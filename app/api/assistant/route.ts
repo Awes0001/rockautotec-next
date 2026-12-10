@@ -74,6 +74,7 @@ function cleanVehicle(value: unknown): Vehicle {
 }
 
 export async function POST(request: Request) {
+  const t0 = Date.now();
   if (!readAiFlags(process.env).supportAssistant) return NextResponse.json({ error: "Not found" }, { status: 404 });
   const rejected = rejectUntrustedPost(request);
   if (rejected) return rejected;
@@ -93,7 +94,10 @@ export async function POST(request: Request) {
   const part = PART_TYPE_PAGES.some((p) => p.partType === contextPart) ? contextPart : undefined;
 
   const { ip } = await requestMeta();
-  if (!(await allowed(ip))) {
+  const tLimit = Date.now();
+  const ok = await allowed(ip);
+  const limitMs = Date.now() - tLimit;
+  if (!ok) {
     return NextResponse.json({ error: "Too many questions in a short time. Please call 1-844-408-3004." }, { status: 429 });
   }
 
@@ -131,11 +135,14 @@ export async function POST(request: Request) {
     }
   }
 
-  console.info(JSON.stringify({ evt: "assistant", intent: reply.intent, escalate: reply.escalate, llm: llmOutcome, ms: Date.now() - started }));
+  console.info(JSON.stringify({ evt: "assistant", intent: reply.intent, escalate: reply.escalate, llm: llmOutcome, ms: Date.now() - started, limitMs }));
   // Never keep a message that contained a card number or a VIN, even in memory.
   if (reply.intent !== "card-number" && !containsVin(message)) {
     if (CACHE.size >= CACHE_MAX) CACHE.delete(CACHE.keys().next().value as string);
     CACHE.set(cacheKey, { at: Date.now(), reply: out });
   }
-  return NextResponse.json(out);
+  // Timing only (no content), so slow steps can be seen in the browser's network panel.
+  return NextResponse.json(out, {
+    headers: { "Server-Timing": `limit;dur=${limitMs}, answer;dur=${Date.now() - started}, total;dur=${Date.now() - t0}` },
+  });
 }
