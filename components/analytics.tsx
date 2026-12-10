@@ -2,11 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { GoogleAnalytics } from "@next/third-parties/google";
-import { CLARITY_ID, GA4_ID } from "@/lib/analytics-events";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
+import { CLARITY_ID, GA4_ID, GTM_ID } from "@/lib/analytics-events";
 
 /**
- * Google Analytics, Google Ads and Microsoft Clarity tags for public pages. Not loaded on private
+ * Google Analytics, Google Ads, Google Tag Manager and Microsoft Clarity tags for public pages. Not loaded on private
  * quotation links (their URL contains the customer's secret token) or on the
  * staff dashboard, so neither ever reaches a third party.
  */
@@ -17,6 +17,7 @@ export default function Analytics() {
   const gpc = typeof navigator !== "undefined" && (navigator as { globalPrivacyControl?: unknown }).globalPrivacyControl === true;
   return (
     <>
+      <GoogleTagManager gtmId={GTM_ID} />
       <GoogleAnalytics gaId={GA4_ID} />
       <Script src="https://www.googletagmanager.com/gtag/js?id=AW-18132637023" strategy="afterInteractive" />
       <Script id="google-ads-tag" strategy="afterInteractive">
