@@ -310,6 +310,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
       { label: "Alternators", href: "/category/electrical/alternators" },
       { label: "Starter motors", href: "/category/electrical/starters" },
       { label: "Guide: battery, alternator or starter?", href: "/guides/car-wont-start-battery-alternator-starter" },
+      { label: "Guide: remanufactured vs new alternators and starters", href: "/guides/remanufactured-vs-new-alternator-starter" },
       { label: "Returns of electrical parts", href: "/returns#exclusions" },
     ],
     related: ["Ignition", "Lighting", "Engine"],
@@ -549,6 +550,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
     links: [
       { label: "Wheel bearings: humming that changes with speed", href: "/category/suspension/wheel-bearings" },
       { label: "Brake rotors", href: "/category/brakes/brake-rotors" },
+      { label: "Guide: TPMS light and sensor replacement", href: "/guides/tpms-sensor-replacement" },
     ],
   },
   Performance: {
@@ -682,6 +684,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
     links: [
       { label: "Parts sourcing for repair shops and fleets", href: "/fleet" },
       { label: "Guide: ordering fleet parts by VIN", href: "/guides/fleet-parts-by-vin" },
+      { label: "Guide: OEM vs aftermarket oil and air filters", href: "/guides/oem-vs-aftermarket-oil-air-filters" },
     ],
   },
 };
