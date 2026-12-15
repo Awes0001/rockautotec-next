@@ -1361,6 +1361,203 @@ export const GUIDES: Guide[] = [
     related: ["parts-by-vin", "discontinued-brand-parts"],
     reviewStatus: "pending-mechanic-review",
   },
+  {
+    slug: "oem-vs-aftermarket-oil-air-filters",
+    title: "OEM vs Aftermarket Oil and Air Filters",
+    description:
+      "How dealer and aftermarket oil and engine air filters compare, which details must match the engine, and the fitting mistakes behind leaks or dirty intake air.",
+    h1: "OEM vs aftermarket oil and air filters: what to compare",
+    lede:
+      "Filters are the parts bought most often, so the dealer-or-aftermarket question comes up at every service. The brand on the box matters less than whether the filter has the same fit, valves and seal as the one the engine was designed for.",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    sections: [
+      {
+        heading: "Who makes a dealer filter",
+        paragraphs: [
+          "Vehicle makers rarely build their own filters. A dealer-branded oil or air filter is normally produced by a filter manufacturer to the vehicle maker's specification, and that manufacturer may sell similar filters under its own brand.",
+          "Aftermarket filters range from basic economy lines to premium versions with synthetic media and stronger housings. Comparing them only by price or by the look of the can tells you very little, so compare the specification instead.",
+        ],
+      },
+      {
+        heading: "What an oil filter has to match",
+        paragraphs: ["A replacement oil filter should agree with the original on each of these points:"],
+        bullets: [
+          "Type: a spin-on canister, or a cartridge element that sits inside a housing on the engine. A cartridge comes with new O-rings for the housing cap, and those rings must be fitted.",
+          "Thread size and gasket diameter for spin-on filters, so the filter seals squarely against the mounting base.",
+          "The anti-drain-back valve, which keeps oil in the filter while the engine is off. It matters most when the filter is mounted sideways or upside down, where a weak valve can leave the engine briefly short of oil pressure at start-up.",
+          "The bypass or relief valve setting, which lets oil flow around the element when it is clogged, or when cold, thick oil can't pass through it quickly enough. Engines are designed around a particular opening pressure, so it should not be guessed.",
+          "Overall length and diameter, so the filter clears nearby parts such as the exhaust, the subframe or a skid plate.",
+        ],
+      },
+      {
+        heading: "Filter media and service intervals",
+        paragraphs: [
+          "Oil filter media is usually cellulose, a cellulose and synthetic blend, or fully synthetic fibre. Synthetic media generally holds more dirt and keeps flowing longer, which is why it is common in filters sold for extended oil change intervals.",
+          "Makers test filtration efficiency in different ways and at different particle sizes, so a percentage printed by one brand is not always comparable with another brand's figure. What matters in practice is that the filter is rated for the oil change interval you actually follow, as set out in the owner's manual.",
+        ],
+      },
+      {
+        heading: "Engine air filters: the seal is what counts",
+        paragraphs: [
+          "An engine air filter only works if its rubber or foam edge seals all the way around the air box. A filter that is slightly undersized or warped lets unfiltered air slip past the element, and on engines with a mass air flow sensor that dirt can also foul the sensor and upset the fuelling.",
+          "Reusable oiled cotton filters are an aftermarket option for some engines. If one is used, follow its maker's cleaning instructions closely, because too much filter oil can be drawn into the intake and coat the air flow sensor. Replace any paper filter that is torn, soaked or heavily clogged, and check it more often when the vehicle is driven on dusty or unpaved roads.",
+        ],
+      },
+      {
+        heading: "Fitting mistakes that cause leaks",
+        paragraphs: [
+          "The most common oil leak after a service is a double gasket: the old filter's seal stays stuck to the engine and the new filter is screwed on over it. Always check that the old gasket came off, wipe the base clean and put a film of fresh oil on the new seal.",
+          "Spin-on filters are normally tightened by hand to the amount printed on the filter. Cartridge housing caps, which are often plastic, have their own torque value and can crack if forced. Start the engine, check for leaks around the filter and recheck the oil level once it has settled.",
+          "Choosing a non-dealer filter does not by itself void a new-vehicle warranty, according to the FTC; keep receipts that show which filter and oil were used. Our guide to OEM and aftermarket parts covers the warranty rules in more detail.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "The full VIN, or year, make, model and engine",
+      "Spin-on or cartridge oil filter, if you know",
+      "Which filters you need: oil, engine air, cabin or all three",
+      "For fleets: the unit numbers and VINs, with the quantity for each vehicle",
+    ],
+    links: [
+      { label: "Filters and maintenance parts", href: "/category/filters-maintenance" },
+      { label: "Engine parts", href: "/category/engine" },
+      { label: "Parts sourcing for repair shops and fleets", href: "/fleet" },
+    ],
+    sources: [
+      {
+        label: "FTC: Auto Warranties and Auto Service Contracts",
+        href: "https://consumer.ftc.gov/articles/auto-warranties-and-auto-service-contracts",
+      },
+    ],
+    related: ["oem-vs-aftermarket-parts", "oem-vs-aftermarket-spark-plugs"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "remanufactured-vs-new-alternator-starter",
+    title: "Remanufactured vs New Alternators",
+    description:
+      "What separates a new, remanufactured and rebuilt alternator or starter, how core charges work, and which details must match before you order a replacement.",
+    h1: "Remanufactured vs new alternators and starters",
+    lede:
+      "Alternators and starters are among the parts most often sold as remanufactured units. Knowing what that label means, how it differs from new or rebuilt, and how the core return works makes it easier to compare options for the same vehicle.",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    sections: [
+      {
+        heading: "New, remanufactured and rebuilt",
+        paragraphs: ["Sellers use these words differently, so ask what each one means for the unit you are offered:"],
+        bullets: [
+          "New: every component is newly made. New aftermarket units are common for popular vehicles, but for older or low-volume models a new unit may not be made at all.",
+          "Remanufactured: a returned unit is stripped down, cleaned and inspected, its wear parts are replaced with new ones, and the finished unit is tested before sale. Bearings and brushes are typical wear parts, and on alternators the voltage regulator and rectifier are often renewed as well.",
+          "Rebuilt: sometimes used as another word for remanufactured, and sometimes meaning that only the failed component was repaired. A local rebuilder can also rebuild your own original unit, which matters on classic and collector vehicles where the original date-coded part is worth keeping.",
+        ],
+      },
+      {
+        heading: "How a core charge works",
+        paragraphs: [
+          "Remanufacturing depends on a supply of used units, so remanufactured alternators and starters are usually sold with a core charge. It is a deposit added to the price and refunded when your old unit is returned in a condition that can be remanufactured.",
+          "Cores are commonly refused when the housing is cracked or broken, when parts are missing, or when the returned unit is a different type from the one bought. Keep the old unit in one piece, put it in the box the replacement came in, and keep the paperwork. The terms for each part, including whether a core charge applies, are set out in the quote.",
+        ],
+      },
+      {
+        heading: "Details that must match on an alternator",
+        paragraphs: [
+          "Two alternators that look alike can still be wrong for each other. The output rating in amps varies with the vehicle's electrical package, and the pulley may be a solid pulley or a one-way clutch pulley that smooths the belt drive.",
+          "The position of the electrical connector relative to the mounting ears, often called clocking, must match, as must the plug itself. Many newer engines control the alternator through the engine computer or a data line instead of a simple warning-light wire, and vehicles with start-stop often use a different alternator from the same model without it.",
+        ],
+      },
+      {
+        heading: "Details that must match on a starter",
+        paragraphs: [
+          "Starters differ with the engine, the transmission and sometimes the drivetrain. A manual and an automatic version of the same engine may use different starters, and the number of teeth on the drive gear has to suit the flywheel or flexplate ring gear.",
+          "Mounting bolt layout, the direction the solenoid terminals face, and whether the motor is a direct-drive or gear-reduction design all affect fit. Start-stop vehicles use heavier-duty starters built for far more starts, so a standard unit is not a suitable substitute.",
+        ],
+      },
+      {
+        heading: "Test before you replace",
+        paragraphs: [
+          "Many alternators and starters are replaced when the real fault is a weak battery, a loose or corroded cable, or a bad ground strap. Have the battery load-tested and the charging voltage and cable voltage drop checked first.",
+          "When fitting the replacement, disconnect the battery negative cable before touching the main terminal, clean the ground and cable connections, and tighten the terminal nut to specification. On alternators, check the belt and tensioner too, since a slipping belt can make a new unit look faulty.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "The full VIN, which identifies the engine and often the transmission",
+      "The tag, label or number on the old alternator or starter, with a photo",
+      "Whether the vehicle has start-stop, and its alternator amperage if known",
+      "New, remanufactured or both options, and whether you need your own unit rebuilt",
+    ],
+    links: [
+      { label: "Alternators", href: "/category/electrical/alternators" },
+      { label: "Starter motors", href: "/category/electrical/starters" },
+      { label: "Returns of electrical parts", href: "/returns" },
+    ],
+    related: ["car-wont-start-battery-alternator-starter", "squealing-serpentine-belt-tensioner"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "tpms-sensor-replacement",
+    title: "TPMS Light and Sensor Replacement",
+    description:
+      "What a steady or flashing tire pressure light means, how direct and indirect TPMS differ, and what a new sensor needs: frequency, programming and relearn.",
+    h1: "TPMS light and tire pressure sensor replacement",
+    lede:
+      "A tire pressure warning light can mean a tire is low, or that the monitoring system itself has a fault. Work out which one it is first, because a replacement sensor only helps in the second case.",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    sections: [
+      {
+        heading: "Steady light or flashing light",
+        paragraphs: [
+          "On most vehicles a steady warning light means that at least one tire is below its set pressure. Check all the tires with a gauge while they are cold and inflate them to the pressure on the door-jamb placard, not the maximum printed on the sidewall. Air pressure drops as the temperature falls, which is why the light often appears on the first cold mornings of the season.",
+          "A light that flashes for a short time after the vehicle starts and then stays lit usually signals a system fault instead. Typical causes are a sensor with a flat battery, a damaged sensor, a sensor the vehicle has not learned, or a wheel with no sensor at all. The owner's manual explains how your vehicle shows each condition.",
+        ],
+      },
+      {
+        heading: "Direct and indirect systems",
+        paragraphs: [
+          "A direct system reads pressure from a sensor inside each wheel, usually built onto the back of the valve stem, and sends it to the vehicle by radio. An indirect system has no wheel sensors and instead compares wheel speeds through the ABS, because an underinflated tire turns slightly faster than the others.",
+          "Indirect systems need no sensors, but they must be reset or recalibrated after the tires are inflated, rotated or replaced, following the procedure in the owner's manual. The rest of this guide applies to direct systems.",
+        ],
+      },
+      {
+        heading: "Why sensors fail",
+        paragraphs: [
+          "Most direct sensors have a battery sealed inside the housing that cannot be replaced, so the whole sensor is changed when it runs down. Sensors fitted at the factory are the same age, so when one fails the others are often not far behind, and some owners replace the full set at once.",
+          "Sensors are also broken during tire changes, corroded at the valve stem, or clogged by aerosol tire sealant. If a sealant has been used, tell the tire shop before the tire is removed.",
+        ],
+      },
+      {
+        heading: "Choosing a replacement sensor",
+        paragraphs: [
+          "Sensors transmit on a set radio frequency, commonly 315 MHz or 433 MHz, and use a protocol specific to the vehicle maker. A replacement must use the same frequency and protocol as the original.",
+          "There are two main routes. An original-equipment sensor is built for the vehicle's system. Programmable aftermarket sensors cover many vehicles and are set up with a TPMS tool before fitting, either with a new identity or as a clone that copies the identity of the old sensor.",
+          "Valve stems come in two common styles: snap-in rubber stems and clamp-in metal stems held by a nut. Replace the grommet, seal, nut and valve core whenever a sensor is serviced, and use the core and cap meant for that stem, because a mismatched metal core or cap can corrode and seize in an aluminum stem.",
+        ],
+      },
+      {
+        heading: "Relearning the sensors",
+        paragraphs: [
+          "After a new sensor is fitted, or after the tires are rotated on some vehicles, the system has to learn the sensor identities and sometimes their positions. Depending on the vehicle, this happens automatically after a short drive, through a sequence of steps on the vehicle itself with a TPMS activation tool, or through the diagnostic port with a scan tool.",
+          "Winter wheel sets need their own sensors, or the warning stays on for the whole season. Some vehicles also monitor a full-size spare, so include it when counting the sensors you need.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "The full VIN, or year, make, model and trim",
+      "How many sensors you need, including any for a spare or a second set of wheels",
+      "Whether the valve stems are rubber snap-in or metal clamp-in",
+      "Whether you prefer original-equipment or programmable aftermarket sensors",
+    ],
+    links: [
+      { label: "Tires and wheels", href: "/category/tires-wheels" },
+      { label: "How we confirm fitment", href: "/fitment" },
+      { label: "Brakes and ABS parts", href: "/category/brakes" },
+    ],
+    related: ["wheel-bearing-noise", "parts-by-vin"],
+    reviewStatus: "pending-mechanic-review",
+  },
 ];
 
 export const GUIDES_BY_SLUG: Record<string, Guide> = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));

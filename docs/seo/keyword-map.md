@@ -67,6 +67,9 @@ The primary target is the phrase the title and H1 are built around. Secondary ph
 | `/guides/oem-vs-aftermarket-spark-plugs` | oem vs aftermarket spark plugs | spark plug heat range, misfire after spark plug change |
 | `/guides/squealing-serpentine-belt-tensioner` | alternator belt squeal | alternator belt, alternator pulley, serpentine belt tensioner |
 | `/guides/oem-part-number-lookup` | part number lookup | part number lookup gm / toyota / honda / chevy, superseded part number |
+| `/guides/oem-vs-aftermarket-oil-air-filters` | oem vs aftermarket oil filter | oem vs aftermarket air filter, oem vs aftermarket engine air filter |
+| `/guides/remanufactured-vs-new-alternator-starter` | remanufactured vs new alternator | rebuilt starter motor, remanufactured starters, core charge |
+| `/guides/tpms-sensor-replacement` | TPMS sensor replacement | TPMS light flashing, tire pressure sensor relearn |
 | `/fleet` | fleet parts supplier | fleet parts online, parts sourcing for repair shops |
 
 ## Rules
@@ -82,3 +85,5 @@ The primary target is the phrase the title and H1 are built around. Secondary ph
 **Note (Dec 6, 2026, weekly run):** Search Console returned no queries in positions 8–50 for the last 3 months, so topics came from autocomplete and `content-plan.md`. "catalytic converter replacement" and "oem vs aftermarket catalytic converter" are in the autocomplete file; "timing chain kit what's included" is item 5 of the content plan; "fleet parts specialist" / "fleet parts online" are in the autocomplete file. `/fleet` keeps "fleet parts supplier"; the guide targets the how-to intent. No volumes recorded.
 
 **Note (Dec 8, 2026, weekly run):** Search Console (last 3 months, positions 8–50) again showed only misspelled brand queries ("rockauto", "rock auto", "rocjauto"), so topics came from the autocomplete file: "oem vs aftermarket spark plugs" (seed "oem vs aftermarket"), "alternator belt" and "alternator pulley" (seed "alternator"), and "part number lookup" with its make variants (seed "part number lookup"). `/guides/parts-by-vin` keeps "part number lookup by vin"; the new lookup guide targets the general and make-specific forms plus supersessions. No volumes recorded.
+
+**Note (Dec 15, 2026, weekly run):** Search Console (Sep 12 – Dec 12, 2026, all positions) still shows mostly misspelled brand queries, plus a few non-brand ones with impressions: "remanufactured alternator(s)" (7), "rebuilt starter motor" (5), "rebuilt alternators for sale" (2), "remanufactured starters" (1) and "rockauto tpms sensor" (1). The filters guide comes from the autocomplete file (seed "oem vs aftermarket": "oil filter", "air filter", "engine air filter"). `/category/electrical/alternators` keeps "remanufactured alternator" as a secondary target; the new guide targets the comparison intent ("remanufactured vs new") and core charges. TPMS has no autocomplete row; it was chosen as a symptom-to-part guide for a catalog part type. "front brake calipers" (14) and "rear brake pads" (5) were skipped: the caliper, pad and rotor landing pages and the brake-job checklist already cover them. No volumes recorded.
