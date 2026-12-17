@@ -16,7 +16,8 @@ reappears in a page or component.
 | "RockAutoTec LLC" in Privacy Policy, Terms, SMS Terms, SMS consent wording, footer/About/Contact identity line, emails, schema.org `legalName` | Legal entity name. Must stay accurate until the Wyoming amendment is accepted. |
 | "formerly RockAutoTec" in Privacy Policy and Terms; schema.org `alternateName` | Lets customers, card issuers and Google connect the old and new names. |
 | Domain `rockautotec.com` (canonical URLs, sitemap, redirects, IndexNow, email sender domain `orders@rockautotec.com`) | The new domain has not been bought; domain changes are out of scope. |
-| `support@rockautotec.com` in `lib/business.ts` and `lib/server/email.ts` | Internal inbox for staff notifications only; not shown on the website. |
+| `support@rockautotec.com` in `lib/business.ts` and `lib/server/email.ts` | Internal inbox for staff notifications. |
+| `support@rockautotec.com` in the Privacy Policy, "Advertising & Measurement" section | Opt-out address for hashed ad-measurement sharing (owner decision, Dec 17, 2026). The only email shown on the website. |
 | `registeredOffice` in `lib/business.ts` | Kept as a record; not shown on the website. |
 | Code identifiers (`package.json` name, `__rockautotecSql`, `RockAutoTec-IndexNow` user agent, repository name) | Internal only. |
 | Database records (orders, quotes, consent records, reviews written by customers), git history, `db/migrations/0001_initial.sql` comments | Historical records; must not be rewritten. |
