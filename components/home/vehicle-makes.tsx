@@ -16,8 +16,7 @@ export default function VehicleMakes() {
   return (
     <SnapCarousel
       id="vehicles"
-      eyebrow="American · Japanese · European · luxury · muscle · classic"
-      title={<>Shop by <span className="text-brand-600">vehicle make</span></>}
+      title="Shop by vehicle make"
       ariaLabel={`${VEHICLE_MAKES.length} vehicle makes`}
       itemClassName="w-[72%] sm:w-[44%] md:w-[31%] lg:w-[23%] xl:w-[19%]"
       className="bg-surface py-10 sm:py-12"

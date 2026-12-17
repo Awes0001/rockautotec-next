@@ -3,10 +3,10 @@
 /*
  * RockAutoTec design system — white / light-grey surfaces, black ink, and a
  * strong automotive red for calls to action. Headlines use a condensed,
- * uppercase display face; body copy uses Inter.
+ * uppercase display face; body copy uses Source Sans 3.
  */
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-barlow), "Arial Narrow", ui-sans-serif, sans-serif;
 
   --color-brand-50: #fff1f1;
@@ -43,7 +43,7 @@ body {
   }
 
   .eyebrow {
-    @apply text-xs font-bold uppercase tracking-[0.18em] text-brand-600;
+    @apply text-sm font-semibold text-zinc-500;
   }
 
   .btn-red,

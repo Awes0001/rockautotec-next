@@ -10,9 +10,8 @@ export default function OemAftermarket() {
   return (
     <section aria-labelledby="oem-title" className="border-t border-zinc-200 bg-surface py-10 sm:py-14">
       <div className="container-site">
-        <p className="eyebrow">What we source</p>
-        <h2 id="oem-title" className="section-title mt-2">
-          OEM <span className="text-brand-600">&amp;</span> aftermarket parts
+        <h2 id="oem-title" className="section-title">
+          OEM &amp; aftermarket parts
         </h2>
         <div className="mt-6 grid gap-4 lg:grid-cols-2">
           <article className="panel grid overflow-hidden sm:grid-cols-[42%_1fr]">

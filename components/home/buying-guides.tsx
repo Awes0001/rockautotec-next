@@ -9,9 +9,8 @@ export default function BuyingGuides() {
       <div className="container-site">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow">Buying &amp; fitment help</p>
-            <h2 id="buying-guides-title" className="section-title mt-2">
-              Parts <span className="text-brand-600">guides</span>
+            <h2 id="buying-guides-title" className="section-title">
+              Parts guides
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-zinc-600">
               Get the details ready before you order: compare part options, identify the right fit and understand common repair parts.

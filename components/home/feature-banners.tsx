@@ -14,7 +14,7 @@ export default function FeatureBanners() {
     <section aria-labelledby="showcase-title" className="bg-white py-10 sm:py-14">
       <div className="container-site">
         <h2 id="showcase-title" className="section-title">
-          Luxury, muscle <span className="text-brand-600">&amp; classic</span>
+          Luxury, muscle &amp; classic
         </h2>
         <ul className="mt-6 grid gap-4 lg:h-[560px] lg:grid-cols-3 lg:grid-rows-2">
           {BANNERS.map((b, i) => {
@@ -35,7 +35,7 @@ export default function FeatureBanners() {
                   />
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/5" />
                   <div className={`relative mt-auto p-5 sm:p-7 ${featured ? "lg:max-w-[62%] lg:p-9" : ""}`}>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-500">{b.eyebrow}</p>
+                    <p className="text-sm font-semibold text-white/75">{b.eyebrow}</p>
                     <h3 className={`mt-1.5 font-display font-extrabold uppercase leading-[0.92] text-white ${featured ? "text-3xl sm:text-4xl lg:text-5xl" : "text-2xl sm:text-3xl"}`}>
                       {b.title}
                     </h3>

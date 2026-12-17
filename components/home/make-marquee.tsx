@@ -43,7 +43,7 @@ export default function MakeMarquee() {
     <section aria-labelledby="makes-title" className="pb-4 sm:pb-6">
       <div className="container-site flex items-end justify-between gap-4">
         <h2 id="makes-title" className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-900">
-          Shop by popular <span className="text-brand-600">make</span>
+          Shop by popular make
         </h2>
         <div className="hidden items-center gap-4 sm:flex">
           <Link href="/parts#shop-by-make" className="text-xs font-bold uppercase tracking-wide text-brand-700 hover:text-brand-600">

@@ -14,7 +14,7 @@ export const HERO = {
   titleAccent: "Real parts.",
   subline: "For trucks, cars, SUVs, luxury & performance vehicles.",
   intro:
-    "Tell us the part and your vehicle. A Elite Enterprizes parts specialist checks fitment and sends you an itemized quotation before you pay.",
+    "Tell us the part and your vehicle. An Elite Enterprizes parts specialist checks fitment and sends you an itemized quotation before you pay.",
   facts: [
     { title: "Fitment checked", text: "against your VIN or vehicle details" },
     { title: "Itemized quote", text: "part, shipping and tax before you pay" },
