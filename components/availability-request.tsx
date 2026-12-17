@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle, ClipboardList, Loader2, Phone, Send, ShieldCheck } from "lucide-react";
@@ -196,6 +197,10 @@ function AvailabilityRequestForm() {
               </>
             )}
           </button>
+          <p className="mt-2 text-center text-xs text-zinc-500">
+            By submitting, you agree to our{" "}
+            <Link href="/privacy" className="font-semibold text-zinc-700 underline hover:text-brand-700">Privacy Policy</Link>.
+          </p>
 
           {message && (
             <p

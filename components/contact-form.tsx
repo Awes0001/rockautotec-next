@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { CheckCircle, Loader2, Send } from "lucide-react";
 import SmsConsentCheckbox from "@/components/sms-consent-checkbox";
@@ -100,6 +101,10 @@ export default function ContactForm({
         {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         {status === "sending" ? "Sending…" : submitLabel}
       </button>
+      <p className="text-xs text-zinc-500">
+        By submitting, you agree to our{" "}
+        <Link href="/privacy" className="font-semibold text-zinc-700 underline hover:text-brand-700">Privacy Policy</Link>.
+      </p>
       {message && (
         <p
           role={status === "sent" ? "status" : "alert"}

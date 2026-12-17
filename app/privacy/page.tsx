@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 // December 3, 2026: quote-request attribution disclosure added to "Cookies & analytics".
 // December 6, 2026: Microsoft Clarity disclosure added to "Cookies & analytics".
 // December 7, 2026: carrier-required SMS non-sharing statements made unconditional (RingCentral/TCR resubmission).
-const PRIVACY_POLICY_UPDATED = "December 7, 2026";
+const PRIVACY_POLICY_UPDATED = "December 17, 2026";
 
 const SECTIONS = [
   { id: "scope", label: "Scope" },
@@ -129,12 +129,26 @@ export default function PrivacyPage() {
         <li><strong>Service providers</strong> — email delivery, telephone/SMS delivery, website hosting, database hosting and analytics, under obligations to protect the information and use it only for our services.</li>
         <li><strong>Legal and safety</strong> — when required by law, to respond to lawful requests, to prevent fraud, or to protect our rights, including providing transaction records to card issuers in a chargeback.</li>
         <li><strong>Business transfers</strong> — as part of a merger, acquisition or sale of assets, subject to this policy.</li>
+        <li><strong>Advertising partners</strong> — limited contact information in a hashed format, as described under{" "}
+          <a href="#advertising">Advertising &amp; Measurement</a>.</li>
       </ul>
       <p>
         <strong>
           All of the above categories exclude text messaging originator opt-in data and consent; this information
           will not be shared with any third parties or affiliates.
         </strong>
+      </p>
+
+      <h2 id="advertising">Advertising &amp; Measurement</h2>
+      <p>
+        We may share limited customer contact information, such as email address and phone number, with advertising
+        partners including Google, in a secure hashed format, to measure ad performance and show relevant offers. You can
+        opt out at any time by emailing <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> with the subject
+        &lsquo;Opt Out&rsquo;.
+      </p>
+      <p>
+        This does not include mobile numbers provided through our SMS opt-in or SMS consent records; these are never
+        shared with third parties or affiliates for marketing or promotional purposes.
       </p>
 
       <h2 id="payments">Payment information</h2>
