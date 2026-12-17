@@ -10,7 +10,7 @@ import VehicleLookup from "@/components/vehicle-lookup";
  */
 export default function SearchStrip() {
   return (
-    <section id="find-parts" aria-labelledby="find-parts-title" className="relative z-40 -mt-16 scroll-mt-32 pb-6 sm:-mt-20 sm:pb-8">
+    <section id="find-parts" aria-labelledby="find-parts-title" className="relative scroll-mt-32 bg-surface py-6 sm:py-8">
       <div className="container-site">
         <div className="panel grid gap-5 p-4 shadow-[0_20px_50px_rgba(15,23,42,0.16)] sm:p-6 lg:grid-cols-[230px_1fr_auto] lg:items-start lg:gap-6">
           <div>

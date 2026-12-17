@@ -65,7 +65,7 @@ export default function HomeHero() {
               priority
               sizes="(min-width: 1024px) 54vw, 100vw"
               className="object-cover"
-              style={{ objectPosition: "40% 55%" }}
+              style={{ objectPosition: "35% 60%" }}
             />
           </div>
           <figcaption className="mt-2 text-xs text-zinc-500">{HERO.image.caption}</figcaption>
