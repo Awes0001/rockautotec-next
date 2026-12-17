@@ -3,7 +3,7 @@
 /*
  * RockAutoTec design system — white / light-grey surfaces, black ink, and a
  * strong automotive red for calls to action. Headlines use a condensed,
- * uppercase display face; body copy uses Inter.
+ * uppercase display face; body copy uses Source Sans 3.
  */
 @theme {
   --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
@@ -150,6 +150,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
   .marquee { overflow-x: auto; }
+}
+
+/* ── Cinematic hero: photo fades into the light text side on desktop ── */
+@media (min-width: 1024px) {
+  .hero-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.6) 16%, #000 36%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.6) 16%, #000 36%);
+  }
 }
 
 /* ── Print / "Save as PDF": keep photos, dark overlays and red buttons; drop floating UI ── */

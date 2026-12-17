@@ -20,10 +20,10 @@ test("product photos never use general workshop/category images", () => {
 });
 
 test("every credited image has an allowed license (no NC/ND), a source, and exists on disk", () => {
-  const allowed = /^(CC0|Public domain|Unsplash License|Pexels License|CC BY(-SA)? [0-9.]+( [a-z]{2})?)$/;
+  const allowed = /^(CC0|Public domain|Unsplash License|CC BY(-SA)? [0-9.]+( [a-z]{2})?)$/;
   for (const c of [...HERO_IMAGES, ...PART_PHOTO_CREDITS, ...MAKE_LOGO_CREDITS, ...VEHICLE_PHOTO_CREDITS]) {
     assert.match(c.license, allowed, `${c.file}: ${c.license}`);
-    assert.match(c.source, /^https:\/\/(commons\.wikimedia\.org|www\.flickr\.com|unsplash\.com|www\.pexels\.com)\//, c.file);
+    assert.match(c.source, /^https:\/\/(commons\.wikimedia\.org|www\.flickr\.com|unsplash\.com)\//, c.file);
     assert.ok(c.author.length > 0, c.file);
     assert.ok(existsSync(publicFile(c.file)), `missing file ${c.file}`);
   }

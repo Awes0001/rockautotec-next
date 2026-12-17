@@ -54,9 +54,9 @@ export default function CreditsPage() {
       />
       <section className="container-site space-y-10 py-10 text-sm text-zinc-700">
         <div>
-          <h2 className="section-title">Homepage photos</h2>
+          <h2 className="section-title">Homepage vehicle photos</h2>
           <p className="mt-2 max-w-3xl">
-            From Pexels (Pexels License) and Unsplash (Unsplash License). Vehicles are shown as examples of what we source parts for; makes, models and
+            From Unsplash (Unsplash License). Vehicles are shown as examples of what we source parts for; makes, models and
             badges are trademarks of their owners and no affiliation or endorsement is implied.
           </p>
           <CreditTable rows={HERO_IMAGES} />
