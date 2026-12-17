@@ -32,10 +32,9 @@ export default function PartsCarousel() {
     <SnapCarousel
       id="parts-showcase"
       eyebrow={`${PARTS.length} part types · representative photos`}
-      title={<>Parts we <span className="text-brand-600">source</span></>}
+      title="Parts we source"
       ariaLabel={`${PARTS.length} part types`}
       itemClassName="w-[46%] sm:w-[31%] md:w-[24%] lg:w-[19%] xl:w-[16%]"
-      intervalMs={3400}
       className="bg-white pb-10 pt-2 sm:pb-12"
     >
       {PARTS.map((p) => (

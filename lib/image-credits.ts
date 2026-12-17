@@ -3,47 +3,15 @@
 // require attribution, given on /credits. Photos were cropped and resized.
 export interface ImageCredit { file: string; title: string; source: string; author: string; license: string; licenseUrl: string; via?: string }
 
-/** Homepage hero slideshow and banners (Unsplash License — commercial use, no attribution required; credited anyway). */
+/** Homepage hero photo and banners (Pexels / Unsplash License — commercial use, no attribution required; credited anyway). */
 export const HERO_IMAGES: ImageCredit[] = [
   {
-    "file": "/images/hero/hero-truck-f150.webp",
-    "title": "Blue Ford F-150 pickup truck at sunset",
-    "source": "https://unsplash.com/photos/XGJBSkoqX_I",
-    "author": "Caleb White",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license"
-  },
-  {
-    "file": "/images/hero/hero-luxury-amg.webp",
-    "title": "Red Mercedes-AMG GT coupe on a forest road",
-    "source": "https://unsplash.com/photos/qyfco1nfMtg",
-    "author": "Håkon Sataøen",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license"
-  },
-  {
-    "file": "/images/hero/hero-classic-nova.webp",
-    "title": "Vintage cream Chevrolet Nova on a desert road",
-    "source": "https://unsplash.com/photos/2fBqe0w7bx8",
-    "author": "Wesley Tingey",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license"
-  },
-  {
-    "file": "/images/hero/hero-performance-911.webp",
-    "title": "Silver Porsche 911 in snowy mountains",
-    "source": "https://unsplash.com/photos/NeH9w4CdmnA",
-    "author": "Laurent Perren",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license"
-  },
-  {
-    "file": "/images/hero/hero-muscle-mustang.webp",
-    "title": "Dark blue classic Ford Mustang on a winding road",
-    "source": "https://unsplash.com/photos/fKVfe9X-Cv0",
-    "author": "Chandler Cruttenden",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license"
+    "file": "/images/classic-car-on-lift.webp",
+    "title": "Vintage car on a two-post lift in a repair shop",
+    "source": "https://www.pexels.com/photo/29198156/",
+    "author": "Mathias Reding",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/"
   },
   {
     "file": "/images/hero/banner-luxury.webp",

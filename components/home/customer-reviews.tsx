@@ -17,12 +17,11 @@ export default async function CustomerReviews() {
       <div className="container-site">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">Customer reviews</p>
-            <h2 id="reviews-title" className="section-title mt-2">
+            <h2 id="reviews-title" className="section-title">
               {hasReviews ? (
-                <>What our <span className="text-brand-600">customers say</span></>
+                "What our customers say"
               ) : (
-                <>Customer <span className="text-brand-600">feedback</span></>
+                "Customer feedback"
               )}
             </h2>
           </div>

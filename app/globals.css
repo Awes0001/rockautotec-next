@@ -6,7 +6,7 @@
  * uppercase display face; body copy uses Inter.
  */
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-barlow), "Arial Narrow", ui-sans-serif, sans-serif;
 
   --color-brand-50: #fff1f1;
@@ -43,7 +43,7 @@ body {
   }
 
   .eyebrow {
-    @apply text-xs font-bold uppercase tracking-[0.18em] text-brand-600;
+    @apply text-sm font-semibold text-zinc-500;
   }
 
   .btn-red,
@@ -150,14 +150,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
   .marquee { overflow-x: auto; }
-}
-
-/* ── Cinematic hero: photo fades into the light text side on desktop ── */
-@media (min-width: 1024px) {
-  .hero-fade {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.6) 16%, #000 36%);
-    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.6) 16%, #000 36%);
-  }
 }
 
 /* ── Print / "Save as PDF": keep photos, dark overlays and red buttons; drop floating UI ── */

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import { Barlow_Condensed, Source_Sans_3 } from "next/font/google";
 import Analytics from "@/components/analytics";
 import { GTM_ID } from "@/lib/analytics-events";
 import "./globals.css";
@@ -17,7 +17,7 @@ import { BUSINESS } from "@/lib/business";
 import SupportAssistant from "@/components/support-assistant";
 import { readAiFlags } from "@/lib/ai/config";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const sourceSans = Source_Sans_3({ subsets: ["latin"], variable: "--font-sans-body", display: "swap" });
 const barlow = Barlow_Condensed({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
@@ -109,7 +109,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable} ${barlow.variable}`}>
+    <html lang="en" className={`scroll-smooth ${sourceSans.variable} ${barlow.variable}`}>
       <head>
         {/* Google Tag Manager, in <head> as the Google Ads team asked. Skipped on private quotation
             links (/quote/…, the URL holds the customer's token) and the staff dashboard. Inline on

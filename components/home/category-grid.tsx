@@ -11,7 +11,7 @@ export default function CategoryGrid() {
       <div className="container-site">
         <div className="flex items-end justify-between gap-4">
           <h2 id="categories-title" className="section-title">
-            Shop by <span className="text-brand-600">parts category</span>
+            Shop by parts category
           </h2>
           <Link href="/parts" className="shrink-0 text-xs font-bold uppercase tracking-wide text-brand-700 hover:text-brand-600">
             View all {CATEGORIES.length} <ArrowRight className="inline h-3.5 w-3.5" />

@@ -16,7 +16,7 @@ export default function SearchStrip() {
           <div>
             <h2 id="find-parts-title" className="font-display text-2xl font-extrabold uppercase leading-[0.95] tracking-tight text-zinc-900">
               Find the right part{" "}
-              <span className="block text-brand-600">for your vehicle</span>
+              <span className="block">for your vehicle</span>
             </h2>
             <p className="mt-2 text-xs text-zinc-500">Choose your vehicle to browse parts, or send us the details for a checked quote.</p>
           </div>

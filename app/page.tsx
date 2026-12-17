@@ -19,8 +19,8 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export const revalidate = 300;
 
 /**
- * Homepage — Reference 1 layout:
- * cinematic hero → vehicle finder → sliding make logos → vehicle-make photo carousel →
+ * Homepage layout:
+ * workshop hero with the three steps → vehicle finder → sliding make logos → vehicle-make photo carousel →
  * all 16 parts categories (photo cards) → luxury / muscle / classic showcase + hard-to-find CTA → OEM & aftermarket → trust cards → technical sourcing
  * request form → authentic sourcing panel.
  */

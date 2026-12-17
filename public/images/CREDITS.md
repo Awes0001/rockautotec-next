@@ -84,18 +84,12 @@ Representative photos of each part type (not the specific brand or part number).
 | engine-oil-check.webp | 10490609 | fatih-erden |
 
 
-## Wikimedia Commons — homepage vehicle slideshow (images/hero/)
+## Homepage hero and banners
 
-Cropped and resized. Vehicles are example vehicles only; makes, models and badges are trademarks of their
-owners and no affiliation or endorsement is implied.
-
-| File | Original (Wikimedia Commons) | Author | License |
-| --- | --- | --- | --- |
-| hero-sports-coupe.webp | [Nissan E-HR31 Skyline 2Door Sports Coupe GTS-R (23071410475).jpg](https://commons.wikimedia.org/wiki/File:Nissan_E-HR31_Skyline_2Door_Sports_Coupe_GTS-R_(23071410475).jpg) | 先従隗始 | CC0 |
-| hero-pickup-prairie.webp | [Ford F-150 Pickup Truck in the Wyoming Mountains.jpg](https://commons.wikimedia.org/wiki/File:Ford_F-150_Pickup_Truck_in_the_Wyoming_Mountains.jpg) | Tony Webster | CC BY 2.0 |
-| hero-suv-snow.webp | [Off Road SUV on snowy mountain (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Off_Road_SUV_on_snowy_mountain_(Unsplash).jpg) | NeONBRAND neonbrand | CC0 |
-| hero-classic-havana.webp | [Classic car in Havana.jpg](https://commons.wikimedia.org/wiki/File:Classic_car_in_Havana.jpg) | Dudva | CC0 |
-| hero-offroad-desert.webp | [Toyota Tundra UAE Desert Trips 2022 (51874029119).jpg](https://commons.wikimedia.org/wiki/File:Toyota_Tundra_UAE_Desert_Trips_2022_(51874029119).jpg) | Ahmad El-kays from Mississauga, Canada | CC BY 2.0 |
+- Hero (since December 17, 2026): classic-car-on-lift.webp, listed above under workshop photography. The
+  earlier homepage vehicle slideshow was removed together with its image files.
+- hero/banner-luxury.webp — https://unsplash.com/photos/3cLpiv8h5so (Kevin Bhagat, Unsplash License)
+- hero/banner-classic.webp — https://unsplash.com/photos/7v5qH52aGG0 (Eoin Humphries, Unsplash License)
 
 ## Wikimedia Commons — part-type photos (images/parts/)
 

@@ -10,78 +10,21 @@
 export const HERO = {
   /** Rendered as the homepage <h1>. */
   eyebrow: "OEM & aftermarket auto parts, matched to your vehicle",
-  titleTop: "Precision performance.",
-  titleAccent: "Real parts.",
-  subline: "For trucks, cars, SUVs, luxury & performance vehicles.",
+  titleTop: "Send us the part.",
+  titleAccent: "We'll find one that fits.",
   intro:
-    "Tell us the part and your vehicle. A Elite Enterprizes parts specialist checks fitment and sends you an itemized quotation before you pay.",
-  facts: [
-    { title: "Fitment checked", text: "against your VIN or vehicle details" },
-    { title: "Itemized quote", text: "part, shipping and tax before you pay" },
-    { title: "No card data online", text: "payment arranged with our team" },
+    "Elite Enterprizes sources OEM and aftermarket parts for cars, trucks, fleets and classics through supplier and distributor channels. You talk to a person, not a cart.",
+  steps: [
+    { title: "Tell us the part and your vehicle.", text: "The VIN is best; year, make and model work too." },
+    { title: "We check fitment and availability", text: "with our suppliers before quoting." },
+    { title: "You get a private, itemized quote:", text: "the exact brand and part number, shipping and tax. Nothing is charged until you accept." },
   ],
+  image: {
+    src: "/images/classic-car-on-lift.webp",
+    alt: "Vintage car raised on a two-post lift in a repair shop, front wheel removed and the brake disc showing",
+    caption: "A classic on the lift mid-brake job. Photo: Mathias Reding / Pexels",
+  },
 } as const;
-
-/**
- * Cinematic hero slideshow — real photographs (Unsplash License; sources in lib/image-credits.ts and
- * on /credits). Vehicles are examples of what we source parts for; no manufacturer affiliation or
- * endorsement is implied. `position` is the CSS object-position that keeps the vehicle in view.
- */
-export interface HeroSlide {
-  src: string;
-  alt: string;
-  /** Short label shown on the slide. */
-  label: string;
-  /** Pre-fills the quote form's "part" field for this vehicle type. */
-  quotePart: string;
-  position: string;
-}
-
-export const HERO_SLIDES: HeroSlide[] = [
-  {
-    src: "/images/hero/hero-truck-f150.webp",
-    alt: "Blue full-size pickup truck parked on a mountain road at sunset",
-    label: "Trucks & fleet",
-    quotePart: "Truck part",
-    position: "70% 55%",
-  },
-  {
-    src: "/images/hero/hero-performance-911.webp",
-    alt: "Silver sports car parked in front of snow-covered alpine mountains",
-    label: "Sports & performance",
-    quotePart: "Performance part",
-    position: "50% 70%",
-  },
-  {
-    src: "/images/hero/hero-luxury-amg.webp",
-    alt: "Red luxury sports coupe on a forest road in warm evening light",
-    label: "Luxury & exotic",
-    quotePart: "Luxury / exotic vehicle part",
-    position: "78% 70%",
-  },
-  {
-    src: "/images/hero/hero-classic-nova.webp",
-    alt: "Cream 1960s classic coupe on a desert road below red rock mountains",
-    label: "Classic & antique",
-    quotePart: "Classic / antique car part",
-    position: "70% 75%",
-  },
-  {
-    src: "/images/hero/hero-muscle-mustang.webp",
-    alt: "Dark blue classic muscle car driving along a winding road",
-    label: "American muscle",
-    quotePart: "Muscle car part",
-    position: "45% 60%",
-  },
-];
-
-/** Verified service points shown on the hero (no unconfirmed claims). */
-export const HERO_RAIL = [
-  { icon: "scan", title: "Fitment checked", text: "VIN or vehicle details" },
-  { icon: "quote", title: "Itemized quotes", text: "Approve before you pay" },
-  { icon: "phone", title: "Parts specialists", text: "Talk to a real person" },
-  { icon: "truck", title: "Ships direct", text: "Tracking by email" },
-] as const;
 
 /**
  * Makes in the sliding "Shop by popular make" strip — everyday, luxury, performance, classic and

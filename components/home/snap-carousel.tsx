@@ -16,12 +16,12 @@ export default function SnapCarousel({
   title,
   ariaLabel,
   itemClassName,
-  intervalMs = 3800,
+  intervalMs = 0,
   className = "",
   children,
 }: {
   id: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   ariaLabel: string;
   itemClassName: string;
@@ -78,7 +78,8 @@ export default function SnapCarousel({
   );
 
   useEffect(() => {
-    if (paused || reducedMotion || pages <= 1) return;
+    // Auto-advance only when a caller asks for it (intervalMs > 0); the homepage rows stay put.
+    if (intervalMs <= 0 || paused || reducedMotion || pages <= 1) return;
     const t = window.setInterval(() => {
       if (document.visibilityState === "visible") goTo(page + 1);
     }, intervalMs);
@@ -92,8 +93,8 @@ export default function SnapCarousel({
     <section aria-labelledby={`${id}-title`} className={className}>
       <div className="container-site flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="eyebrow">{eyebrow}</p>
-          <h2 id={`${id}-title`} className="section-title mt-2">{title}</h2>
+          {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
+          <h2 id={`${id}-title`} className="section-title">{title}</h2>
         </div>
         <div className="flex shrink-0 gap-2">
           <button type="button" className={arrow} onClick={() => goTo(page - 1)} aria-label="Previous" aria-controls={`${id}-track`}>
