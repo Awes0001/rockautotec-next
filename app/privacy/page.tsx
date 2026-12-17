@@ -24,6 +24,7 @@ const SECTIONS = [
   { id: "use", label: "How we use information" },
   { id: "sms", label: "Phone numbers & SMS consent" },
   { id: "sharing", label: "How we share information" },
+  { id: "advertising", label: "Advertising & Measurement" },
   { id: "payments", label: "Payment information" },
   { id: "cookies", label: "Cookies & analytics" },
   { id: "security", label: "How we protect information" },

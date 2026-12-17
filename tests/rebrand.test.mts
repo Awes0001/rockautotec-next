@@ -61,6 +61,7 @@ test("rebrand: old purple logo files are gone and the new icons exist", () => {
 test("privacy: Advertising & Measurement section, with the SMS opt-in data excluded", () => {
   const privacy = readFileSync(join(ROOT, "app/privacy/page.tsx"), "utf8").replace(/\s+/g, " ");
   assert.match(privacy, /<h2 id="advertising">Advertising &amp; Measurement<\/h2>/);
+  assert.match(privacy, /\{ id: "advertising", label: "Advertising & Measurement" \}/, "listed in On this page");
   assert.match(privacy, /We may share limited customer contact information, such as email address and phone number, with advertising partners including Google, in a secure hashed format, to measure ad performance and show relevant offers\. You can opt out at any time by emailing/);
   assert.match(privacy, /with the subject &lsquo;Opt Out&rsquo;\./);
   // The TCR commitment still holds and is not contradicted.
