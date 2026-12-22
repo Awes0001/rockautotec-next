@@ -1558,6 +1558,219 @@ export const GUIDES: Guide[] = [
     related: ["wheel-bearing-noise", "parts-by-vin"],
     reviewStatus: "pending-mechanic-review",
   },
+  {
+    slug: "thermostat-housing-leak",
+    title: "Thermostat Housing Leak Signs and Parts",
+    description:
+      "How to spot a leaking thermostat housing, why plastic housings crack, which seals and sensors to renew with it, and what to send for an accurate quote.",
+    h1: "Thermostat housing leaks: signs, causes and parts",
+    lede:
+      "A small coolant leak at the thermostat housing is easy to miss until the level drops or the engine starts running hot. Finding the exact source first tells you whether you need a new seal, a new housing or something else entirely.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    sections: [
+      {
+        heading: "What the thermostat housing does",
+        paragraphs: [
+          "The housing holds the thermostat at the point where coolant leaves or returns to the engine. Depending on the design, it bolts to the cylinder head, the engine block or the intake manifold, and on many engines the upper radiator hose connects straight to it. The outlet part is sometimes sold as a water outlet or water neck.",
+          "On a lot of engines the housing does more than hold the thermostat. It can carry the coolant temperature sensor, a heater or bypass hose connection, or a bleed screw for releasing trapped air, so a single housing may have several joints that can leak.",
+        ],
+      },
+      {
+        heading: "Signs of a leaking housing",
+        paragraphs: ["A housing leak rarely leaves a large puddle. More often it shows up as one or more of these:"],
+        bullets: [
+          "Dried coolant crust around the housing joint or hose neck, in the color of the coolant used in the engine.",
+          "A sweet smell from the engine bay after a drive, or a wisp of steam where coolant drips onto hot metal.",
+          "The level in the coolant reservoir falling between checks with nothing visible on the ground, because small leaks evaporate on a hot engine.",
+          "A low-coolant warning, a heater that blows cool air at idle, or a temperature gauge that climbs higher than usual.",
+        ],
+      },
+      {
+        heading: "Confirm where the coolant is coming from",
+        paragraphs: [
+          "Coolant runs downhill and spreads along the engine, so wetness under the housing may really come from a hose above it, the water pump, an intake gasket or a heater pipe. Look for the highest point that is wet, and clean the area so a fresh trace is easy to see.",
+          "A cooling system pressure tester is the most reliable check. It pressurizes the cold system through the cap opening so the leak appears without the engine running. Fluorescent dye added to the coolant and an ultraviolet lamp help with slow leaks that only seep when the engine is hot.",
+        ],
+      },
+      {
+        heading: "Why housings start to leak",
+        paragraphs: [
+          "Many modern housings are molded plastic. Repeated heating and cooling makes the plastic brittle over the years, and it can warp at the sealing face or crack near a bolt hole or hose neck. A warped plastic housing will not seal properly with a new gasket alone, so the housing itself has to be replaced.",
+          "Metal housings, usually aluminum, are more likely to leak because the gasket or O-ring has hardened, or because corrosion has pitted the sealing surface. Old or incorrect coolant speeds up that corrosion. Overtightened bolts are another common cause, since they can crack a plastic housing or distort a thin metal flange.",
+        ],
+      },
+      {
+        heading: "Replacing the housing",
+        paragraphs: [
+          "Some engines use a housing with the thermostat built in, sold as one assembly. Others take a separate thermostat that sits under the housing. When the two are separate and the thermostat is old, many technicians fit a new one at the same time, since the coolant is already drained and the housing is off.",
+          "Never reuse the old gasket or O-ring. Clean the mating surface on the engine carefully, without gouging soft aluminum or pushing debris into the coolant passages. Depending on the design, the joint is sealed with a molded gasket, an O-ring or a sealant the maker specifies, and the bolts have a set torque that the service information gives.",
+          "Look at the upper radiator hose and its clamp while you are there. If the temperature sensor is in the housing, check its connector and seal, because brittle connectors often break during removal. Refill with the coolant type the vehicle maker specifies and remove trapped air using the procedure for your engine.",
+          "Work only on a cold engine. A cooling system that is still hot is under pressure, and opening it can release scalding coolant.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model and engine",
+      "Photos of the old housing showing its hose connections and any sensor port",
+      "Whether your engine uses a separate thermostat or one built into the housing",
+      "Any number cast or printed on the housing",
+    ],
+    links: [
+      { label: "Engine thermostats", href: "/category/cooling/thermostats" },
+      { label: "Cooling system parts", href: "/category/cooling" },
+      { label: "Radiators and caps", href: "/category/cooling/radiators" },
+      { label: "Guide: engine overheating, which parts to check", href: "/guides/engine-overheating-parts-to-check" },
+    ],
+    related: ["engine-overheating-parts-to-check", "radiator-fluid-coolant-types"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "radiator-fluid-coolant-types",
+    title: "Radiator Fluid and Coolant Types",
+    description:
+      "What radiator fluid is, how IAT, OAT and hybrid coolants differ, why color is not a reliable guide, and when a top-up, drain-and-fill or flush makes sense.",
+    h1: "Radiator fluid: coolant types, mixing and flushing",
+    lede:
+      "Radiator fluid is the everyday name for engine coolant. Choosing the right one is less about color and more about the chemistry your vehicle maker specifies, and how you change it matters as much as what you buy.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    sections: [
+      {
+        heading: "Radiator fluid, coolant and antifreeze",
+        paragraphs: [
+          "Antifreeze is the concentrated liquid, usually based on ethylene glycol, though propylene glycol versions are also sold. Coolant normally means antifreeze already mixed with water. The mixture lowers the freezing point, raises the boiling point, and carries corrosion inhibitors that protect the radiator, the engine's metal passages and the water pump seal.",
+          "Those inhibitors are what separate one coolant from another. They are used up over time, which is why coolant has a service life even when the level never drops.",
+        ],
+      },
+      {
+        heading: "The main coolant chemistries",
+        paragraphs: ["Coolants are grouped by the inhibitor package they use. The names below appear on bottles and in service information:"],
+        bullets: [
+          "IAT (inorganic additive technology): the traditional formula with silicates and phosphates, found in many older vehicles. Its inhibitors wear out sooner than those in newer types.",
+          "OAT (organic acid technology): uses organic acids for longer-lasting protection. General Motors' Dex-Cool is a well-known OAT coolant.",
+          "HOAT (hybrid organic acid technology): combines organic acids with a smaller amount of silicate or phosphate.",
+          "Regional variations: phosphate-enhanced hybrids are common on Asian vehicles and silicate-enhanced organic coolants on European ones, and some makers require their own formula.",
+        ],
+      },
+      {
+        heading: "Why color is not a reliable guide",
+        paragraphs: [
+          "Coolant dye is chosen by each maker and brand, not set by any common standard. Two orange coolants can have different chemistries, and the same chemistry can be sold in green, pink, blue or yellow. Over time old coolant also discolors.",
+          "Go by the specification instead. The owner's manual names it, and many vehicles print it on the reservoir or the cap. Coolants labeled as universal or suitable for all makes should list the maker specifications they meet, so check that yours is among them.",
+        ],
+      },
+      {
+        heading: "Mixing, concentrate and premix",
+        paragraphs: [
+          "Mixing different chemistries can shorten inhibitor life, and some combinations can form sludge that blocks small passages. If plain water or a different coolant was added in an emergency, correct the mixture or replace the coolant soon afterward.",
+          "Concentrate has to be diluted before use, most often half and half, and distilled water is preferred because minerals in tap water can leave scale. Premixed coolant is ready to pour. Undiluted antifreeze is not stronger protection: it carries heat away less effectively and can freeze at a higher temperature than a proper mix.",
+        ],
+      },
+      {
+        heading: "Top-up, drain-and-fill or flush",
+        paragraphs: [
+          "Check the level with the engine cold, against the marks on the reservoir. A small top-up now and then is normal, but a level that keeps dropping points to a leak or an internal problem that needs finding.",
+          "A drain-and-fill empties the radiator, and sometimes the engine block through its drain plugs, then refills with new coolant. It replaces only part of the coolant, because some stays in the block and heater core. A flush circulates clean water or a cleaning product through the system first, which is the usual approach when changing to a different chemistry or when the old coolant is dirty.",
+          "Coolant that looks rusty, has an oily film or has turned milky points to corrosion or a gasket problem, and a technician should check the system before new coolant goes in. Test strips or a refractometer show the freeze protection and condition of coolant that still looks clean.",
+          "After refilling, air pockets have to be purged. Some engines have bleed screws, others need a funnel kit or a vacuum fill tool, and the service information gives the steps for yours.",
+        ],
+      },
+      {
+        heading: "Safe handling and disposal",
+        paragraphs: [
+          "Glycol coolant tastes sweet, which makes spills dangerous to children, dogs and cats. Keep containers closed and out of reach, wipe up drips straight away, and never pour used coolant down a drain or onto the ground. Your local hazardous-waste program can tell you where to take it for recycling.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model and engine",
+      "The coolant specification from the owner's manual, reservoir or cap, if you have it",
+      "Concentrate or premixed, and roughly how much you need",
+      "Any hoses, cap or thermostat you plan to replace at the same time",
+    ],
+    links: [
+      { label: "Cooling system parts", href: "/category/cooling" },
+      { label: "Radiators and caps", href: "/category/cooling/radiators" },
+      { label: "Engine thermostats", href: "/category/cooling/thermostats" },
+      { label: "Guide: thermostat housing leaks", href: "/guides/thermostat-housing-leak" },
+    ],
+    related: ["engine-overheating-parts-to-check", "thermostat-housing-leak"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "read-oem-parts-diagram",
+    title: "How to Read an OEM Parts Diagram",
+    description:
+      "How to read an exploded OEM parts diagram for Ford, Chevy, Ram, Jeep and other makes: callouts, footnotes, production splits, quantities and assemblies.",
+    h1: "How to read an OEM parts diagram",
+    lede:
+      "Factory parts diagrams look complicated, but they follow the same logic across almost every make. Once you know how the drawing, the callouts and the notes fit together, you can describe the exact part you need.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    sections: [
+      {
+        heading: "What a parts diagram shows",
+        paragraphs: [
+          "A parts diagram is an exploded drawing: the pieces of an assembly are drawn pulled apart in the order they fit together, with a reference number beside each one. Next to the drawing is a parts list that turns each reference number into a description, a part number, a quantity and notes.",
+          "Diagrams are grouped by system, such as engine, brakes, suspension, body or electrical, and then by smaller areas like a front door or a rear axle. Whether you are looking at an F-150 front suspension, a Silverado door or a Wrangler bumper, the drawing works the same way.",
+        ],
+      },
+      {
+        heading: "Callouts are not part numbers",
+        paragraphs: [
+          "The small number pointing at each piece is a callout, also called a reference or key number. It only identifies the position in that drawing. One callout can lead to several part numbers in the list, one for each engine, trim or production period that shares the drawing.",
+          "Read the quantity column carefully. Depending on the catalog, a quantity can mean per side, per assembly or per vehicle, and a part shown once in the drawing may be used in several places.",
+        ],
+      },
+      {
+        heading: "Reading the notes column",
+        paragraphs: ["The notes are where the right line is decided. Abbreviations vary by maker, but these are common:"],
+        bullets: [
+          "LH and RH: left hand and right hand, judged from the driver's seat facing forward.",
+          "w/ and w/o: with or without an option, such as a towing package, heated mirrors or a particular axle.",
+          "From and to a date: a production change, so the build date on the door-jamb label decides which line applies.",
+          "Engine codes, transmission codes and trim names that limit a line to certain versions.",
+          "Notes such as included with, or not sold separately, which mean the piece only comes as part of a larger assembly.",
+        ],
+      },
+      {
+        heading: "Assemblies, kits and hardware",
+        paragraphs: [
+          "Some callouts are complete assemblies that contain several smaller callouts, for example a hub assembly that includes the bearing, or a mirror that includes its glass and motor. Buying the assembly is often simpler; buying the smaller part is only possible when the maker sells it separately.",
+          "Bolts, nuts, clips and seals usually have their own callouts. Some fasteners are meant to be used once, such as certain stretch bolts and plastic retaining clips, so check whether the service information calls for new ones and add them to the request.",
+        ],
+      },
+      {
+        heading: "When the drawing doesn't match the vehicle",
+        paragraphs: [
+          "Drawings are often reused across several model years, so a picture can show an older or newer design than the one on your vehicle. Dealer-installed accessories, upfitter equipment and earlier repairs with aftermarket parts may not appear at all.",
+          "When in doubt, compare the old part with the drawing in hand. Count the mounting points, note the connector shape and look for numbers or date codes, then use those details to choose between lines.",
+        ],
+      },
+      {
+        heading: "Turning a diagram into a quote request",
+        paragraphs: [
+          "The most useful request names the diagram section, the callout, the part number you read from the list, and any note that applied, together with the full VIN. A screenshot of the diagram with the callout circled removes most of the guesswork.",
+          "Elite Enterprizes matches those details to your VIN and replies with an itemized quote that confirms fitment, price and availability for each part before anything is ordered.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "The full 17-character VIN",
+      "The diagram section and callout number, ideally with a screenshot",
+      "The part numbers and notes you read from the parts list",
+      "Photos of the old part and any numbers on it",
+    ],
+    links: [
+      { label: "How we confirm fitment", href: "/fitment" },
+      { label: "Guide: OEM part number lookup", href: "/guides/oem-part-number-lookup" },
+      { label: "Guide: finding car parts by VIN", href: "/guides/parts-by-vin" },
+      { label: "Auto body parts", href: "/category/body-parts" },
+    ],
+    related: ["oem-part-number-lookup", "parts-by-vin"],
+    reviewStatus: "pending-mechanic-review",
+  },
 ];
 
 export const GUIDES_BY_SLUG: Record<string, Guide> = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));

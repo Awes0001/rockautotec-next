@@ -274,6 +274,8 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
       { label: "Radiators", href: "/category/cooling/radiators" },
       { label: "Thermostats", href: "/category/cooling/thermostats" },
       { label: "Guide: engine overheating, which parts to check", href: "/guides/engine-overheating-parts-to-check" },
+      { label: "Guide: thermostat housing leaks", href: "/guides/thermostat-housing-leak" },
+      { label: "Guide: radiator fluid and coolant types", href: "/guides/radiator-fluid-coolant-types" },
     ],
     related: ["Engine", "Climate Control", "Electrical"],
   },
@@ -518,6 +520,7 @@ export const CATEGORY_GUIDES: Partial<Record<Category, CategoryGuide>> = {
       { label: "Non-returnable parts", href: "/returns#exclusions" },
       { label: "Guide: OEM vs aftermarket parts", href: "/guides/oem-vs-aftermarket-parts" },
       { label: "Guide: OEM part number lookup", href: "/guides/oem-part-number-lookup" },
+      { label: "Guide: how to read an OEM parts diagram", href: "/guides/read-oem-parts-diagram" },
     ],
   },
   "Tires & Wheels": {
