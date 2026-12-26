@@ -15,8 +15,10 @@ import BuyingGuides from "@/components/home/buying-guides";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-// Approved reviews appear within a few minutes (moderation also revalidates "/" immediately).
-export const revalidate = 300;
+// Approved reviews come from the database. Moderation revalidates "/" the moment a review is approved
+// (app/admin/actions.ts), so a daily refresh is enough. A 5-minute refresh woke the Neon database on
+// almost every crawler visit and used up the free plan's monthly compute allowance (December 2026).
+export const revalidate = 86400;
 
 /**
  * Homepage — Reference 1 layout:

@@ -1,0 +1,65 @@
+# Uptime check for www.rockautotec.com.
+# Runs every 15 minutes (GitHub may start scheduled runs a few minutes late). A failed run sends GitHub's
+# "workflow run failed" notification to the repository owner by email and in the GitHub mobile app.
+# It never calls anything that touches the database (no /reviews, /admin, /quote or order lookup), so it
+# does not use Neon compute.
+name: Uptime check
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the live site
+        shell: bash
+        run: |
+          set -u
+          SITE="https://www.rockautotec.com"
+          fail=0
+
+          # Try each check up to 3 times, 20 seconds apart, so one slow response is not reported as an outage.
+          check() {
+            local name="$1" expected="$2"; shift 2
+            local code body
+            for attempt in 1 2 3; do
+              body="$(mktemp)"
+              code="$(curl -sS -o "$body" -w '%{http_code}' --max-time 20 "$@" || echo 000)"
+              if [ "$code" = "$expected" ]; then
+                echo "OK    $name ($code)"
+                rm -f "$body"; return 0
+              fi
+              rm -f "$body"
+              sleep 20
+            done
+            echo "::error::$name returned $code, expected $expected"
+            fail=1
+          }
+
+          check "Homepage" 200 "$SITE/"
+          check "Parts catalog" 200 "$SITE/parts"
+          check "Contact page" 200 "$SITE/contact"
+          # An empty submission must be rejected by validation (400), which proves the server code is
+          # running without saving anything or touching the database.
+          check "Quote form API" 400 -X POST -H 'content-type: application/json' --data '{}' "$SITE/api/availability-request"
+          check "Contact form API" 400 -X POST -H 'content-type: application/json' --data '{}' "$SITE/api/contact"
+
+          # The homepage must still be ours (brand name and phone link present).
+          home="$(curl -sS --max-time 20 "$SITE/" || true)"
+          if ! grep -q "Elite Enterprizes" <<<"$home" || ! grep -q 'href="tel:' <<<"$home"; then
+            echo "::error::Homepage is up but the brand name or phone link is missing"
+            fail=1
+          fi
+
+          exit $fail

@@ -13,8 +13,9 @@ export const metadata: Metadata = {
   }),
 };
 
-// Approved reviews change when staff moderate them, so render on request.
-export const dynamic = "force-dynamic";
+// Approved reviews change only when staff moderate them, and moderation revalidates "/reviews" at once
+// (app/admin/actions.ts). Rendering on every request woke the database for each visit and crawl.
+export const revalidate = 86400;
 
 export default async function ReviewsPage() {
   const [reviews, summary] = await Promise.all([listApprovedReviews(60), reviewSummary()]);
