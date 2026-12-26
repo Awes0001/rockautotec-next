@@ -10,6 +10,7 @@ import Logo from "@/components/logo";
 
 const HELP_LINKS: [string, string][] = [
   ["Request a Quote", quoteHref({ name: "" })],
+  ["How Ordering Works", "/how-it-works"],
   ["Order Status", "/orders"],
   ["Fitment Help", "/fitment"],
   ["Parts Guides", "/guides"],

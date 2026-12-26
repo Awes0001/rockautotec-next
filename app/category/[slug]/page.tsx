@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CantFindPart from "@/components/cant-find-part";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowRight, FileText, Phone } from "lucide-react";
@@ -305,6 +306,9 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           </div>
         </section>
       )}
+      <div className="container-site pb-12">
+        <CantFindPart make={make || undefined} />
+      </div>
     </>
   );
 }
