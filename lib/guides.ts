@@ -117,7 +117,7 @@ export const GUIDES: Guide[] = [
         href: "https://consumer.ftc.gov/articles/auto-warranties-and-auto-service-contracts",
       },
     ],
-    related: ["parts-by-vin", "brake-job-parts-checklist"],
+    related: ["parts-by-vin", "brake-job-parts-checklist", "new-used-remanufactured-auto-parts"],
     reviewStatus: "pending-mechanic-review",
   },
   {
@@ -249,7 +249,7 @@ export const GUIDES: Guide[] = [
       { label: "Brake rotors", href: "/category/brakes/brake-rotors" },
       { label: "Brake calipers", href: "/category/brakes/brake-calipers" },
     ],
-    related: ["oem-vs-aftermarket-parts", "parts-by-vin"],
+    related: ["oem-vs-aftermarket-parts", "parts-by-vin", "ceramic-vs-semi-metallic-brake-pads"],
     reviewStatus: "pending-mechanic-review",
   },
   {
@@ -1769,6 +1769,185 @@ export const GUIDES: Guide[] = [
       { label: "Auto body parts", href: "/category/body-parts" },
     ],
     related: ["oem-part-number-lookup", "parts-by-vin"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "ceramic-vs-semi-metallic-brake-pads",
+    title: "Ceramic vs Semi-Metallic Brake Pads",
+    description:
+      "Ceramic vs semi-metallic brake pads compared: noise, dust, heat, rotor wear and which type suits daily driving, towing or work trucks before you order.",
+    h1: "Ceramic vs semi-metallic brake pads",
+    lede:
+      "Most replacement pads fall into two families. Neither is better in every way: each trades quiet, clean braking against heat tolerance and bite, so the right choice depends on how the vehicle is used.",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    sections: [
+      {
+        heading: "What the two types are made of",
+        paragraphs: [
+          "Ceramic pads use a dense ceramic compound with fine copper-free or low-metal fibers bonded into it. The mix is designed to run quietly and leave a light, pale dust that doesn't stain wheels the way darker dust does.",
+          "Semi-metallic pads contain a large share of steel fibers or other metals blended with fillers and friction modifiers. The metal content conducts heat away from the pad surface and gives a firm initial bite, which is why many trucks and heavier vehicles leave the factory with them.",
+          "A third family, organic or non-asbestos organic pads, is softer still. It is mostly found on light, older or low-speed vehicles and is less common as an upgrade choice.",
+        ],
+      },
+      {
+        heading: "How they compare on the road",
+        paragraphs: ["The differences show up in a few areas drivers notice every day."],
+        bullets: [
+          "Noise: ceramic compounds are usually quieter; semi-metallic pads can make more noise, especially when cold.",
+          "Dust: ceramic dust is lighter in color and less noticeable; semi-metallic dust is darker and builds up faster on wheels.",
+          "Heat: semi-metallic pads tolerate repeated hard stops, towing and long downhill grades better before fading.",
+          "Cold bite: semi-metallic pads tend to grab firmly from cold; some ceramic compounds need a little warmth to reach full grip.",
+          "Rotor wear: the harder metal fibers in semi-metallic pads generally wear rotors faster than ceramic compounds.",
+        ],
+      },
+      {
+        heading: "Which suits your vehicle",
+        paragraphs: [
+          "For a commuter car or crossover driven mostly in town and on the highway, ceramic pads are a common choice because they stay quiet and clean. For a pickup that tows, a van carrying heavy loads, a police or delivery vehicle, or anything driven hard in the mountains, semi-metallic pads usually cope better with the heat.",
+          "The safest starting point is the pad type the vehicle was built with. Manufacturers match the friction material to the rotor size, caliper and vehicle weight. Moving away from it can change pedal feel and, on some vehicles, how the electronic stability system behaves under hard braking.",
+          "Whatever the type, fit pads as an axle set, follow the bedding-in procedure in the pad instructions, and check that the new pads come with any wear sensor your vehicle uses. Mixing compounds side to side on the same axle is never a good idea.",
+        ],
+      },
+      {
+        heading: "Ordering the right pads",
+        paragraphs: [
+          "Pad shape depends on the caliper, and some models offer two or three brake packages in the same model year. When we quote pads, we confirm the brake package from your VIN and tell you which friction type each option uses, so you can choose with the trade-offs above in mind.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model, trim and engine",
+      "Front, rear or both axles",
+      "How the vehicle is used: daily driving, towing, heavy loads or fleet work",
+      "Whether you prefer ceramic or semi-metallic, if you already know",
+    ],
+    links: [
+      { label: "Brake pads", href: "/category/brakes/brake-pads" },
+      { label: "Brake rotors", href: "/category/brakes/brake-rotors" },
+      { label: "Brake parts", href: "/category/brakes" },
+    ],
+    related: ["brake-job-parts-checklist", "drilled-slotted-vs-blank-rotors"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "drilled-slotted-vs-blank-rotors",
+    title: "Drilled vs Slotted vs Blank Rotors",
+    description:
+      "Drilled, slotted and blank brake rotors compared: what each design does, where cracks and pad wear come in, and which rotor makes sense for your vehicle.",
+    h1: "Drilled vs slotted vs blank brake rotors",
+    lede:
+      "Holes and grooves make a rotor look like it came off a race car, but they change how the rotor behaves too. Here is what each design really does and when a plain rotor is the smarter buy.",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    sections: [
+      {
+        heading: "Blank rotors",
+        paragraphs: [
+          "A blank rotor has a smooth, uninterrupted braking surface. It is what nearly every passenger vehicle and light truck uses from the factory. With no holes to weaken it and the full surface in contact with the pad, a blank rotor is strong, quiet and kind to pads.",
+          "Vented blank rotors have cooling vanes between two braking faces and are standard on the front of most vehicles. Solid blank rotors are a single plate and are common on the rear of lighter cars.",
+        ],
+      },
+      {
+        heading: "Slotted rotors",
+        paragraphs: [
+          "Slots are shallow grooves machined across the braking face. As the rotor turns, they wipe away gas, dust and glazed material from the pad surface, which can keep the bite consistent during repeated hard stops.",
+          "The trade-offs are more pad wear, a little more noise, and sometimes a faint hum or vibration at low speed. Slotted rotors suit towing, heavy loads and spirited driving more than a quiet daily commute.",
+        ],
+      },
+      {
+        heading: "Drilled rotors",
+        paragraphs: [
+          "Cross-drilled rotors have holes through the braking face. They were introduced when older pad materials released gas under heat, and the holes gave that gas somewhere to go. Modern pads release far less, so the practical benefit today is mostly lighter weight and appearance.",
+          "Holes create stress points. Under repeated heavy heat, cheap or poorly made drilled rotors can develop small cracks that start at the hole edges. For a vehicle that tows or works hard, a slotted or blank rotor is generally the sturdier choice.",
+          "Drilled-and-slotted rotors combine both features and carry both sets of trade-offs.",
+        ],
+      },
+      {
+        heading: "Coatings and pairing",
+        paragraphs: [
+          "Many replacement rotors have a protective coating on the hub, edge and cooling vanes to slow rust, which helps on roads that are salted in winter. Any coating on the braking face wears away during the first few stops.",
+          "Replace rotors as an axle pair, and fit new pads with new rotors so the two surfaces bed in together.",
+        ],
+      },
+      {
+        heading: "Choosing a rotor",
+        paragraphs: [
+          "For most daily drivers, a quality blank rotor of the correct size is the right answer: it matches the factory design and the pads it was engineered with. Consider slotted rotors if the vehicle regularly tows or carries heavy loads. Treat drilled rotors mainly as an appearance choice and buy them from a reputable maker.",
+          "Whatever the design, rotors must match your brake package exactly, including diameter, thickness, hat height and bolt pattern. Directional rotors also have a left and a right side. We confirm these details from your VIN before quoting, and the quote states which design each option uses.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model, trim and engine",
+      "Front, rear or both axles",
+      "Preferred rotor design: blank, slotted or drilled",
+      "The diameter or the number stamped on the old rotor, if readable",
+    ],
+    links: [
+      { label: "Brake rotors", href: "/category/brakes/brake-rotors" },
+      { label: "Brake pads", href: "/category/brakes/brake-pads" },
+      { label: "Brake calipers", href: "/category/brakes/brake-calipers" },
+    ],
+    related: ["ceramic-vs-semi-metallic-brake-pads", "brake-job-parts-checklist"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "new-used-remanufactured-auto-parts",
+    title: "New, Used or Remanufactured Parts?",
+    description:
+      "New, used, rebuilt and remanufactured auto parts explained in plain language: what each label means, the risks, core charges and when each choice makes sense.",
+    h1: "New, used or remanufactured auto parts?",
+    lede:
+      "The same part can be sold new, used, rebuilt or remanufactured. The labels sound similar but mean very different things for condition, risk and what you get if something goes wrong.",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    sections: [
+      {
+        heading: "What each label means",
+        paragraphs: ["Sellers don't always use these words the same way, so ask what was actually done to the part."],
+        bullets: [
+          "New: never installed. It can be an OEM part from the vehicle maker's supply chain or a new aftermarket part made by another company.",
+          "Remanufactured: a used unit taken fully apart, cleaned, inspected, rebuilt with new wear parts and tested to a written specification before sale.",
+          "Rebuilt: usually means only the failed or worn components were replaced. The scope of the work varies a lot between rebuilders.",
+          "Used or recycled: removed from another vehicle, often a salvage vehicle, and sold as-is or after a basic check.",
+        ],
+      },
+      {
+        heading: "When remanufactured makes sense",
+        paragraphs: [
+          "Remanufacturing is common for alternators, starters, brake calipers, steering racks, power steering pumps, transmissions and some engine computers. These parts have a durable housing and internal wear parts that can be renewed, so a remanufactured unit is often a cost-effective alternative to a brand-new one.",
+          "Remanufactured parts often carry a core charge. That deposit encourages you to return your old unit so it can be rebuilt in turn. Before you buy, check the amount, the return conditions and who pays for return shipping. We list these terms in the quote whenever a core charge applies.",
+        ],
+      },
+      {
+        heading: "The risks of used parts",
+        paragraphs: [
+          "A used part can be a sensible way to find a body panel in the right factory color or a hard-to-find trim piece. For wear and safety items it is a gamble: there is usually no reliable record of how long the part was in service, how it was removed or how it was stored.",
+          "Avoid used brake hydraulics, steering joints, suspension ball joints, airbag parts and seat belts. For electronic modules, a used unit may need programming to your VIN before it works.",
+        ],
+      },
+      {
+        heading: "Making the choice",
+        paragraphs: [
+          "Weigh the age and value of the vehicle, how long you plan to keep it and what the warranty covers for each option. New parts suit safety systems and vehicles you'll keep for years. Remanufactured units are a strong value for rotating electrical and hydraulic assemblies. Used parts fit best for cosmetic and structural pieces that are easy to inspect.",
+          "When Elite Enterprizes quotes a used or remanufactured part, it is named as such in the quote and on the invoice, and we send photos before you order it, so you can compare options before accepting anything.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model, trim and engine",
+      "The part you need and whether you prefer new or remanufactured",
+      "A photo of the old part and any label or tag on it",
+      "Whether you can return your old unit as a core",
+    ],
+    links: [
+      { label: "Alternators", href: "/category/electrical/alternators" },
+      { label: "Starter motors", href: "/category/electrical/starters" },
+      { label: "Brake calipers", href: "/category/brakes/brake-calipers" },
+      { label: "Warranty policy", href: "/warranty" },
+    ],
+    related: ["remanufactured-vs-new-alternator-starter", "oem-vs-aftermarket-parts"],
     reviewStatus: "pending-mechanic-review",
   },
 ];
