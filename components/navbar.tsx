@@ -234,7 +234,7 @@ export default function Navbar({ makes }: { makes: NavMake[] }) {
           <a href={BUSINESS.phoneTel} aria-label={`Call ${BUSINESS.phoneDisplay}`} className="flex items-center gap-2.5 rounded-lg bg-brand-600 px-2.5 py-2 text-white shadow-sm hover:bg-brand-700 min-[360px]:px-3 sm:px-4">
             <Phone className="h-5 w-5" />
             <span className="hidden leading-tight sm:block">
-              <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-white/85">Call now</span>
+              <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-white">Call now</span>
               <span className="block font-display text-lg font-bold tracking-wide">{BUSINESS.phoneDisplay}</span>
             </span>
             {/* Icon only on very narrow phones (320px) so the header never overflows the screen. */}

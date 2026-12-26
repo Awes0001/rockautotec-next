@@ -93,7 +93,7 @@ export default function Footer() {
 
       <div className="border-t border-zinc-200 bg-surface">
         {/* Extra bottom space so the floating help and call buttons never cover this line. */}
-        <div className="container-site flex flex-col gap-3 pt-5 pb-24 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-site flex flex-col gap-3 pt-5 pb-24 text-xs text-zinc-600 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {BUSINESS.name}. {BUSINESS.identityLine} All rights reserved.
           </p>
