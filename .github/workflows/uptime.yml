@@ -51,9 +51,10 @@ jobs:
           check "Parts catalog" 200 "$SITE/parts"
           check "Contact page" 200 "$SITE/contact"
           # An empty submission must be rejected by validation (400), which proves the server code is
-          # running without saving anything or touching the database.
-          check "Quote form API" 400 -X POST -H 'content-type: application/json' --data '{}' "$SITE/api/availability-request"
-          check "Contact form API" 400 -X POST -H 'content-type: application/json' --data '{}' "$SITE/api/contact"
+          # running without saving anything or touching the database. The form APIs accept only
+          # same-origin posts (lib/public-origin.ts), so send the site's own Origin like a browser does.
+          check "Quote form API" 400 -X POST -H "Origin: $SITE" -H 'content-type: application/json' --data '{}' "$SITE/api/availability-request"
+          check "Contact form API" 400 -X POST -H "Origin: $SITE" -H 'content-type: application/json' --data '{}' "$SITE/api/contact"
 
           # The homepage must still be ours (brand name and phone link present).
           home="$(curl -sS --max-time 20 "$SITE/" || true)"

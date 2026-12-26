@@ -20,6 +20,8 @@ test("uptime workflow: every 15 minutes, never touches database-backed paths", (
   const wf = read(".github/workflows/uptime.yml");
   assert.match(wf, /cron: "\*\/15 \* \* \* \*"/);
   assert.match(wf, /permissions:\s*\n\s*contents: read/);
+  // The form APIs refuse posts without a trusted Origin (403), so the check must send one.
+  assert.equal((wf.match(/-H "Origin: \$SITE"/g) ?? []).length, 2);
   for (const path of ["/reviews", "/admin", "/quote/", "/orders", "/api/reviews", "/api/assistant"]) {
     assert.ok(!wf.includes(`$SITE${path}`), `uptime check must not call ${path}`);
   }
