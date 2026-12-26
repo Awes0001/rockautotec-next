@@ -124,7 +124,7 @@ function AvailabilityRequestForm() {
               <p className="eyebrow">Request a quote</p>
               <h2 id="quote-form-title" className="section-title mt-1 !text-3xl sm:!text-4xl">Technical Sourcing Request Form</h2>
             </div>
-            <p id="quote-form-note" className="text-xs text-zinc-500">Fields marked * are required.</p>
+            <p id="quote-form-note" className="text-xs text-zinc-600">Fields marked * are required.</p>
           </div>
           <p className="mt-3 max-w-2xl text-sm text-zinc-600">
             Send the part you need and your vehicle details. A specialist checks fitment and availability and sends you a

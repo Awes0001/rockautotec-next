@@ -57,7 +57,7 @@ export default function FeatureBanners() {
             </span>
             <div>
               <p className="font-display text-2xl font-extrabold uppercase leading-none sm:text-3xl">Hard-to-find parts? We can source it.</p>
-              <p className="mt-1.5 text-sm text-white/85">Send the part name, OEM number or a photo. A specialist checks our supplier network and quotes you.</p>
+              <p className="mt-1.5 text-sm text-white">Send the part name, OEM number or a photo. A specialist checks our supplier network and quotes you.</p>
             </div>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
