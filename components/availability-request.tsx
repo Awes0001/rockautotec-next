@@ -124,7 +124,7 @@ function AvailabilityRequestForm() {
               <p className="eyebrow">Request a quote</p>
               <h2 id="quote-form-title" className="section-title mt-1 !text-3xl sm:!text-4xl">Technical Sourcing Request Form</h2>
             </div>
-            <p id="quote-form-note" className="text-xs text-zinc-500">Fields marked * are required.</p>
+            <p id="quote-form-note" className="text-xs text-zinc-600">Fields marked * are required.</p>
           </div>
           <p className="mt-3 max-w-2xl text-sm text-zinc-600">
             Send the part you need and your vehicle details. A specialist checks fitment and availability and sends you a
@@ -197,7 +197,7 @@ function AvailabilityRequestForm() {
               </>
             )}
           </button>
-          <p className="mt-2 text-center text-xs text-zinc-500">
+          <p className="mt-2 text-center text-xs text-zinc-600">
             By submitting, you agree to our{" "}
             <Link href="/privacy" className="font-semibold text-zinc-700 underline hover:text-brand-700">Privacy Policy</Link>.
           </p>
@@ -214,7 +214,7 @@ function AvailabilityRequestForm() {
             </p>
           )}
 
-          <p className="mt-3 text-center text-xs text-zinc-500">
+          <p className="mt-3 text-center text-xs text-zinc-600">
             Submitting a request doesn&apos;t place an order. We never ask for card details by web form, email or text.
           </p>
         </form>

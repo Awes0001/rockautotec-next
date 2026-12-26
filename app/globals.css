@@ -43,7 +43,7 @@ body {
   }
 
   .eyebrow {
-    @apply text-sm font-semibold text-zinc-500;
+    @apply text-sm font-semibold text-zinc-600;
   }
 
   .btn-red,
