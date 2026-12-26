@@ -15,7 +15,7 @@ function CreditTable({ rows }: { rows: ImageCredit[] }) {
   return (
     <div className="mt-4 overflow-x-auto rounded-lg border border-zinc-200">
       <table className="w-full min-w-[640px] text-left text-sm">
-        <thead className="bg-surface text-xs uppercase tracking-wider text-zinc-500">
+        <thead className="bg-surface text-xs uppercase tracking-wider text-zinc-600">
           <tr>
             <th scope="col" className="px-4 py-3">File</th>
             <th scope="col" className="px-4 py-3">Original</th>

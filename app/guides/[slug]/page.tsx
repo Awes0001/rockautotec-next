@@ -81,7 +81,7 @@ export default async function GuidePage({ params }: Props) {
 
           {guide.sources && (
             <div className="mt-2 border-t border-zinc-200 pt-5">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500">Sources</h2>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-600">Sources</h2>
               <ul className="mt-2 space-y-1.5 text-sm">
                 {guide.sources.map((s) => (
                   <li key={s.href}>
@@ -110,7 +110,7 @@ export default async function GuidePage({ params }: Props) {
           </div>
 
           <nav aria-label="Related pages" className="panel p-5">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500">Related pages</h2>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-600">Related pages</h2>
             <ul className="mt-3 space-y-2 text-sm">
               {guide.links.map((l) => (
                 <li key={l.href}>

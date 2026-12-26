@@ -191,7 +191,7 @@ export default async function PartTypePage({ params, searchParams }: Props) {
 
           {related.length > 0 && (
             <>
-              <h2 className="mt-10 text-xs font-bold uppercase tracking-wider text-zinc-500">Related parts</h2>
+              <h2 className="mt-10 text-xs font-bold uppercase tracking-wider text-zinc-600">Related parts</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {related.map((r) => (
                   <li key={r.slug}>
@@ -208,7 +208,7 @@ export default async function PartTypePage({ params, searchParams }: Props) {
 
           {relatedGuides.length > 0 && (
             <>
-              <h2 className="mt-10 text-xs font-bold uppercase tracking-wider text-zinc-500">Related guides</h2>
+              <h2 className="mt-10 text-xs font-bold uppercase tracking-wider text-zinc-600">Related guides</h2>
               <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                 {relatedGuides.map((g) => (
                   <li key={g.slug}>
