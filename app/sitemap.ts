@@ -30,6 +30,7 @@ const STATIC_PATHS = [
   "/parts",
   "/fleet",
   "/fitment",
+  "/how-it-works",
   "/guides",
   "/about",
   "/contact",

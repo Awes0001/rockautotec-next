@@ -36,6 +36,7 @@ export function GET() {
     link("Home", "/", "overview and quote form"),
     link("All parts categories", "/parts"),
     link("Fitment and VIN help", "/fitment", "how fitment is confirmed before quoting"),
+    link("How ordering works", "/how-it-works", "each step from quote request to delivery, and when payment is taken"),
     link("Fleet and repair shop sourcing", "/fleet"),
     link("Parts guides", "/guides"),
     "",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CantFindPart from "@/components/cant-find-part";
 import { jsonLdString, pageMetadata } from "@/lib/seo";
 import { POLICY } from "@/lib/policy";
 import { BUSINESS } from "@/lib/business";
@@ -187,6 +188,9 @@ export default async function PartsPage({ searchParams }: Props) {
           }}
         />
       </section>
+      <div className="container-site pb-12">
+        <CantFindPart />
+      </div>
     </>
   );
 }

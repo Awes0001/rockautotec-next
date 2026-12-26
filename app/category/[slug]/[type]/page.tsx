@@ -7,6 +7,8 @@ import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
 import { partTypeImage } from "@/lib/part-images";
 import { PART_TYPE_PAGES, partTypeHref, partTypePageFor } from "@/lib/part-type-content";
+import { partTypeFaqs } from "@/lib/part-type-faqs";
+import CantFindPart from "@/components/cant-find-part";
 import { breadcrumbJsonLd, jsonLdString, pageMetadata } from "@/lib/seo";
 import { CATEGORY_SEO } from "@/lib/category-content";
 import { GUIDES } from "@/lib/guides";
@@ -67,6 +69,15 @@ export default async function PartTypePage({ params, searchParams }: Props) {
   const photo = partTypeImage(page.category, page.partType);
   const quoteLink = quoteHref({ name: page.h1, year, make, model });
 
+  const faqs = partTypeFaqs(page.slug);
+  const faqJsonLd = faqs.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      }
+    : null;
+
   const breadcrumbs = breadcrumbJsonLd([
     ["All categories", "/parts"],
     [page.category, `/category/${page.categorySlug}`],
@@ -76,6 +87,7 @@ export default async function PartTypePage({ params, searchParams }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbs) }} />
+      {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }} />}
       <PageHero
         title={page.h1}
         eyebrow={vehicle ? `For your ${year} ${make} ${model}` : CATEGORY_SEO[page.category].h1}
@@ -106,6 +118,24 @@ export default async function PartTypePage({ params, searchParams }: Props) {
               </div>
             </div>
           ))}
+          {faqs.length > 0 && (
+            <div className="mb-8" id="faq">
+              <h2 className="h-display text-2xl text-zinc-900 sm:text-3xl">Common questions</h2>
+              <div className="mt-3 divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
+                {faqs.map((f) => (
+                  <details key={f.q} className="group p-4">
+                    <summary className="cursor-pointer list-none font-semibold text-zinc-900 marker:hidden">
+                      <span className="flex items-start justify-between gap-3">
+                        {f.q}
+                        <span aria-hidden className="text-brand-700 transition group-open:rotate-45">+</span>
+                      </span>
+                    </summary>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-700 sm:text-base">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )}
           <p className="text-sm text-zinc-600">
             Not sure where to find your VIN or which version your vehicle has? See our{" "}
             <Link href="/fitment" className="font-semibold text-brand-700 underline">fitment help</Link>, or browse all{" "}
@@ -173,6 +203,8 @@ export default async function PartTypePage({ params, searchParams }: Props) {
               </ul>
             </>
           )}
+
+          <CantFindPart className="mt-10" partName={page.h1} />
 
           {relatedGuides.length > 0 && (
             <>

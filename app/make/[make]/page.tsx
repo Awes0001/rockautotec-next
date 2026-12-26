@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CantFindPart from "@/components/cant-find-part";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Car, ChevronRight, ArrowLeft, FileText, Phone, Search, Zap } from "lucide-react";
@@ -293,6 +294,8 @@ export default async function MakePage({ params }: Props) {
             ))}
           </ul>
         </section>
+
+        <CantFindPart className="mb-8" make={makeName} />
 
         {/* ── Back to the catalog hub ─────────────────────────────────────── */}
         <div className="pb-4">

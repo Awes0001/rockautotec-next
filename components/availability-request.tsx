@@ -245,6 +245,9 @@ function AvailabilityRequestForm() {
                 </li>
               ))}
             </ol>
+            <Link href="/how-it-works" className="mt-4 inline-block text-sm font-semibold text-brand-700 underline">
+              See how ordering works
+            </Link>
           </div>
 
           <div className="panel p-6">
