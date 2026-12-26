@@ -88,7 +88,7 @@ export default async function CustomerQuotePage({ params, searchParams }: Props)
             </section>
 
             <section className="card p-5">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-500">Price</h2>
+              <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-600">Price</h2>
               <dl className="mt-3 space-y-1.5 text-sm">
                 {lines.map(([label, cents]) => (
                   <div key={label} className="flex justify-between"><dt className="text-zinc-600">{label}</dt><dd className="tabular-nums">{cents < 0 ? `−${formatCents(-cents)}` : formatCents(cents)}</dd></div>

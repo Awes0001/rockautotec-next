@@ -116,7 +116,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       <section className="container-site py-10">
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-xs font-bold uppercase tracking-wider text-zinc-500">Part type</span>
+            <span className="mr-1 text-xs font-bold uppercase tracking-wider text-zinc-600">Part type</span>
             <Link href={filterHref({ type: undefined })} className={chip(!type)}>All</Link>
             {types.map((t) => (
               <Link key={t} href={typeHref(t)} className={chip(type === t)}>{t}</Link>
@@ -124,7 +124,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           </div>
           {listedBrands.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-xs font-bold uppercase tracking-wider text-zinc-500">Brand</span>
+              <span className="mr-1 text-xs font-bold uppercase tracking-wider text-zinc-600">Brand</span>
               <Link href={filterHref({ brand: undefined })} className={chip(!brand)}>All</Link>
               {listedBrands.map((b) => (
                 <Link key={b} href={filterHref({ brand: b })} className={chip(brand === b)}>{b}</Link>
@@ -280,7 +280,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-zinc-700">
                 {guide.quoteDetails.map((d) => <li key={d}>{d}</li>)}
               </ul>
-              <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-zinc-500">Related categories</h3>
+              <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-zinc-600">Related categories</h3>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {guide.related.map((c) => (
                   <li key={c}>
@@ -292,7 +292,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               </ul>
               {guide.links && (
                 <>
-                  <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-zinc-500">Useful pages</h3>
+                  <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-zinc-600">Useful pages</h3>
                   <ul className="mt-2 space-y-1.5 text-sm">
                     {guide.links.map((l) => (
                       <li key={l.href}>

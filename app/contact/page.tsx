@@ -51,22 +51,22 @@ export default function ContactPage() {
       <section className="container-site grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <a href={BUSINESS.phoneTel} className="card p-5 hover:border-brand-600">
           <Phone className="h-6 w-6 text-brand-600" />
-          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Call</p>
+          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-600">Call</p>
           <p className="font-bold text-zinc-900">{BUSINESS.phoneDisplay}</p>
         </a>
         <a href="#message" className="card p-5 hover:border-brand-600">
           <Mail className="h-6 w-6 text-brand-600" />
-          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Message</p>
+          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-600">Message</p>
           <p className="font-bold text-zinc-900">Send us a message</p>
         </a>
         <Link href={quoteHref({ name: "" })} className="card p-5 hover:border-brand-600">
           <FileText className="h-6 w-6 text-brand-600" />
-          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Quote</p>
+          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-600">Quote</p>
           <p className="font-bold text-zinc-900">Request a parts quote</p>
         </Link>
         <Link href="/orders" className="card p-5 hover:border-brand-600">
           <Package className="h-6 w-6 text-brand-600" />
-          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Orders</p>
+          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-600">Orders</p>
           <p className="font-bold text-zinc-900">Check order status</p>
         </Link>
       </section>

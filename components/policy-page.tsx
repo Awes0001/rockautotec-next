@@ -27,7 +27,7 @@ export default function PolicyPage({
       <div className="container-site grid gap-10 py-12 lg:grid-cols-[240px_1fr]">
         <aside className="lg:sticky lg:top-40 lg:self-start">
           <nav aria-label="On this page" className="rounded-lg border border-zinc-200 p-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">On this page</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-zinc-600">On this page</p>
             <ol className="mt-3 space-y-1.5 text-sm">
               {sections.map((s) => (
                 <li key={s.id}>

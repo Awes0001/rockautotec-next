@@ -210,7 +210,7 @@ export default async function MakePage({ params }: Props) {
             </ul>
             {related.length > 0 && (
               <>
-                <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-zinc-500">Related makes</h3>
+                <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-zinc-600">Related makes</h3>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {related.map((r) => (
                     <li key={r.slug}>
