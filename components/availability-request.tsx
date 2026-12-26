@@ -122,7 +122,7 @@ function AvailabilityRequestForm() {
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <p className="eyebrow">Request a quote</p>
-              <h2 id="quote-form-title" className="section-title mt-1 !text-3xl sm:!text-4xl">Technical Sourcing Request Form</h2>
+              <h2 id="quote-form-title" className="section-title mt-1 !text-3xl sm:!text-4xl">Get a parts quote</h2>
             </div>
             <p id="quote-form-note" className="text-xs text-zinc-600">Fields marked * are required.</p>
           </div>
@@ -140,50 +140,60 @@ function AvailabilityRequestForm() {
             </a>
           </div>
 
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <label className="block">
-              <span className="field-label">First Name *</span>
-              <input name="firstName" type="text" autoComplete="given-name" required maxLength={80} className="field" />
-            </label>
-            <label className="block">
-              <span className="field-label">Last Name *</span>
-              <input name="lastName" type="text" autoComplete="family-name" required maxLength={80} className="field" />
-            </label>
-            <label className="block sm:col-span-2 lg:col-span-1">
-              <span className="field-label">Email Address *</span>
-              <input name="email" type="email" autoComplete="email" required maxLength={254} className="field" placeholder="you@example.com" />
-            </label>
-            <label className="block sm:col-span-2 lg:col-span-1">
-              <span className="field-label">Phone Number *</span>
-              <input name="phone" type="tel" autoComplete="tel" required maxLength={30} className="field" placeholder="(555) 555-0123" />
-            </label>
-            <div className="grid grid-cols-3 gap-3 sm:col-span-2">
-              <label className="block">
-                <span className="field-label">Year *</span>
-                <input name="year" type="text" required maxLength={4} inputMode="numeric" pattern="\d{4}" defaultValue={year} className="field" placeholder="2020" />
+          <fieldset className="mt-5">
+            <legend className="text-xs font-bold uppercase tracking-wider text-zinc-600">1. Part and vehicle</legend>
+            <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <label className="block sm:col-span-2 lg:col-span-3">
+                <span className="field-label">Which part do you need? *</span>
+                <textarea name="part" required minLength={3} maxLength={1000} rows={3} defaultValue={partValue} className="field" placeholder="Part name, OEM / part number, or a description of the problem" />
               </label>
-              <label className="block">
-                <span className="field-label">Make *</span>
-                <input name="make" type="text" required maxLength={80} defaultValue={make} className="field" placeholder="Toyota" />
-              </label>
-              <label className="block">
-                <span className="field-label">Model *</span>
-                <input name="model" type="text" required maxLength={100} defaultValue={model} className="field" placeholder="Camry" />
+              <div className="grid grid-cols-3 gap-3 sm:col-span-2 lg:col-span-3">
+                <label className="block">
+                  <span className="field-label">Year *</span>
+                  <input name="year" type="text" required maxLength={4} inputMode="numeric" pattern="\d{4}" enterKeyHint="next" defaultValue={year} className="field" placeholder="2020" />
+                </label>
+                <label className="block">
+                  <span className="field-label">Make *</span>
+                  <input name="make" type="text" required maxLength={80} autoCapitalize="words" enterKeyHint="next" defaultValue={make} className="field" placeholder="Toyota" />
+                </label>
+                <label className="block">
+                  <span className="field-label">Model *</span>
+                  <input name="model" type="text" required maxLength={100} autoCapitalize="words" enterKeyHint="next" defaultValue={model} className="field" placeholder="Camry" />
+                </label>
+              </div>
+              <label className="block sm:col-span-2 lg:col-span-3">
+                <span className="field-label">VIN (recommended)</span>
+                <input name="vin" type="text" maxLength={17} autoComplete="off" autoCapitalize="characters" spellCheck={false} enterKeyHint="next" defaultValue={vin} className="field font-mono uppercase tracking-wider" placeholder="17-character VIN" />
+                <span className="mt-1 block text-xs text-zinc-600">Driver-side dashboard, door-jamb sticker, or your registration card.</span>
               </label>
             </div>
-            <label className="block sm:col-span-2 lg:col-span-3">
-              <span className="field-label">VIN (recommended)</span>
-              <input name="vin" type="text" maxLength={17} defaultValue={vin} className="field font-mono uppercase tracking-wider" placeholder="17-character VIN" />
-            </label>
-            <label className="block sm:col-span-2 lg:col-span-3">
-              <span className="field-label">Which part do you need? *</span>
-              <textarea name="part" required minLength={3} maxLength={1000} rows={3} defaultValue={partValue} className="field" placeholder="Part name, OEM / part number, or a description of the problem" />
-            </label>
-            <div className="sm:col-span-2 lg:col-span-3">
-              <SmsConsentCheckbox id="quote-sms-consent" />
-              <HoneypotField />
+          </fieldset>
+
+          <fieldset className="mt-6">
+            <legend className="text-xs font-bold uppercase tracking-wider text-zinc-600">2. Where we send your quote</legend>
+            <div className="mt-3 grid gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="field-label">First Name *</span>
+                <input name="firstName" type="text" autoComplete="given-name" required maxLength={80} enterKeyHint="next" className="field" />
+              </label>
+              <label className="block">
+                <span className="field-label">Last Name *</span>
+                <input name="lastName" type="text" autoComplete="family-name" required maxLength={80} enterKeyHint="next" className="field" />
+              </label>
+              <label className="block">
+                <span className="field-label">Email Address *</span>
+                <input name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required maxLength={254} enterKeyHint="next" className="field" placeholder="you@example.com" />
+              </label>
+              <label className="block">
+                <span className="field-label">Phone Number *</span>
+                <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={30} enterKeyHint="done" className="field" placeholder="(555) 555-0123" />
+              </label>
+              <div className="sm:col-span-2">
+                <SmsConsentCheckbox id="quote-sms-consent" />
+                <HoneypotField />
+              </div>
             </div>
-          </div>
+          </fieldset>
 
           <button type="submit" disabled={loading} className="btn-red mt-5 w-full !py-3.5">
             {loading ? (
