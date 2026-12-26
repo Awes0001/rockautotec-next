@@ -197,7 +197,7 @@ function AvailabilityRequestForm() {
               </>
             )}
           </button>
-          <p className="mt-2 text-center text-xs text-zinc-500">
+          <p className="mt-2 text-center text-xs text-zinc-600">
             By submitting, you agree to our{" "}
             <Link href="/privacy" className="font-semibold text-zinc-700 underline hover:text-brand-700">Privacy Policy</Link>.
           </p>
@@ -214,7 +214,7 @@ function AvailabilityRequestForm() {
             </p>
           )}
 
-          <p className="mt-3 text-center text-xs text-zinc-500">
+          <p className="mt-3 text-center text-xs text-zinc-600">
             Submitting a request doesn&apos;t place an order. We never ask for card details by web form, email or text.
           </p>
         </form>
