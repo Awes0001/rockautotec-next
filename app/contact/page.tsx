@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { FileText, Mail, Package, Phone } from "lucide-react";
+import { FileText, Mail, MessageSquare, Package, Phone } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
 import { HOURS_TEXT, POLICY } from "@/lib/policy";
@@ -44,15 +44,20 @@ export default function ContactPage() {
       <PageHero
         title="Contact Elite Enterprizes"
         eyebrow="We're here to help"
-        description="The fastest way to a price or an answer is a phone call with a parts specialist. You can also email us or send a message below."
+        description="The fastest way to a price or an answer is a phone call with a parts specialist. You can also text us or send a message below."
         crumbs={[{ label: "Contact" }]}
         path="/contact"
       />
-      <section className="container-site grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="container-site grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-5">
         <a href={BUSINESS.phoneTel} className="card p-5 hover:border-brand-600">
           <Phone className="h-6 w-6 text-brand-600" />
           <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-600">Call</p>
           <p className="font-bold text-zinc-900">{BUSINESS.phoneDisplay}</p>
+        </a>
+        <a href={BUSINESS.smsHref} className="card p-5 hover:border-brand-600">
+          <MessageSquare className="h-6 w-6 text-brand-600" />
+          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-600">Text</p>
+          <p className="font-bold text-zinc-900">Text {BUSINESS.phoneDisplay}</p>
         </a>
         <a href="#message" className="card p-5 hover:border-brand-600">
           <Mail className="h-6 w-6 text-brand-600" />

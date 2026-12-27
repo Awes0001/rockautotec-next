@@ -1,6 +1,7 @@
 export const QUOTE_SECTION_ID = "check-availability";
 export const BUSINESS_PHONE_DISPLAY = "1-844-408-3004";
 export const BUSINESS_PHONE_TEL = "tel:+18444083004";
+export const BUSINESS_SMS_HREF = "sms:+18444083004";
 
 export function quotePartValue(name: string, sku?: string): string {
   const trimmedName = name.trim();

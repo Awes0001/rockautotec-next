@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FileText, Phone, SearchX } from "lucide-react";
+import { FileText, MessageSquare, Phone, SearchX } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
 
@@ -28,8 +28,8 @@ export default function CantFindPart({
           <div>
             <h2 className="font-display text-xl font-bold uppercase text-zinc-900">{heading}</h2>
             <p className="mt-1 max-w-2xl text-sm text-zinc-700">
-              Our website doesn&apos;t list every part we can look for. Send your VIN and a description or photo of the
-              old part, and a specialist will check whether our suppliers can source it, including dealer-only and
+              Our website doesn&apos;t list every part we can look for. Send (or text) your VIN and a description or photo of
+              the old part, and a specialist will check whether our suppliers can source it, including dealer-only and
               hard-to-find parts.
             </p>
           </div>
@@ -40,6 +40,9 @@ export default function CantFindPart({
           </Link>
           <a href={BUSINESS.phoneTel} className="btn-light">
             <Phone className="h-4 w-4" /> {BUSINESS.phoneDisplay}
+          </a>
+          <a href={BUSINESS.smsHref} className="btn-light">
+            <MessageSquare className="h-4 w-4" /> Text us
           </a>
         </div>
       </div>

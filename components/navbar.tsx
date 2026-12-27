@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Search, Phone, Menu, X, ChevronDown, ChevronRight,
-  Package, Building2, Car, Tag, Mail, Home, LayoutGrid, Info, Wrench,
+  Package, Building2, Car, Tag, Mail, Home, LayoutGrid, Info, Wrench, MessageSquare,
 } from "lucide-react";
 import { CATEGORIES, CATEGORY_SLUGS, CATEGORY_ICON_NAMES, BRANDS, brandSlug } from "@/lib/catalog-meta";
 import type { NavSuggestion } from "@/lib/navbar-suggestions";
@@ -385,6 +385,9 @@ export default function Navbar({ makes }: { makes: NavMake[] }) {
               <Link href={quoteHref({ name: "" })} onClick={() => setMobileOpen(false)} className="btn-navy">
                 Request Quote
               </Link>
+              <a href={BUSINESS.smsHref} className="btn-light col-span-2">
+                <MessageSquare className="h-4 w-4" /> Text {BUSINESS.phoneDisplay}
+              </a>
             </div>
           </div>
         </div>

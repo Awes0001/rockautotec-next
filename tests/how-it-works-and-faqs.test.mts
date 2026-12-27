@@ -50,3 +50,13 @@ test("how-it-works page matches the Terms on payment safety and is linked", () =
   assert.match(readFileSync(new URL("../app/sitemap.ts", import.meta.url), "utf8"), /"\/how-it-works"/);
   assert.match(readFileSync(new URL("../components/footer.tsx", import.meta.url), "utf8"), /"\/how-it-works"/);
 });
+
+test("text-us links use the same number as the phone links", async () => {
+  const q = readFileSync(new URL("../lib/quote.ts", import.meta.url), "utf8");
+  const tel = q.match(/BUSINESS_PHONE_TEL = "tel:(\+\d+)"/)?.[1];
+  const sms = q.match(/BUSINESS_SMS_HREF = "sms:(\+\d+)"/)?.[1];
+  assert.ok(tel && sms && tel === sms, `tel ${tel} vs sms ${sms}`);
+  for (const f of ["../app/contact/page.tsx", "../components/footer.tsx", "../components/navbar.tsx", "../components/cant-find-part.tsx"]) {
+    assert.match(readFileSync(new URL(f, import.meta.url), "utf8"), /BUSINESS\.smsHref/, f);
+  }
+});

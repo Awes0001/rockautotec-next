@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle, ClipboardList, Loader2, Phone, Send, ShieldCheck } from "lucide-react";
-import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_TEL, quotePartValue, QUOTE_SECTION_ID } from "@/lib/quote";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_TEL, BUSINESS_SMS_HREF, quotePartValue, QUOTE_SECTION_ID } from "@/lib/quote";
 import SmsConsentCheckbox from "@/components/sms-consent-checkbox";
 import HoneypotField from "@/components/honeypot-field";
 import { NEXT_STEPS } from "@/lib/home-content";
@@ -139,6 +139,10 @@ function AvailabilityRequestForm() {
               {PHONE_NUMBER}
             </a>
           </div>
+          <p className="mt-2 text-xs text-zinc-600">
+            On your phone? You can also{" "}
+            <a href={BUSINESS_SMS_HREF} className="font-semibold text-brand-700 underline">text us a photo of the part and your VIN</a>.
+          </p>
 
           <fieldset className="mt-5">
             <legend className="text-xs font-bold uppercase tracking-wider text-zinc-600">1. Part and vehicle</legend>
