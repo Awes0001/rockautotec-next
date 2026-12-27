@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone, ShieldCheck, ExternalLink } from "lucide-react";
+import { MessageSquare, Phone, ShieldCheck, ExternalLink } from "lucide-react";
 import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/catalog-meta";
 import { BUSINESS } from "@/lib/business";
 import { quoteHref } from "@/lib/quote";
@@ -50,6 +50,11 @@ export default function Footer() {
             <li>
               <a href={BUSINESS.phoneTel} className="flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide text-brand-700 hover:text-brand-600">
                 <Phone className="h-4 w-4" /> Call support · {BUSINESS.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a href={BUSINESS.smsHref} className="flex items-center gap-2 font-semibold text-zinc-800 hover:text-brand-700">
+                <MessageSquare className="h-4 w-4 text-brand-600" /> Text us at {BUSINESS.phoneDisplay}
               </a>
             </li>
             {BUSINESS.socialProfiles.map((p) => (

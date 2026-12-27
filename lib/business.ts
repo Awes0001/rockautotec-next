@@ -1,4 +1,4 @@
-import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_TEL } from "@/lib/quote";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_TEL, BUSINESS_SMS_HREF } from "@/lib/quote";
 
 export const BUSINESS = {
   /** Legal entity. Stays until the Wyoming name amendment is accepted; then update here (see docs/rebrand-elite-enterprizes.md). */
@@ -12,6 +12,8 @@ export const BUSINESS = {
   phoneDisplay: BUSINESS_PHONE_DISPLAY,
   phoneTel: BUSINESS_PHONE_TEL,
   phoneE164: "+18444083004",
+  /** Text link for the same number (owner confirmed Dec 27, 2026 that texts reach the team and are answered). */
+  smsHref: BUSINESS_SMS_HREF,
   /**
    * Internal inbox for staff notifications (lib/server/email.ts). Not displayed on the website since
    * Dec 10, 2026 (owner decision); customers reach us by phone and the website forms.
