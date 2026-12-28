@@ -25,8 +25,8 @@ export const NOTIFY = {
 };
 
 /**
- * Sends through Resend — only from the Vercel Production deployment. Local development, automated
- * tests and Preview deployments log "Email suppressed" instead (see lib/email-delivery.ts).
+ * Sends through Resend — only from the production deployment (DEPLOY_ENV or VERCEL_ENV = production). Local
+ * development, automated tests and previews log "Email suppressed" instead (see lib/email-delivery.ts).
  * Never throws: callers decide whether a failed email matters.
  */
 export async function sendEmail(message: EmailMessage): Promise<EmailResult> {

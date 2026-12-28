@@ -11,6 +11,9 @@
   // Non-secret settings. Secrets (DATABASE_URL, RESEND_API_KEY, CRON_SECRET, INDEXNOW_API_KEY, NVIDIA/AI keys)
   // are set in the Cloudflare dashboard, never in this file.
   "vars": {
-    "SITE_URL": "https://www.rockautotec.com"
+    "SITE_URL": "https://www.rockautotec.com",
+    // Marks the live deployment: enables real email (lib/email-delivery.ts) and the production AI licence guard.
+    // For local `wrangler dev`, put DEPLOY_ENV=development in the git-ignored .dev.vars.
+    "DEPLOY_ENV": "production"
   }
 }
