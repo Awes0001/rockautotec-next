@@ -27,6 +27,10 @@ const PARTS = interleaveBy(
   (p) => p.category,
 );
 
+/** The homepage slider shows a varied sample; every part type is listed on /parts. */
+export const HOME_PARTS_COUNT = 24;
+const SHOWN = PARTS.slice(0, HOME_PARTS_COUNT);
+
 export default function PartsCarousel() {
   return (
     <SnapCarousel
@@ -37,7 +41,7 @@ export default function PartsCarousel() {
       itemClassName="w-[46%] sm:w-[31%] md:w-[24%] lg:w-[19%] xl:w-[16%]"
       className="bg-white pb-10 pt-2 sm:pb-12"
     >
-      {PARTS.map((p) => (
+      {SHOWN.map((p) => (
         <Link
           key={`${p.category}-${p.partType}`}
           href={p.href}
@@ -62,6 +66,17 @@ export default function PartsCarousel() {
           </div>
         </Link>
       ))}
+      <Link
+        key="all-parts"
+        href="/parts"
+        className="group flex h-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-300 bg-surface p-4 text-center transition hover:border-navy-900"
+      >
+        <span className="font-display text-2xl font-bold uppercase text-zinc-900">{PARTS.length}</span>
+        <span className="text-sm font-semibold text-zinc-700">part types in our catalog</span>
+        <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+          See all parts <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </Link>
     </SnapCarousel>
   );
 }
