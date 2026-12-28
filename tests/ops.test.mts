@@ -6,10 +6,10 @@ import { join } from "node:path";
 const ROOT = join(import.meta.dirname, "..");
 const read = (f: string) => readFileSync(join(ROOT, f), "utf8");
 
-test("database usage: review pages are cached for a day and revalidated by moderation", () => {
-  assert.match(read("app/page.tsx"), /export const revalidate = 86400;/);
+test("database usage: review pages are static (built at deploy time) and moderation still calls revalidatePath", () => {
+  assert.match(read("app/page.tsx"), /export const revalidate = false;/);
   const reviews = read("app/reviews/page.tsx");
-  assert.match(reviews, /export const revalidate = 86400;/);
+  assert.match(reviews, /export const revalidate = false;/);
   assert.doesNotMatch(reviews, /force-dynamic/);
   const actions = read("app/admin/actions.ts");
   assert.match(actions, /revalidatePath\("\/reviews"\)/);

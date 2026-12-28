@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare Workers (free plan) via OpenNext. Build: `npm run cf:build`. Local test: `npm run cf:preview`.
+  "name": "rockautotec",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "rockautotec" }],
+  "observability": { "enabled": true },
+  // Non-secret settings. Secrets (DATABASE_URL, RESEND_API_KEY, CRON_SECRET, INDEXNOW_API_KEY, NVIDIA/AI keys)
+  // are set in the Cloudflare dashboard, never in this file.
+  "vars": {
+    "SITE_URL": "https://www.rockautotec.com"
+  }
+}
