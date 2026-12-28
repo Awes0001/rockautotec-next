@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
-import { Barlow_Condensed, Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import Analytics from "@/components/analytics";
 import { GTM_ID } from "@/lib/analytics-events";
 import "./globals.css";
@@ -17,10 +17,21 @@ import { BUSINESS } from "@/lib/business";
 import SupportAssistant from "@/components/support-assistant";
 import { readAiFlags } from "@/lib/ai/config";
 
-const sourceSans = Source_Sans_3({ subsets: ["latin"], variable: "--font-sans-body", display: "swap" });
-const barlow = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
+// Self-hosted (app/fonts, OFL-licensed) so builds and visitors never depend on Google Fonts.
+const sourceSans = localFont({
+  src: [
+    { path: "./fonts/source-sans-3-latin-wght-normal.woff2", weight: "200 900", style: "normal" },
+    { path: "./fonts/source-sans-3-latin-wght-italic.woff2", weight: "200 900", style: "italic" },
+  ],
+  variable: "--font-sans-body",
+  display: "swap",
+});
+const barlow = localFont({
+  src: [
+    { path: "./fonts/barlow-condensed-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/barlow-condensed-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/barlow-condensed-latin-800-normal.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-barlow",
   display: "swap",
 });

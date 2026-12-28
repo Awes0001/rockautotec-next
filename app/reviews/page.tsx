@@ -13,9 +13,9 @@ export const metadata: Metadata = {
   }),
 };
 
-// Approved reviews change only when staff moderate them, and moderation revalidates "/reviews" at once
-// (app/admin/actions.ts). Rendering on every request woke the database for each visit and crawl.
-export const revalidate = 86400;
+// Approved reviews are read at build time. On Cloudflare Workers (free plan) prerendered pages cannot be
+// regenerated at run time, so the page is static and refreshes on the next deploy.
+export const revalidate = false;
 
 export default async function ReviewsPage() {
   const [reviews, summary] = await Promise.all([listApprovedReviews(60), reviewSummary()]);

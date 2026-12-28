@@ -15,10 +15,10 @@ import BuyingGuides from "@/components/home/buying-guides";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-// Approved reviews come from the database. Moderation revalidates "/" the moment a review is approved
-// (app/admin/actions.ts), so a daily refresh is enough. A 5-minute refresh woke the Neon database on
-// almost every crawler visit and used up the free plan's monthly compute allowance (December 2026).
-export const revalidate = 86400;
+// Approved reviews come from the database at build time. On Cloudflare Workers (free plan) prerendered pages are
+// served from static assets and cannot be regenerated at run time, so the page is fully static: newly approved
+// reviews appear after the next deploy. This also keeps crawler visits from waking the Neon database.
+export const revalidate = false;
 
 /**
  * Homepage — Reference 1 layout:
