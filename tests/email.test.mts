@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { deliverEmail, emailDeliveryDecision, type Env, type OutgoingEmail } from "../lib/email-delivery.ts";
@@ -41,6 +42,8 @@ const NON_PRODUCTION: [string, Env][] = [
   ["Vercel Preview deployment", { RESEND_API_KEY: FAKE_KEY, VERCEL: "1", VERCEL_ENV: "preview", VERCEL_URL: "x.vercel.app" }],
   ["wrong-case value", { RESEND_API_KEY: FAKE_KEY, VERCEL_ENV: "Production" }],
   ["blank VERCEL_ENV", { RESEND_API_KEY: FAKE_KEY, VERCEL_ENV: "" }],
+  ["local wrangler dev (DEPLOY_ENV=development in .dev.vars)", { RESEND_API_KEY: FAKE_KEY, DEPLOY_ENV: "development" }],
+  ["wrong-case DEPLOY_ENV", { RESEND_API_KEY: FAKE_KEY, DEPLOY_ENV: "Production" }],
 ];
 
 for (const [label, env] of NON_PRODUCTION) {
@@ -59,6 +62,7 @@ for (const [label, env] of NON_PRODUCTION) {
 
 test("email: the test process itself cannot send (no VERCEL_ENV in the test environment)", () => {
   assert.notEqual(process.env.VERCEL_ENV, "production");
+  assert.notEqual(process.env.DEPLOY_ENV, "production");
   assert.equal(emailDeliveryDecision().send, false);
 });
 
@@ -76,6 +80,17 @@ test("email: Vercel Production sends once to Resend with the configured key", as
   assert.equal(body.subject, MESSAGE.subject);
   assert.equal(body.reply_to, "customer@example.com");
   assert.equal(body.html, "<p>x</p>");
+});
+
+test("email: Cloudflare production (DEPLOY_ENV=production from wrangler.jsonc) sends to Resend", async () => {
+  const env = { RESEND_API_KEY: FAKE_KEY, DEPLOY_ENV: "production" };
+  assert.equal(emailDeliveryDecision(env).send, true);
+  const { calls, impl } = recordingFetch();
+  assert.deepEqual(await deliverEmail(MESSAGE, { env, fetchImpl: impl }), { sent: true });
+  assert.equal(calls.length, 1);
+  const wrangler = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8");
+  assert.match(wrangler, /"DEPLOY_ENV": "production"/, "the deployed Worker must mark itself as production");
+  assert.doesNotMatch(wrangler, /"(RESEND_API_KEY|DATABASE_URL|CRON_SECRET|INDEXNOW_API_KEY)"\s*:/, "secrets never go in wrangler.jsonc");
 });
 
 test("email: Production without an API key reports not_configured and sends nothing", async () => {

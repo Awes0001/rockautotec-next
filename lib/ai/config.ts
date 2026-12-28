@@ -71,7 +71,7 @@ export function readLlmConfig(env: Env): LlmConfig {
   }
   if (url.protocol !== "https:") return { usable: false, reason: "AI_BASE_URL must use https." };
   const trialEndpoint = isNvidiaTrialEndpoint(baseUrl);
-  const production = env.VERCEL_ENV === "production";
+  const production = env.DEPLOY_ENV === "production" || env.VERCEL_ENV === "production";
   if (production && trialEndpoint && env.AI_PRODUCTION_LICENSE !== "confirmed") {
     return {
       usable: false,
