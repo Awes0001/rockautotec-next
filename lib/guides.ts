@@ -367,7 +367,7 @@ export const GUIDES: Guide[] = [
       { label: "Starter motors", href: "/category/electrical/starters" },
       { label: "Spark plugs and ignition parts", href: "/category/ignition" },
     ],
-    related: ["engine-overheating-parts-to-check", "fuel-pump-failure-symptoms", "parts-by-vin"],
+    related: ["engine-overheating-parts-to-check", "fuel-pump-failure-symptoms", "parts-by-vin", "starter-solenoid-vs-starter-relay"],
     reviewStatus: "pending-mechanic-review",
   },
   {
@@ -428,7 +428,7 @@ export const GUIDES: Guide[] = [
       { label: "Suspension and steering parts", href: "/category/suspension" },
       { label: "Drivetrain and CV axle parts", href: "/category/drivetrain" },
     ],
-    related: ["shocks-vs-struts", "sticking-brake-caliper"],
+    related: ["shocks-vs-struts", "sticking-brake-caliper", "wheel-bearing-grease-repacking"],
     reviewStatus: "pending-mechanic-review",
   },
   {
@@ -1948,6 +1948,205 @@ export const GUIDES: Guide[] = [
       { label: "Warranty policy", href: "/warranty" },
     ],
     related: ["remanufactured-vs-new-alternator-starter", "oem-vs-aftermarket-parts"],
+    reviewStatus: "pending-mechanic-review",
+  },  {
+    slug: "starter-solenoid-vs-starter-relay",
+    title: "Starter Solenoid vs Starter Relay",
+    description:
+      "Starter solenoid or starter relay? What each one does, how a click or silence points to the failed part, simple voltage checks and what to send for a quote.",
+    h1: "Starter solenoid vs starter relay: which one failed?",
+    lede:
+      "When you turn the key and the engine doesn't crank, the fault can sit in a small relay in the fuse box or in the solenoid bolted to the starter. They are different parts, and a few checks show which one to order.",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    sections: [
+      {
+        heading: "Two switches in one circuit",
+        paragraphs: [
+          "A starter motor draws far too much current to pass through the ignition switch, so the circuit uses switches in stages. On many vehicles, turning the key or pressing the start button sends a small signal to a starter relay, the relay feeds current to the solenoid, and the solenoid connects the heavy battery cable to the motor. Some older designs skip the relay and let the ignition switch feed the solenoid directly.",
+          "On many recent vehicles the engine computer or a body control module energizes the relay, and only after it has seen the transmission in Park or Neutral (or the clutch pedal pressed) and a recognized key. That is why a security fault or a faulty range switch can stop the starter without any part of the starter itself being bad.",
+        ],
+      },
+      {
+        heading: "What the solenoid does",
+        paragraphs: [
+          "On most modern starters the solenoid is the cylinder mounted on top of or beside the motor. When it is energized it does two jobs at once: it pushes the small drive gear forward to mesh with the ring gear on the flywheel or flexplate, and it closes a set of heavy contacts that send battery current to the motor windings.",
+          "Those contacts burn and wear with use. A worn solenoid often gives a single heavy clunk from under the vehicle with no cranking, or works on the third or fourth try. Many older Ford vehicles, and some other makes, also used a separate relay mounted on the inner fender that owners commonly call the starter solenoid, so check where the part actually sits before ordering.",
+        ],
+      },
+      {
+        heading: "Reading the symptoms",
+        paragraphs: ["The sound, or the silence, narrows the search before any tools come out."],
+        bullets: [
+          "No sound from the starter at all, with dash lights at normal brightness: look first at the starter fuse, the relay, the Park/Neutral or clutch switch and the security system.",
+          "A faint click from the fuse box but nothing from the starter: the relay coil is working, but its contacts, the wire to the solenoid or the solenoid itself may still be at fault.",
+          "One loud click from the starter and no crank: the solenoid is moving but its contacts or the motor may not be passing current. Check the battery and cable connections before blaming it.",
+          "The starter keeps spinning or grinding after the engine has started: a sticking solenoid or relay. Switch the engine off and get it checked promptly, because a starter that stays engaged can overheat and damage itself or the ring gear.",
+        ],
+      },
+      {
+        heading: "Simple checks before buying",
+        paragraphs: [
+          "Confirm the battery is charged and the main cables are clean and tight, since a weak battery can mimic every symptom above. Then find the starter relay using the diagram in the owner's manual or on the fuse box lid. If another relay in the same box carries the identical number and pin layout, swapping the two for one test start is a quick way to rule the relay in or out.",
+          "With a helper holding the key in the start position, a test light or multimeter on the small trigger terminal of the solenoid shows whether the signal is arriving. Voltage present with no crank points to the solenoid or the starter motor. No voltage points back toward the relay, fuse, switches or wiring. Keep hands, tools and clothing clear of belts and the starter, put the transmission in Park or Neutral with the parking brake set, and leave the job to a shop if you are not comfortable working near live battery cables.",
+        ],
+      },
+      {
+        heading: "Ordering the right part",
+        paragraphs: [
+          "Relays that look the same can be wired differently inside, and some include a diode or resistor to protect the electronics, so match the number printed on the relay housing rather than its shape. On some starters the solenoid is sold separately; on many current designs it comes only as part of the complete starter. Send the VIN and photos of the old relay or starter, and Elite Enterprizes confirms which one fits before you order anything.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model, engine and transmission type",
+      "Exactly what you hear when you turn the key",
+      "A photo of the number printed on the relay or the label on the starter",
+      "Whether the solenoid is mounted on the starter or on the fender",
+    ],
+    links: [
+      { label: "Starter motors", href: "/category/electrical/starters" },
+      { label: "Alternators", href: "/category/electrical/alternators" },
+      { label: "Electrical parts and relays", href: "/category/electrical" },
+    ],
+    related: ["car-wont-start-battery-alternator-starter", "remanufactured-vs-new-alternator-starter"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "radiator-hose-replacement",
+    title: "Radiator Hose Leaks: Upper vs Lower Hose",
+    description:
+      "How to tell a failing upper or lower radiator hose, why hoses fail from the inside, molded vs flexible hoses, clamps and the details to send for the right hose.",
+    h1: "Radiator hose leaks: upper vs lower hose",
+    lede:
+      "Radiator hoses are cheap compared with the engine they protect, yet a split hose can empty the cooling system quickly. Here is how to judge each hose and what to check before you order a replacement.",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    sections: [
+      {
+        heading: "What each hose does",
+        paragraphs: [
+          "On a typical engine the upper radiator hose carries hot coolant from the thermostat outlet to the top or inlet tank of the radiator. The lower hose returns cooled coolant from the radiator outlet to the water pump. Some engines place the thermostat on the inlet side instead, so the routing varies, but the idea of a hot supply hose and a cooler return hose holds for most designs.",
+          "The lower hose sits on the suction side of the water pump. To stop it being pulled flat at high engine speed, some lower hoses have a coiled wire spring molded or fitted inside. If the original had one, the replacement needs one too. Smaller heater hoses run to the heater core, and a short bypass hose on some engines lets coolant circulate while the thermostat is closed.",
+        ],
+      },
+      {
+        heading: "Signs a hose is failing",
+        paragraphs: [
+          "Check the hoses only when the engine is fully cold. The system runs under pressure when hot, and opening the cap or squeezing a hot hose can cause serious burns.",
+        ],
+        bullets: [
+          "A hose that feels soft, spongy or swollen when squeezed, especially near its ends.",
+          "Cracks on the outer cover, or rubber that has turned hard and brittle.",
+          "Wetness, drips or dried coolant crust around a hose end or clamp.",
+          "A lower hose that looks partly collapsed, or an upper hose that balloons when the engine is warm.",
+          "A rubber surface that is shiny, sticky or swollen where oil or power steering fluid has leaked onto it.",
+        ],
+      },
+      {
+        heading: "Why hoses fail from the inside",
+        paragraphs: [
+          "Coolant hoses can break down from the inner layer outward. Heat, age and electrochemical reactions in the coolant attack the inner rubber, and the damage often starts near the connections, where the hose may still look sound from outside. Squeezing along the hose, and comparing the ends with the middle, finds weak spots that a quick look misses.",
+          "Because hoses age together, a shop that finds one bad hose often replaces the upper and lower hoses as a pair, and considers the heater hoses if they are the same age.",
+        ],
+      },
+      {
+        heading: "Molded hoses, fittings and clamps",
+        paragraphs: [
+          "Most vehicles use molded hoses shaped for one engine and one radiator, so they clear belts, fans and exhaust parts without kinking. Universal flexible hoses with a corrugated body exist, but they can rub or restrict flow where a molded hose would sit cleanly, so they are best kept for temporary repairs.",
+          "Many newer vehicles connect hoses to the radiator or engine with plastic quick-connect fittings sealed by O-rings, and on some the hose and fitting come as one assembly. Factory spring clamps keep their grip as the hose expands and cools; if you change to worm-drive clamps, recheck them after the first heat cycles. Fit new clamps when the old ones are rusted or weak.",
+        ],
+      },
+      {
+        heading: "After the new hose is on",
+        paragraphs: [
+          "Refill with the coolant type named in the owner's manual, then remove trapped air using the vehicle maker's bleeding procedure, which may involve a bleed screw or running the engine with the heater on. Recheck the level once the engine has cooled. A hose that failed because the engine overheated is a symptom, so find the cause as well.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "VIN, or year, make, model and engine",
+      "Which hose: upper, lower, heater or bypass",
+      "Photos of both ends of the old hose, including any plastic fittings",
+      "Whether you also want new clamps, a thermostat or coolant",
+    ],
+    links: [
+      { label: "Cooling system parts", href: "/category/cooling" },
+      { label: "Radiators", href: "/category/cooling/radiators" },
+      { label: "Thermostats", href: "/category/cooling/thermostats" },
+    ],
+    related: ["engine-overheating-parts-to-check", "thermostat-housing-leak", "radiator-fluid-coolant-types"],
+    reviewStatus: "pending-mechanic-review",
+  },
+  {
+    slug: "wheel-bearing-grease-repacking",
+    title: "Wheel Bearing Grease and Repacking Guide",
+    description:
+      "Which wheel bearings can be repacked, how to choose wheel bearing grease, the seals and small parts to replace, and ordering bearings for classics and trailers.",
+    h1: "Wheel bearing grease and repacking tapered bearings",
+    lede:
+      "Older cars, many two-wheel-drive trucks and many trailers use tapered roller wheel bearings that are meant to be cleaned, greased and adjusted. Done right, the job keeps the hub cool and quiet; done wrong, it can wreck a spindle.",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    sections: [
+      {
+        heading: "Which bearings can be repacked",
+        paragraphs: [
+          "Repacking applies to serviceable tapered roller bearings: an inner and an outer bearing in each hub, held on the spindle by an adjustable nut. This layout is common on the front wheels of older rear-wheel-drive cars and trucks, on many classic vehicles and on boat, utility and camper trailers.",
+          "Sealed hub assemblies and pressed-in cartridge bearings, used on most modern cars, are filled with grease at the factory and sealed for life. They cannot be taken apart and regreased, and they are replaced as a unit when they wear.",
+        ],
+      },
+      {
+        heading: "Choosing wheel bearing grease",
+        paragraphs: [
+          "Look for grease labeled for wheel bearings with the NLGI GC-LB mark, which shows it meets the National Lubricating Grease Institute's performance classification for both wheel bearings and chassis parts. Consistency grade 2 is the usual choice. Vehicles with disc brakes run hotter at the wheel end, so pick a grease rated for high temperatures.",
+          "Greases are made with different thickeners, and some of them are not compatible with each other. Mixed together, they can soften and run out of the bearing. The safe approach is to clean every trace of old grease from the bearings and hub before packing with the new product. Boat trailers that go into the water benefit from a grease with strong water resistance.",
+        ],
+      },
+      {
+        heading: "Inspect before you reuse",
+        paragraphs: [
+          "Wash each bearing in solvent, let it dry and examine the rollers and the race, also called the cup, that is pressed into the hub. Replace the bearing if you find any of these:",
+        ],
+        bullets: [
+          "Pitting, flaking or rough patches on the rollers or the race.",
+          "Blue or straw-colored marks, which show the bearing has overheated.",
+          "A bent, cracked or loose roller cage.",
+          "Roughness or catching when the cleaned and lightly oiled bearing is turned by hand.",
+        ],
+      },
+      {
+        heading: "Parts to replace every time",
+        paragraphs: [
+          "A bearing and its race wear as a matched pair, so a new bearing should always go in with a new race. The inner grease seal is damaged when it is driven out, so fit a new one at every repack. Use a new cotter pin too, and replace the nut retainer or locking tab if it is bent.",
+          "Pack the new grease into the rollers by working it in from the wide end until it comes out of the other side, or use a bearing packer. On trailer spindles fitted with a grease fitting, follow the axle maker's instructions, because pumping in too much can push grease past the inner seal and onto the brakes.",
+        ],
+      },
+      {
+        heading: "Adjustment matters",
+        paragraphs: [
+          "Tapered bearings need the right preload. The common method is to snug the nut while spinning the hub to seat the rollers, back it off, then set it to the vehicle maker's specification before fitting the cotter pin. Too tight and the bearing overheats; too loose and the wheel wobbles and wears the races. Wheel bearings are safety parts, so use the service manual's procedure or have a qualified mechanic do the work.",
+        ],
+      },
+      {
+        heading: "Finding bearings for older vehicles",
+        paragraphs: [
+          "Tapered bearings carry a number stamped on the bearing cone and on the race, and the seal often has a size or number molded into it. For a classic car or a trailer with an unknown axle, those numbers are often the most reliable way to identify replacements. Send them with your vehicle or trailer details and Elite Enterprizes confirms the matching parts in your quote.",
+        ],
+      },
+    ],
+    quoteDetails: [
+      "Year, make and model, or the VIN or serial number for older vehicles",
+      "For a trailer, the axle maker and any tag on the axle",
+      "The numbers stamped on the old bearing cones and races",
+      "The size or number on the old grease seal, if readable",
+    ],
+    links: [
+      { label: "Wheel bearings and hub assemblies", href: "/category/suspension/wheel-bearings" },
+      { label: "Towing and hauling parts", href: "/category/towing-hauling" },
+      { label: "Brake rotors", href: "/category/brakes/brake-rotors" },
+    ],
+    related: ["wheel-bearing-noise", "classic-car-parts-nos-reproduction", "discontinued-brand-parts"],
     reviewStatus: "pending-mechanic-review",
   },
 ];
