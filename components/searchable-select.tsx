@@ -28,6 +28,7 @@ export default function SearchableSelect({
   const [highlighted, setHighlighted] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
   const filtered = useMemo(() => {
@@ -48,7 +49,12 @@ export default function SearchableSelect({
   }, []);
 
   useEffect(() => {
-    if (open) requestAnimationFrame(() => inputRef.current?.focus());
+    if (!open) return;
+    requestAnimationFrame(() => {
+      inputRef.current?.focus({ preventScroll: true });
+      // Near the bottom of the window the list would open out of sight: bring all of it into view.
+      panelRef.current?.scrollIntoView({ block: "nearest" });
+    });
   }, [open]);
 
   useEffect(() => {
@@ -101,7 +107,7 @@ export default function SearchableSelect({
       </button>
 
       {open && !disabled && (
-        <div className="absolute z-50 top-full left-0 mt-1 w-full min-w-[220px] rounded-lg border border-zinc-300 bg-zinc-100 shadow-2xl shadow-zinc-900/10 overflow-hidden">
+        <div ref={panelRef} className="absolute z-50 top-full scroll-mb-28 lg:scroll-mb-4 left-0 mt-1 w-full min-w-[220px] rounded-lg border border-zinc-300 bg-zinc-100 shadow-2xl shadow-zinc-900/10 overflow-hidden">
           <div className="relative border-b border-zinc-200">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-500 pointer-events-none" />
             <input

@@ -21,10 +21,11 @@ export interface VehicleSelection {
 }
 
 interface VehicleSearchProps {
-  /** Called with the full selection once Year/Make/Model/Trim/Engine are all set and the button is clicked. */
+  /** Called with the selection when the button is clicked. "strip" needs Year/Make/Model; the others also Trim/Engine. */
   onSearch?: (selection: VehicleSelection) => void;
   /** Visual variant — "hero" is the larger one-row desktop layout, "compact" is a tighter inline row,
-   *  "strip" puts every field and the button on a single row on wide screens (homepage search strip). */
+   *  "strip" is the homepage finder: Year / Make / Model and the button on one row. It does not ask for trim or
+   *  engine, because that list is generated rather than verified; a specialist confirms them from the VIN. */
   variant?: "hero" | "compact" | "strip";
   className?: string;
 }
@@ -37,6 +38,8 @@ export default function VehicleSearch({ onSearch, variant = "hero", className = 
   const [engine, setEngine] = useState("");
   const [driveType, setDriveType] = useState("");
   const [bodyStyle, setBodyStyle] = useState("");
+  const [hint, setHint] = useState("");
+  const strip = variant === "strip";
 
   const yearNum = year ? parseInt(year, 10) : NaN;
 
@@ -82,9 +85,14 @@ export default function VehicleSearch({ onSearch, variant = "hero", className = 
   const effectiveDrive = showDriveType ? driveType : driveOptions[0] ?? "";
   const effectiveBody = showBodyStyle ? bodyStyle : bodyOptions[0] ?? "";
 
-  const canSearch = Boolean(year && make && model && trim && engine);
+  const canSearch = strip ? Boolean(year && make && model) : Boolean(year && make && model && trim && engine);
 
   function handleSubmit() {
+    if (strip && !canSearch) {
+      setHint(`Choose your ${!year ? "year" : !make ? "make" : "model"} first.`);
+      return;
+    }
+    setHint("");
     if (canSearch) {
       onSearch?.({ year, make, model, trim, engine, driveType: effectiveDrive, bodyStyle: effectiveBody });
     }
@@ -93,7 +101,7 @@ export default function VehicleSearch({ onSearch, variant = "hero", className = 
   const fieldClass = variant === "hero" ? "" : "";
   const gridClass =
     variant === "strip"
-      ? "grid grid-cols-2 gap-2.5 md:grid-cols-3 2xl:grid-cols-6"
+      ? "grid grid-cols-2 gap-2.5 md:grid-cols-[1fr_1fr_1fr_auto]"
       : "grid grid-cols-1 sm:grid-cols-3 gap-2.5";
 
   return (
@@ -122,31 +130,32 @@ export default function VehicleSearch({ onSearch, variant = "hero", className = 
           disabled={!make}
           className={fieldClass}
         />
-        <SearchableSelect
+        {!strip && <SearchableSelect
           placeholder="Select Trim"
           options={trimOptions}
           value={trim}
           onChange={pickTrim}
           disabled={!model}
           className={fieldClass}
-        />
-        <SearchableSelect
+        />}
+        {!strip && <SearchableSelect
           placeholder="Select Engine"
           options={engineOptions}
           value={engine}
           onChange={pickEngine}
           disabled={!trim}
           className={fieldClass}
-        />
+        />}
 
         <button
+          type="button"
           onClick={handleSubmit}
-          disabled={!canSearch}
+          disabled={!strip && !canSearch}
           className="rounded-lg bg-brand-600 hover:bg-brand-700 active:bg-brand-800 disabled:bg-zinc-200 disabled:text-zinc-500 text-white font-semibold py-3 px-4 flex items-center justify-center gap-2 transition-colors text-sm whitespace-nowrap"
         >
           <Search className="h-4 w-4 shrink-0" />
-          <span className="lg:hidden">Find Parts</span>
-          <span className="hidden lg:inline">Search</span>
+          <span className={strip ? "" : "lg:hidden"}>Find Parts</span>
+          {!strip && <span className="hidden lg:inline">Search</span>}
         </button>
       </div>
 
@@ -172,8 +181,10 @@ export default function VehicleSearch({ onSearch, variant = "hero", className = 
         </div>
       )}
 
-      <p className="mt-2.5 text-xs text-zinc-500 text-center sm:text-left">
-        {year && make && model && trim && engine
+      <p aria-live="polite" className={`mt-2.5 text-xs text-center sm:text-left ${hint && !canSearch ? "font-semibold text-brand-700" : "text-zinc-500"}`}>
+        {strip
+          ? hint && !canSearch ? hint : "Year, make and model is enough. We confirm trim and engine from your VIN."
+          : year && make && model && trim && engine
           ? `${year} ${make} ${model} ${trim} · ${engine}${effectiveDrive ? ` · ${effectiveDrive}` : ""}${effectiveBody ? ` · ${effectiveBody}` : ""}`
           : "Select your vehicle step by step — each field narrows the next."}
       </p>

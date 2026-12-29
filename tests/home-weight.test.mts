@@ -24,3 +24,20 @@ test("homepage parts slider is capped and ends with a link to the full catalog",
   assert.doesNotMatch(src, /\{PARTS\.map\(/, "the homepage must not render every part type");
   assert.match(src, /href="\/parts"/);
 });
+
+test("homepage finder asks only for year, make and model, and a VIN goes straight to the parts page", () => {
+  const search = read("components/vehicle-search.tsx");
+  assert.match(search, /const canSearch = strip \? Boolean\(year && make && model\)/);
+  assert.match(search, /\{!strip && <SearchableSelect\s+placeholder="Select Trim"/);
+  assert.match(search, /\{!strip && <SearchableSelect\s+placeholder="Select Engine"/);
+  const lookup = read("components/vehicle-lookup.tsx");
+  assert.match(lookup, /onSubmit=\{searchByVin\}/);
+  assert.doesNotMatch(lookup, /vinResult/);
+});
+
+test("order steps section links to the full walkthrough and makes no price, stock or warranty claim", () => {
+  const src = read("components/home/order-steps.tsx");
+  assert.match(src, /href="\/how-it-works"/);
+  assert.doesNotMatch(src, /\$\d|in stock|warranty|guarantee|same.day|free shipping/i);
+  assert.match(read("app/page.tsx"), /<OrderSteps \/>/);
+});

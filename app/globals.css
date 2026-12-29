@@ -160,6 +160,30 @@ body {
   }
 }
 
+/* Laptop windows shorter than about 870px: tighten the homepage hero in steps so the vehicle finder
+   under it is on the first screen. Taller windows keep the full-size hero. */
+@media (min-width: 1024px) and (max-height: 870px) {
+  .hero-body { min-height: 0; padding-top: 28px; padding-bottom: 104px; }
+  .hero-headline { font-size: 68px; }
+}
+@media (min-width: 1024px) and (max-height: 750px) {
+  .hero-body { padding-top: 22px; padding-bottom: 98px; }
+  .hero-body > div { max-width: 560px; }
+  .hero-headline { font-size: 54px; margin-top: 8px; }
+  .hero-headline ~ p { margin-top: 8px; }
+  .hero-headline ~ div { margin-top: 16px; }
+  .hero-tag { top: 14px; }
+  .hero-rail { top: 50px; translate: none; gap: 5px; }
+  .hero-rail > li { padding-block: 5px; }
+  .hero-controls { bottom: 88px; }
+}
+@media (min-width: 1024px) and (max-height: 610px) {
+  .hero-body { padding-top: 14px; padding-bottom: 90px; }
+  .hero-intro, .hero-rail > li:last-child { display: none; }
+  .hero-rail { top: 46px; }
+  .hero-controls { bottom: 84px; }
+}
+
 /* ── Print / "Save as PDF": keep photos, dark overlays and red buttons; drop floating UI ── */
 @media print {
   html, body, * {

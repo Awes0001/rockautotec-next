@@ -129,7 +129,7 @@ export default function SnapCarousel({
             <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-200" aria-hidden="true">
               <div className="h-full rounded-full bg-brand-600 transition-[width] duration-300" style={{ width: `${((page + 1) / pages) * 100}%` }} />
             </div>
-            <span className="text-xs font-semibold tabular-nums text-zinc-500" aria-live="off">{page + 1} / {pages}</span>
+            <span className="text-xs font-semibold tabular-nums text-zinc-600" aria-live="off">{page + 1} / {pages}</span>
           </div>
         )}
         {pages > 1 && pages <= 12 && (
