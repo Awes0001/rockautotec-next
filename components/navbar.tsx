@@ -315,10 +315,13 @@ export default function Navbar({ makes }: { makes: NavMake[] }) {
             {suggestionList}
           </div>
         </div>
-        <Link href="/#find-parts" className="flex items-center justify-between border-t border-zinc-200 bg-surface px-4 py-2 text-xs font-bold uppercase tracking-wide text-zinc-800">
-          <span className="flex items-center gap-2"><Car className="h-4 w-4 text-brand-600" /> Select your vehicle <span className="font-semibold normal-case tracking-normal text-zinc-700">(Year · Make · Model)</span></span>
-          <ChevronRight className="h-4 w-4" />
-        </Link>
+        {/* The homepage opens with the finder itself, so the shortcut is only needed elsewhere. */}
+        {pathname !== "/" && (
+          <Link href="/#find-parts" className="flex items-center justify-between border-t border-zinc-200 bg-surface px-4 py-2 text-xs font-bold uppercase tracking-wide text-zinc-800">
+            <span className="flex items-center gap-2"><Car className="h-4 w-4 text-brand-600" /> Select your vehicle <span className="font-semibold normal-case tracking-normal text-zinc-700">(Year · Make · Model)</span></span>
+            <ChevronRight className="h-4 w-4" />
+          </Link>
+        )}
       </div>
 
       {/* Mobile / tablet drawer */}

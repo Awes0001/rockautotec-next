@@ -8,6 +8,8 @@ import { BUSINESS } from "@/lib/business";
 export default function FloatingCall() {
   const pathname = usePathname();
   if (pathname?.startsWith("/admin") || pathname?.startsWith("/quote/")) return null;
+  // The homepage header stays on screen with the same number, so a second button only covered the content.
+  if (pathname === "/") return null;
   return (
     <a
       href={BUSINESS.phoneTel}

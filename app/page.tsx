@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import HomeHero from "@/components/home/hero";
-import SearchStrip from "@/components/home/search-strip";
-import MakeMarquee from "@/components/home/make-marquee";
-import VehicleMakes from "@/components/home/vehicle-makes";
-import CategoryGrid from "@/components/home/category-grid";
-import FeatureBanners from "@/components/home/feature-banners";
-import OemAftermarket from "@/components/home/oem-aftermarket";
-import TrustCards from "@/components/home/trust-cards";
-import SourcingPanel from "@/components/home/sourcing-panel";
-import AvailabilityRequest from "@/components/availability-request";
+import HomeHero from "@/components/home/home-hero";
+import ShopCategories from "@/components/home/shop-categories";
+import ShopMakes from "@/components/home/shop-makes";
+import OrderSteps from "@/components/home/order-steps";
 import CustomerReviews from "@/components/home/customer-reviews";
-import PartsCarousel from "@/components/home/parts-carousel";
-import BuyingGuides from "@/components/home/buying-guides";
+import AvailabilityRequest from "@/components/availability-request";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -21,27 +14,20 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export const revalidate = false;
 
 /**
- * Homepage — Reference 1 layout:
- * cinematic hero → vehicle finder → sliding make logos → vehicle-make photo carousel →
- * all 16 parts categories (photo cards) → luxury / muscle / classic showcase + hard-to-find CTA → OEM & aftermarket → trust cards → technical sourcing
- * request form → authentic sourcing panel.
+ * Homepage: six sections and one job, picking a vehicle or calling within a few seconds.
+ * Everything that used to sit here lives on its own page now: part photos and all makes on /parts, sourcing,
+ * OEM/aftermarket and luxury/classic on /about, guides on /guides, the full process on /how-it-works.
+ * `data-home-page` scopes the homepage colours and button motion in globals.css.
  */
 export default function HomePage() {
   return (
     <div className="flex flex-col" data-home-page="">
       <HomeHero />
-      <SearchStrip />
-      <MakeMarquee />
-      <VehicleMakes />
-      <CategoryGrid />
-      <PartsCarousel />
-      <FeatureBanners />
-      <OemAftermarket />
-      <BuyingGuides />
-      <TrustCards />
+      <ShopCategories />
+      <ShopMakes />
+      <OrderSteps />
       <CustomerReviews />
       <AvailabilityRequest />
-      <SourcingPanel />
     </div>
   );
 }
