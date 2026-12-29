@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import FeatureBanners from "@/components/home/feature-banners";
+import OemAftermarket from "@/components/home/oem-aftermarket";
+import SourcingPanel from "@/components/home/sourcing-panel";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
@@ -96,6 +99,9 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
+      <OemAftermarket />
+      <FeatureBanners />
+      <SourcingPanel />
     </>
   );
 }

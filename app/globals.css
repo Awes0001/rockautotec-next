@@ -95,6 +95,11 @@ body {
     @apply font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl;
   }
 
+  /* Homepage section titles: quiet on purpose, the hero has the only big headline. */
+  .home-title {
+    @apply font-display text-[32px] font-bold leading-none tracking-tight text-zinc-950 sm:text-4xl lg:text-[44px];
+  }
+
   .field-label {
     @apply mb-1.5 block text-xs font-bold uppercase tracking-wider text-zinc-700;
   }
@@ -129,6 +134,41 @@ body {
     @apply text-zinc-900;
   }
 }
+
+/* ── Homepage: black, white and one red. Red is kept for search, call and quote buttons (and the logo). ──
+   Scoped with [data-home-page], so the shared header, footer and form styles are unchanged elsewhere. */
+body:has([data-home-page]) {
+  --color-navy-900: #09090b;
+  --color-navy-800: #27272a;
+}
+body:has([data-home-page]) header nav a[aria-current="page"],
+body:has([data-home-page]) header nav a:hover,
+body:has([data-home-page]) header nav button:hover,
+body:has([data-home-page]) header nav button[aria-expanded="true"],
+body:has([data-home-page]) nav[aria-label="Quick actions"] a[aria-current="page"],
+body:has([data-home-page]) footer li a,
+body:has([data-home-page]) footer .lucide,
+body:has([data-home-page]) a[href="/reviews"] .text-brand-700,
+[data-home-page] label a {
+  color: #09090b;
+  text-decoration-color: currentColor;
+}
+body:has([data-home-page]) footer li a { color: #3f3f46; }
+body:has([data-home-page]) footer li a:hover { color: #09090b; }
+body:has([data-home-page]) header nav a::after,
+body:has([data-home-page]) header nav button::after { background-color: #09090b; }
+[data-home-page] .field:focus {
+  border-color: #09090b;
+  box-shadow: 0 0 0 1px #09090b;
+}
+[data-home-page] input[type="checkbox"] { accent-color: #09090b; }
+[data-home-page] :is(.btn-red, .btn-outline) {
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-home-page] :is(.btn-red, .btn-outline):hover { transform: translateY(-1px); }
+}
+[data-home-page] :is(.btn-red, .btn-outline):active { transform: translateY(1px); }
 
 /* ── Continuous logo / make marquee (homepage) ── */
 @keyframes rat-marquee {
@@ -175,4 +215,11 @@ body {
 /* Homepage-only review bar above the header (components/review-trust-bar.tsx). */
 body:has([data-home-page]) .review-trust-bar {
   display: block;
+}
+
+/* Short laptop windows (browser bars, zoom, 768px screens): shrink the hero so the finder stays on the first screen. */
+@media (min-width: 1024px) and (max-height: 710px) {
+  .hero-copy { min-height: clamp(236px, calc(100vh - 345px), 330px); padding-block: 16px; }
+  .hero-title { font-size: 52px; }
+  .hero-finder { padding-block: 20px; }
 }

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import PartsCarousel from "@/components/home/parts-carousel";
+import VehicleMakes from "@/components/home/vehicle-makes";
 import CantFindPart from "@/components/cant-find-part";
 import { jsonLdString, pageMetadata } from "@/lib/seo";
 import { POLICY } from "@/lib/policy";
@@ -75,7 +77,7 @@ export default async function PartsPage({ searchParams }: Props) {
         </Link>
       </PageHero>
 
-      <section className="container-site py-10">
+      <section id="categories" className="container-site scroll-mt-32 py-10">
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {CATEGORIES.map((name) => {
             const types = getPartTypesByCategory(name).length;
@@ -115,6 +117,8 @@ export default async function PartsPage({ searchParams }: Props) {
         )}
       </section>
 
+      <PartsCarousel />
+
       <section className="border-y border-zinc-200 bg-surface" aria-labelledby="quote-checklist">
         <div className="container-site grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-12">
           <div>
@@ -139,7 +143,7 @@ export default async function PartsPage({ searchParams }: Props) {
       </section>
 
       <section className="container-site py-10" aria-labelledby="shop-by-make">
-        <h2 id="shop-by-make" className="h-display text-2xl text-zinc-900 sm:text-3xl">Shop by vehicle make</h2>
+        <h2 id="shop-by-make" className="h-display scroll-mt-32 text-2xl text-zinc-900 sm:text-3xl">Shop by vehicle make</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
           {MAKES.map((m) => (
             <li key={m.slug}>
@@ -155,6 +159,10 @@ export default async function PartsPage({ searchParams }: Props) {
           <Link href="/guides/parts-by-vin" className="font-semibold text-brand-700 underline">finding parts by VIN</Link>.
         </p>
       </section>
+
+      <div className="mb-10">
+        <VehicleMakes />
+      </div>
 
       <PopularPartTypes
         heading="Popular part types"
