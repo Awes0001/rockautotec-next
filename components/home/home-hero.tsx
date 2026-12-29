@@ -25,8 +25,8 @@ export default function HomeHero() {
           />
         </div>
         <div className="container-site relative">
-          <div className="pb-5 pt-6 max-sm:[@media(max-height:700px)]:pb-4 max-sm:[@media(max-height:700px)]:pt-4 sm:pt-10 lg:flex lg:min-h-[340px] lg:max-w-[42%] lg:flex-col lg:justify-center lg:py-8 xl:min-h-[400px] 2xl:min-h-[500px]">
-            <h1 id="home-title" className="h-display text-balance text-[40px] !leading-[0.92] text-zinc-950 sm:text-6xl lg:text-[64px] xl:text-[80px]">
+          <div className="hero-copy pb-5 pt-6 max-sm:[@media(max-height:700px)]:pb-4 max-sm:[@media(max-height:700px)]:pt-4 sm:pt-10 lg:flex lg:min-h-[340px] lg:max-w-[42%] lg:flex-col lg:justify-center lg:py-8 xl:min-h-[400px] 2xl:min-h-[500px]">
+            <h1 id="home-title" className="hero-title h-display text-balance text-[40px] !leading-[0.92] text-zinc-950 sm:text-6xl lg:text-[64px] xl:text-[80px]">
               Auto parts, matched to your vehicle.
             </h1>
             <p className="mt-3 text-balance text-[15px] leading-relaxed text-zinc-600 sm:text-lg lg:mt-5">
@@ -37,7 +37,7 @@ export default function HomeHero() {
       </div>
 
       <div className="container-site relative">
-        <div className="-mx-4 bg-zinc-950 px-4 py-5 text-white sm:mx-0 sm:rounded-lg sm:p-7 lg:w-[86%] lg:p-8">
+        <div className="hero-finder -mx-4 bg-zinc-950 px-4 py-5 text-white sm:mx-0 sm:rounded-lg sm:p-7 lg:w-[86%] lg:p-8">
           <VehicleFinder />
           <div className="mt-4 flex flex-col gap-2 text-sm text-zinc-300 sm:flex-row sm:justify-between">
             <p>

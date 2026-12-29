@@ -216,3 +216,10 @@ body:has([data-home-page]) header nav button::after { background-color: #09090b;
 body:has([data-home-page]) .review-trust-bar {
   display: block;
 }
+
+/* Short laptop windows (browser bars, zoom, 768px screens): shrink the hero so the finder stays on the first screen. */
+@media (min-width: 1024px) and (max-height: 710px) {
+  .hero-copy { min-height: clamp(236px, calc(100vh - 345px), 330px); padding-block: 16px; }
+  .hero-title { font-size: 52px; }
+  .hero-finder { padding-block: 20px; }
+}
