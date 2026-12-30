@@ -7,6 +7,10 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "rockautotec" }],
+  // The firewall rules (countries, copying tools) protect rockautotec.com only, so the live site must not also be
+  // reachable at rockautotec.<account>.workers.dev. Branch preview links stay available for review.
+  "workers_dev": false,
+  "preview_urls": true,
   "observability": { "enabled": true },
   // Non-secret settings. Secrets (DATABASE_URL, RESEND_API_KEY, CRON_SECRET, INDEXNOW_API_KEY, NVIDIA/AI keys)
   // are set in the Cloudflare dashboard, never in this file.
