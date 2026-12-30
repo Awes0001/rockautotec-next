@@ -36,6 +36,7 @@ export function GET() {
     link("Home", "/", "overview and quote form"),
     link("All parts categories", "/parts"),
     link("Fitment and VIN help", "/fitment", "how fitment is confirmed before quoting"),
+    link("OEM part number search", "/part-number", "which car maker a part number format belongs to, and how to get it quoted"),
     link("How ordering works", "/how-it-works", "each step from quote request to delivery, and when payment is taken"),
     link("Fleet and repair shop sourcing", "/fleet"),
     link("Parts guides", "/guides"),

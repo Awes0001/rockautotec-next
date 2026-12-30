@@ -20,6 +20,8 @@ import type { Category } from "./catalog";
 export interface PartTypeSection {
   heading: string;
   paragraphs: string[];
+  /** Optional bulleted list shown after the paragraphs. */
+  bullets?: string[];
 }
 
 export interface PartTypePage {
@@ -121,6 +123,13 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
         ],
       },
       {
+        heading: "Front rotors vs rear rotors",
+        paragraphs: [
+          "The front brakes do most of the stopping, so front rotors are normally larger and thicker and wear sooner than the rears. The two are different parts, and a front rotor will not fit the rear axle of the same car.",
+          "You don't have to replace all four at once. Choose the axle that is worn, and order both sides of it. If you are ordering front and rear rotors together, say so in one request and they will be quoted together.",
+        ],
+      },
+      {
         heading: "Hub-mounted rotors",
         paragraphs: [
           "On some trucks and older vehicles the rotor and wheel hub are one assembly, or the rotor is pressed onto the hub. Replacing those rotors involves the wheel bearings and seals as well, so tell us if you know your vehicle uses that design. Most modern cars use a hat-style rotor that slides over the wheel studs.",
@@ -143,10 +152,10 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     category: "Brakes",
     categorySlug: "brakes",
     partType: "Brake Calipers",
-    title: "Front Brake Calipers — Replacement",
+    title: "Front Brake Calipers — Left & Right",
     description:
       "Request front brake calipers for your vehicle. Caliper design, piston count and side vary by brake package, so Elite Enterprizes checks your VIN before quoting.",
-    h1: "Brake calipers",
+    h1: "Front brake calipers",
     lede: "Front brake calipers for the left or right side, matched to your brake package.",
     sections: [
       {
@@ -163,9 +172,26 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
         ],
       },
       {
-        heading: "What comes with it",
+        heading: "Bare, semi-loaded or loaded",
+        paragraphs: ["Front calipers are sold in three levels of completeness, so compare what is in the box and not only the price:"],
+        bullets: [
+          "Bare (unloaded): the caliper body with its piston and seals. You reuse your own bracket, slide pins and pads if they are in good condition.",
+          "Semi-loaded: the caliper with a mounting bracket and hardware, but no pads. It suits vehicles where the old bracket is rusted or the slide pins are seized.",
+          "Loaded: the caliper with bracket, hardware and pads already fitted. It saves time, but you don't choose the pad material, and both front wheels should end up with the same pads.",
+        ],
+      },
+      {
+        heading: "New or remanufactured",
         paragraphs: [
-          "Replacement calipers are supplied either as the caliper body alone or with the mounting bracket, and sometimes with pads already fitted. Ask us what is included; it is listed in your quote. After a caliper is replaced, the brake system has to be bled to remove air, and it is a good time to change old brake fluid.",
+          "Many replacement front calipers are remanufactured: a used casting is cleaned and inspected, then fitted with new seals and, where needed, a new piston. New castings are available for many popular vehicles too. A remanufactured caliper can carry a core charge, which your quote shows as its own line.",
+          "Whichever you choose, the piston size has to match the original. A caliper with a different piston diameter can bolt on and still change how hard that wheel brakes.",
+        ],
+      },
+      {
+        heading: "What to check at the same time",
+        paragraphs: [
+          "Look at the rubber brake hose on the same side. A hose that has collapsed inside can hold pressure and make a good caliper drag. Check the rotor for heat spots and the pads for uneven wear as well, because a caliper that has been sticking usually damages both.",
+          "Once the new caliper is on, the brakes must be bled to remove air, and old fluid is best replaced. Your quote lists exactly what is included, so you know whether to add pads, a hose or hardware.",
         ],
       },
     ],
@@ -396,10 +422,10 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     category: "Electrical",
     categorySlug: "electrical",
     partType: "Alternators",
-    title: "Alternators — Remanufactured Alternators",
+    title: "Remanufactured Alternators by VIN",
     description:
       "Remanufactured alternators matched to your vehicle's amperage rating, pulley and connector. We confirm the correct unit from your VIN before quoting.",
-    h1: "Alternators",
+    h1: "Remanufactured alternators",
     lede: "Remanufactured alternators matched to your engine and electrical package.",
     sections: [
       {
@@ -410,9 +436,16 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
         ],
       },
       {
-        heading: "Remanufactured units",
+        heading: "What is a remanufactured alternator?",
         paragraphs: [
           "A remanufactured alternator is a used unit that has been taken apart, cleaned, and rebuilt with new wear parts — typically bearings and brushes, and often the voltage regulator — then tested. Many remanufactured alternators carry a refundable core charge. If one applies, your quote states the charge, the deadline for returning your old alternator, who pays to ship it back and the condition it must be in. The core charge is refunded only after the supplier accepts the returned unit.",
+        ],
+      },
+      {
+        heading: "Rebuilt, reman or new",
+        paragraphs: [
+          "Reman is simply short for remanufactured. Rebuilt is used more loosely: it can mean the same thing, or it can mean that only the failed piece was changed. If a seller offers a rebuilt alternator, ask which parts were replaced and whether it was tested under load.",
+          "A new unit has no used parts and often no core charge, but it isn't made for every older vehicle. Tell us which you prefer, or ask for both, and we quote what our suppliers can provide for your VIN.",
         ],
       },
       {
@@ -438,7 +471,7 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
     category: "Electrical",
     categorySlug: "electrical",
     partType: "Starters",
-    title: "Starter Motors — Remanufactured Starters",
+    title: "Remanufactured & Rebuilt Starter Motors",
     description:
       "Request remanufactured starter motors. Starters vary by engine, transmission and mounting — Elite Enterprizes confirms the right unit before quoting.",
     h1: "Starter motors",
@@ -460,6 +493,13 @@ export const PART_TYPE_PAGES: PartTypePage[] = [
         heading: "Remanufactured starters",
         paragraphs: [
           "Remanufactured starters are rebuilt from used units with new wear parts such as brushes, bushings and solenoid contacts, then tested. A refundable core charge often applies to these starters. When it does, the quote sets out the charge, how long you have to send the old starter back, who covers return shipping and what condition it needs to be in. We refund the core charge only once the supplier has accepted the old starter.",
+        ],
+      },
+      {
+        heading: "Car, truck and heavy-duty starters",
+        paragraphs: [
+          "Truck and diesel starters are built for higher compression and thicker cold oil, so they are larger and draw more current than the unit in a small car. Many use a gear-reduction design, which turns a smaller, faster motor into more cranking force.",
+          "A light-duty starter that happens to bolt up is not a safe substitute. If you run a work truck or a fleet, send the engine model with the VIN, because medium-duty trucks are often sold with more than one engine.",
         ],
       },
       {

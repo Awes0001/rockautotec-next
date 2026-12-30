@@ -30,7 +30,8 @@ export default function CantFindPart({
             <p className="mt-1 max-w-2xl text-sm text-zinc-700">
               Our website doesn&apos;t list every part we can look for. Send (or text) your VIN and a description or photo of
               the old part, and a specialist will check whether our suppliers can source it, including dealer-only and
-              hard-to-find parts.
+              hard-to-find parts. Have a number from the old part?{" "}
+              <Link href="/part-number" className="font-semibold text-brand-700 underline">Search by part number</Link>.
             </p>
           </div>
         </div>

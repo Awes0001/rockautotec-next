@@ -115,6 +115,11 @@ export default async function PartTypePage({ params, searchParams }: Props) {
               <h2 className="h-display text-2xl text-zinc-900 sm:text-3xl">{s.heading}</h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-700 sm:text-base">
                 {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
+                {s.bullets && (
+                  <ul className="list-disc space-y-2 pl-5">
+                    {s.bullets.map((b) => <li key={b}>{b}</li>)}
+                  </ul>
+                )}
               </div>
             </div>
           ))}

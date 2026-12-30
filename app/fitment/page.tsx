@@ -53,7 +53,8 @@ export default function FitmentPage() {
       <p>
         A VIN is 17 characters and never contains the letters I, O or Q. Our guide to{" "}
         <Link href="/guides/parts-by-vin">finding car parts by VIN</Link> explains what each part of the VIN means and when we
-        need more details, such as the build date or a photo of the old part.
+        need more details, such as the build date or a photo of the old part. Already have a number from the old part? Use our{" "}
+        <Link href="/part-number">OEM part number search</Link>.
       </p>
 
       <h2 id="garage">My Garage</h2>

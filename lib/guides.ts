@@ -1305,7 +1305,7 @@ export const GUIDES: Guide[] = [
     lede:
       "A factory part number is the most exact way to describe a part, but only when it is the right number. Old parts carry several kinds of markings, and the maker's catalog keeps changing numbers over the years, so a lookup is worth doing carefully.",
     published: "2026-12-08",
-    updated: "2026-12-08",
+    updated: "2026-12-30",
     sections: [
       {
         heading: "Part numbers, casting numbers and supplier numbers",
@@ -1354,6 +1354,7 @@ export const GUIDES: Guide[] = [
       "Whether an aftermarket, remanufactured or used alternative is acceptable",
     ],
     links: [
+      { label: "Search by OEM part number", href: "/part-number" },
       { label: "Auto body parts", href: "/category/body-parts" },
       { label: "How we confirm fitment", href: "/fitment" },
       { label: "Finding car parts by VIN", href: "/guides/parts-by-vin" },
@@ -1363,20 +1364,34 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "oem-vs-aftermarket-oil-air-filters",
-    title: "OEM vs Aftermarket Oil and Air Filters",
+    title: "OEM Filters vs Aftermarket Alternatives",
     description:
-      "How dealer and aftermarket oil and engine air filters compare, which details must match the engine, and the fitting mistakes behind leaks or dirty intake air.",
-    h1: "OEM vs aftermarket oil and air filters: what to compare",
+      "How OEM filters compare with aftermarket alternatives for oil, engine air and cabin air, how to cross-reference a filter number, and what must match.",
+    h1: "OEM filters vs aftermarket alternatives: what to compare",
     lede:
       "Filters are the parts bought most often, so the dealer-or-aftermarket question comes up at every service. The brand on the box matters less than whether the filter has the same fit, valves and seal as the one the engine was designed for.",
     published: "2026-12-15",
-    updated: "2026-12-15",
+    updated: "2026-12-30",
     sections: [
       {
         heading: "Who makes a dealer filter",
         paragraphs: [
           "Vehicle makers rarely build their own filters. A dealer-branded oil or air filter is normally produced by a filter manufacturer to the vehicle maker's specification, and that manufacturer may sell similar filters under its own brand.",
           "Aftermarket filters range from basic economy lines to premium versions with synthetic media and stronger housings. Comparing them only by price or by the look of the can tells you very little, so compare the specification instead.",
+        ],
+      },
+      {
+        heading: "What an OEM alternative filter is",
+        paragraphs: [
+          "An OEM alternative is a filter from another brand made to replace the vehicle maker's own. The box or the brand's catalog lists the original numbers it is meant to replace, and that list is called a cross-reference.",
+          "A cross-reference is a starting point and not proof of fit. One listing can cover several engines, and catalogs do contain mistakes. Look up the filter by vehicle as well, and only trust it when both routes lead to the same number. Then compare the old and new filters side by side before fitting.",
+        ],
+      },
+      {
+        heading: "Cabin air filters",
+        paragraphs: [
+          "The cabin filter cleans the air coming through the vents, so it affects comfort and airflow and has no effect on the engine. Alternatives come in two main types: a plain particle filter, and one with a layer of activated carbon that also reduces smells.",
+          "Size and thickness matter most. A filter that is too thin leaves a gap for dust, and one that is too thick can be crushed in its slot. Follow the airflow arrow printed on the frame when you fit it.",
         ],
       },
       {

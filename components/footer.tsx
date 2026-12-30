@@ -13,6 +13,7 @@ const HELP_LINKS: [string, string][] = [
   ["How Ordering Works", "/how-it-works"],
   ["Order Status", "/orders"],
   ["Fitment Help", "/fitment"],
+  ["Part Number Search", "/part-number"],
   ["Parts Guides", "/guides"],
   ["Fleet & Commercial", "/fleet"],
   ["Contact Us", "/contact"],
