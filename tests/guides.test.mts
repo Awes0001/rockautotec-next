@@ -68,7 +68,7 @@ test("guides: internal links and related guides point to real pages", () => {
   const known = new Set([
     ...PART_TYPE_PAGES.map((p) => partTypeHref(p)),
     ...GUIDES.map((g) => `/guides/${g.slug}`),
-    "/parts", "/fitment", "/fleet", "/warranty", "/returns", "/shipping",
+    "/parts", "/fitment", "/part-number", "/fleet", "/warranty", "/returns", "/shipping",
   ]);
   for (const g of GUIDES) {
     for (const { href } of g.links) {
