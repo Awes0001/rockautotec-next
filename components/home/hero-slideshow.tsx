@@ -93,7 +93,7 @@ export default function HeroStage({
       className="relative overflow-hidden bg-navy-900 lg:bg-gradient-to-br lg:from-white lg:via-surface lg:to-surface-2"
     >
       {/* Photo stage */}
-      <div className="hero-fade relative h-[300px] sm:h-[420px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[58%] xl:w-[66%]">
+      <div className="hero-fade relative h-[240px] sm:h-[420px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[58%] xl:w-[66%]">
         {slides.map((s, i) => (
           <div
             key={s.src}
@@ -120,13 +120,13 @@ export default function HeroStage({
         ))}
         {/* Depth: darken edges so controls and the rail stay readable; mobile blends into the dark panel. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-navy-900 via-navy-900/10 to-black/20 lg:from-black/45 lg:via-transparent lg:to-black/10" />
-        <span className="absolute left-4 top-4 z-30 inline-flex items-center rounded bg-white/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-900 shadow lg:left-auto lg:right-6 lg:top-6">
+        <span className="hero-tag absolute left-4 top-4 z-30 inline-flex items-center rounded bg-white/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-900 shadow lg:left-auto lg:right-6 lg:top-6">
           {current.label}
         </span>
       </div>
 
       {/* Service rail (desktop) */}
-      <ul className="absolute right-6 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2 xl:flex">
+      <ul className="hero-rail absolute right-6 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2 xl:flex">
         {rail.map((r) => {
           const Icon = RAIL_ICONS[r.icon];
           return (
@@ -144,12 +144,12 @@ export default function HeroStage({
       </ul>
 
       {/* Headline and actions */}
-      <div className="relative z-30 container-site pb-24 pt-2 sm:pb-28 lg:flex lg:min-h-[620px] lg:items-center lg:pb-32 lg:pt-10 xl:min-h-[660px]">
+      <div className="hero-body relative z-30 container-site pb-24 pt-2 sm:pb-28 lg:flex lg:min-h-[620px] lg:items-center lg:pb-32 lg:pt-10 xl:min-h-[660px]">
         <div className="lg:max-w-[500px] xl:max-w-[540px]">{children}</div>
       </div>
 
       {/* Controls */}
-      <div className="absolute inset-x-0 top-[244px] z-40 sm:top-[364px] lg:bottom-28 lg:top-auto">
+      <div className="hero-controls absolute inset-x-0 top-[184px] z-40 sm:top-[364px] lg:bottom-28 lg:top-auto">
         <div className="container-site flex items-center justify-end gap-3">
           <div className="mr-auto flex items-center gap-2 lg:mr-0" role="group" aria-label="Choose slide">
             {slides.map((s, i) => (

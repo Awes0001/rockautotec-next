@@ -1,16 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, ArrowRight, Car, Check, Hash, Loader2, ScanLine } from "lucide-react";
+import { AlertTriangle, ArrowRight, Car, Hash, Loader2, ScanLine } from "lucide-react";
 import VehicleSearch, { type VehicleSelection } from "@/components/vehicle-search";
+import { getAllMakes } from "@/data/vehicles";
 import { quoteHref } from "@/lib/quote";
 
 type Tab = "vehicle" | "vin" | "part";
 
 const TABS: { id: Tab; label: string; icon: typeof Car }[] = [
   { id: "vehicle", label: "Year / Make / Model", icon: Car },
-  { id: "vin", label: "Decode VIN", icon: ScanLine },
+  { id: "vin", label: "Use my VIN", icon: ScanLine },
   { id: "part", label: "Part # or Name", icon: Hash },
 ];
 
@@ -24,7 +25,6 @@ export default function VehicleLookup({ variant = "card" }: { variant?: "card" |
   const [tab, setTab] = useState<Tab>("vehicle");
   const [vin, setVin] = useState("");
   const [vinLoading, setVinLoading] = useState(false);
-  const [vinResult, setVinResult] = useState<{ year: string; make: string; model: string } | null>(null);
   const [vinError, setVinError] = useState("");
   const [partQuery, setPartQuery] = useState("");
 
@@ -33,10 +33,12 @@ export default function VehicleLookup({ variant = "card" }: { variant?: "card" |
     router.push(`/search?${qs.toString()}`);
   }
 
-  async function decodeVin() {
+  /** Decodes the VIN and opens the matching parts page; the results page shows which vehicle was found. */
+  async function searchByVin(e: FormEvent) {
+    e.preventDefault();
+    if (vinLoading) return;
     const cleaned = vin.trim().toUpperCase();
     setVinError("");
-    setVinResult(null);
     if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(cleaned)) {
       setVinError("A VIN is exactly 17 letters and numbers (I, O and Q are never used).");
       return;
@@ -44,10 +46,14 @@ export default function VehicleLookup({ variant = "card" }: { variant?: "card" |
     setVinLoading(true);
     try {
       const res = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/decodevinvalues/${cleaned}?format=json`);
-      const data = await res.json();
-      const r = data?.Results?.[0];
-      if (r?.Make && r?.ModelYear) setVinResult({ year: r.ModelYear, make: r.Make, model: r.Model || "" });
-      else setVinError("We couldn't decode that VIN. Double-check it, or include it in a quote request and we'll verify it.");
+      const r = (await res.json())?.Results?.[0];
+      if (!r?.Make || !r?.ModelYear || !r?.Model) {
+        setVinError("We couldn't read that VIN. Double-check it, or include it in a quote request and we'll verify it.");
+        return;
+      }
+      // NHTSA returns makes in capitals ("HONDA"); use our spelling when we know the make.
+      const make = getAllMakes().find((m) => m.toLowerCase() === String(r.Make).toLowerCase()) ?? r.Make;
+      router.push(`/search?${new URLSearchParams({ year: r.ModelYear, make, model: r.Model, vin: cleaned }).toString()}`);
     } catch {
       setVinError("The NHTSA VIN service is unavailable right now. Use Year / Make / Model, or call us.");
     } finally {
@@ -90,7 +96,7 @@ export default function VehicleLookup({ variant = "card" }: { variant?: "card" |
         {tab === "vehicle" && <VehicleSearch onSearch={handleVehicleSearch} variant={strip ? "strip" : "hero"} />}
 
         {tab === "vin" && (
-          <div>
+          <form onSubmit={searchByVin} noValidate>
             <label htmlFor="vin-input" className="field-label">17-character VIN</label>
             <div className="flex flex-col gap-3 sm:flex-row">
               <input
@@ -101,9 +107,9 @@ export default function VehicleLookup({ variant = "card" }: { variant?: "card" |
                 maxLength={17}
                 className="field font-mono tracking-wider"
               />
-              <button type="button" onClick={decodeVin} disabled={vinLoading} className="btn-red whitespace-nowrap">
-                {vinLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ScanLine className="h-4 w-4" />}
-                {vinLoading ? "Decoding…" : "Decode VIN"}
+              <button type="submit" disabled={vinLoading} className="btn-red whitespace-nowrap">
+                {vinLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
+                {vinLoading ? "Checking…" : "Find parts"}
               </button>
             </div>
             <p className="mt-2 text-xs text-zinc-500">{vin.length}/17 · decoded with the free NHTSA vPIC database</p>
@@ -112,21 +118,7 @@ export default function VehicleLookup({ variant = "card" }: { variant?: "card" |
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> {vinError}
               </p>
             )}
-            {vinResult && (
-              <div className="mt-3 flex flex-col gap-3 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="flex items-center gap-2 text-sm text-emerald-900">
-                  <Check className="h-4 w-4" /> <strong>{vinResult.year} {vinResult.make} {vinResult.model}</strong>
-                </p>
-                <button
-                  type="button"
-                  onClick={() => router.push(`/search?${new URLSearchParams({ ...vinResult, vin }).toString()}`)}
-                  className="btn-dark !py-2 !text-xs"
-                >
-                  Find parts <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            )}
-          </div>
+          </form>
         )}
 
         {tab === "part" && (

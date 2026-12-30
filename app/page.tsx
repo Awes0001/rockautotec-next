@@ -4,6 +4,7 @@ import SearchStrip from "@/components/home/search-strip";
 import MakeMarquee from "@/components/home/make-marquee";
 import VehicleMakes from "@/components/home/vehicle-makes";
 import CategoryGrid from "@/components/home/category-grid";
+import OrderSteps from "@/components/home/order-steps";
 import FeatureBanners from "@/components/home/feature-banners";
 import OemAftermarket from "@/components/home/oem-aftermarket";
 import TrustCards from "@/components/home/trust-cards";
@@ -23,7 +24,7 @@ export const revalidate = false;
 /**
  * Homepage — Reference 1 layout:
  * cinematic hero → vehicle finder → sliding make logos → vehicle-make photo carousel →
- * all 16 parts categories (photo cards) → luxury / muscle / classic showcase + hard-to-find CTA → OEM & aftermarket → trust cards → technical sourcing
+ * all 16 parts categories (photo cards) → parts slider → how an order works → luxury / muscle / classic showcase + hard-to-find CTA → OEM & aftermarket → trust cards → technical sourcing
  * request form → authentic sourcing panel.
  */
 export default function HomePage() {
@@ -35,6 +36,7 @@ export default function HomePage() {
       <VehicleMakes />
       <CategoryGrid />
       <PartsCarousel />
+      <OrderSteps />
       <FeatureBanners />
       <OemAftermarket />
       <BuyingGuides />
