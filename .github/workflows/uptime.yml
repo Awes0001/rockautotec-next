@@ -27,6 +27,8 @@ jobs:
         run: |
           set -u
           SITE="https://www.rockautotec.com"
+          # Cloudflare's firewall rules let this name through; other scripts from data centers are challenged.
+          UA="EliteEnterprizes-Uptime/1.0"
           fail=0
 
           # Try each check up to 3 times, 20 seconds apart, so one slow response is not reported as an outage.
@@ -35,7 +37,7 @@ jobs:
             local code body
             for attempt in 1 2 3; do
               body="$(mktemp)"
-              code="$(curl -sS -o "$body" -w '%{http_code}' --max-time 20 "$@" || echo 000)"
+              code="$(curl -sS -A "$UA" -o "$body" -w '%{http_code}' --max-time 20 "$@" || echo 000)"
               if [ "$code" = "$expected" ]; then
                 echo "OK    $name ($code)"
                 rm -f "$body"; return 0
@@ -57,7 +59,7 @@ jobs:
           check "Contact form API" 400 -X POST -H "Origin: $SITE" -H 'content-type: application/json' --data '{}' "$SITE/api/contact"
 
           # The homepage must still be ours (brand name and phone link present).
-          home="$(curl -sS --max-time 20 "$SITE/" || true)"
+          home="$(curl -sS -A "$UA" --max-time 20 "$SITE/" || true)"
           if ! grep -q "Elite Enterprizes" <<<"$home" || ! grep -q 'href="tel:' <<<"$home"; then
             echo "::error::Homepage is up but the brand name or phone link is missing"
             fail=1
